@@ -111,7 +111,7 @@ const USE_CASES = [
     icon: "evenement",
     label: "Événement",
     title: "Le programme, le lieu et les inscriptions au même endroit.",
-    desc: "Programme, billets, accès et mises à jour — tout sur une page modifiable même la veille.",
+    desc: "Programme, billets, accès et mises à jour : tout sur une page modifiable même la veille.",
     blocks: [
       { icon:"menu", label:"Programme",          note:"Modifiable à tout moment" },
       { icon:"billetterie", label:"Billetterie",        note:"Lien d'achat direct" },

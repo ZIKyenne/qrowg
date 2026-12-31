@@ -57,8 +57,8 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
   // Upload depuis la modale : ajoute à la bibliothèque puis rafraîchit (l'utilisateur clique pour choisir).
   function handleLibFile(file: File) {
     setError("")
-    if (!file.type.startsWith("image/")) { setError("Fichier invalide — image uniquement"); return }
-    if (file.size > 5 * 1024 * 1024) { setError("Fichier trop lourd — max 5MB"); return }
+    if (!file.type.startsWith("image/")) { setError("Ce fichier n'est pas une image"); return }
+    if (file.size > 5 * 1024 * 1024) { setError("Fichier trop lourd : 5 Mo au plus"); return }
     setCropDest("lib"); setCropFile(file) // recadrage puis ajout à la bibliothèque
   }
   async function removeAsset(a: { name: string; url: string }) {
@@ -76,8 +76,8 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
 
   function handleFile(file: File) {
     setError("")
-    if (!file.type.startsWith("image/")) { setError("Fichier invalide — image uniquement"); return }
-    if (file.size > 5 * 1024 * 1024) { setError("Fichier trop lourd — max 5MB"); return }
+    if (!file.type.startsWith("image/")) { setError("Ce fichier n'est pas une image"); return }
+    if (file.size > 5 * 1024 * 1024) { setError("Fichier trop lourd : 5 Mo au plus"); return }
     setCropDest("block"); setCropFile(file) // recadrage puis upload + sélection
   }
 
@@ -148,7 +148,7 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
               {/* Au doigt, on ne « dépose » rien et on ne « clique » pas (20 nov.). */}
               <div>
               <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600, margin: "0 0 4px" }}><span className="mot-souris">Cliquez ou déposez une image</span><span className="mot-doigt">Touchez pour choisir une image</span></p>
-              <p style={{ color: MUTED, fontSize: 11, margin: 0 }}>{hint || "JPG, PNG, WebP — max 5MB"}</p>
+              <p style={{ color: MUTED, fontSize: 11, margin: 0 }}>{hint || "JPG, PNG ou WebP, 5 Mo au plus"}</p>
               </div>
             </>
           )}
@@ -233,7 +233,7 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
                       </div>
                     ))}
                     {libAssets.length === 0 && (
-                      <p style={{ gridColumn: "1 / -1", color: MUTED, fontSize: 12, textAlign: "center", padding: "18px 0 4px", margin: 0 }}>Aucune image encore — utilisez « Ajouter » ci-dessus.</p>
+                      <p style={{ gridColumn: "1 / -1", color: MUTED, fontSize: 12, textAlign: "center", padding: "18px 0 4px", margin: 0 }}>Aucune image pour l'instant. Utilisez « Ajouter » ci-dessus.</p>
                     )}
                     {libAssets.length > 0 && libQuery && libAssets.filter(a => correspond(a.name, libQuery)).length === 0 && (
                       <p style={{ gridColumn: "1 / -1", color: MUTED, fontSize: 12, textAlign: "center", padding: "18px 0 4px", margin: 0 }}>Aucun résultat pour « {libQuery} ».</p>

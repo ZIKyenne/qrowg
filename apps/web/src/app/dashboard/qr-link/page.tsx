@@ -178,7 +178,7 @@ export default function QrLinkPage() {
     if (!reprendApresConnexion(typeof window === "undefined" ? "" : window.location.search)) return
     repriseFaite.current = true
     loadEntry(history[0])
-    annoncer("Votre QR code est revenu avec vous — contenu, couleurs et style compris.", true, 5000)
+    annoncer("Votre QR code vous a suivi, avec son contenu, ses couleurs et son style.", true, 5000)
     try { window.history.replaceState(null, "", "/dashboard/qr-link") } catch {}
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [history])

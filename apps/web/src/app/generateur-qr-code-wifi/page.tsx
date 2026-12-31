@@ -111,9 +111,9 @@ export default async function WifiGeneratorPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 14 }}>
             {[
               ["Connexion automatique", "Le QR encode le réseau et le mot de passe : le téléphone propose de rejoindre en un geste, sans saisie."],
-              ["Fonctionne hors ligne", "Le contenu est encodé dans le QR — aucune connexion n'est nécessaire au moment du scan, et il ne périme jamais."],
+              ["Fonctionne hors ligne", "Le contenu est encodé dans le QR : aucune connexion n'est nécessaire au moment du scan, et il ne périme jamais."],
               ["Compatible iOS & Android", "Les appareils récents détectent le réseau au scan, sans application à installer."],
-              ["Idéal pour les lieux d'accueil", "Restaurants, cafés, hôtels, locations, bureaux, salles d'attente — à afficher sur une table ou un mur."],
+              ["Idéal pour les lieux d'accueil", "Restaurants, cafés, hôtels, locations, bureaux, salles d'attente : à afficher sur une table ou un mur."],
             ].map(([t, d], i) => (
               <div key={i} style={cardCss}>
                 <p style={{ color: INK, fontSize: 16, fontWeight: 700, margin: "0 0 6px" }}>{t}</p>

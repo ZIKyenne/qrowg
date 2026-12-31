@@ -199,7 +199,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
   }
 
   async function toutRemettre() {
-    const ok = await confirm({ title: "Tout remettre en vente ?", message: `${resume ?? "Aucun produit épuisé"} — ils redeviendront disponibles sur votre carte.`, confirmLabel: "Tout remettre en vente" })
+    const ok = await confirm({ title: "Tout remettre en vente ?", message: `${resume ?? "Aucun produit épuisé"}. Ils redeviendront disponibles sur votre carte.`, confirmLabel: "Tout remettre en vente" })
     if (!ok) return
     const avant = rubriques
     setRubriques(rs => rs.map(r => ({ ...r, plats: r.plats.map(p => ({ ...p, epuise: false })) })))

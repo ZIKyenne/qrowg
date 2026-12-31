@@ -901,7 +901,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
         <div style={{ maxWidth: 400, textAlign: "center" }}>
           <div style={{ width: 54, height: 54, borderRadius: 16, background: C.goldSoft, border: `1px solid ${C.goldA55}`, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}><Lock size={22} color={C.gold} /></div>
           <h1 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 8px" }}>Atelier d'impression</h1>
-          <p style={{ color: C.fgMuted, fontSize: 14.5, lineHeight: 1.6, margin: "0 0 20px" }}>Concevez des supports imprimables prêts à poser — autocollants, chevalets, affiches, cartes — avec votre QR. Inclus dès la formule Établissement.</p>
+          <p style={{ color: C.fgMuted, fontSize: 14.5, lineHeight: 1.6, margin: "0 0 20px" }}>Concevez des supports imprimables prêts à poser (autocollants, chevalets, affiches, cartes) avec votre QR. Inclus dès la formule Établissement.</p>
           <ButtonLink href="/upgrade" variant="secondary">Voir les formules</ButtonLink>
         </div>
       </div>
@@ -1294,7 +1294,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             <p style={{ textAlign: "center", color: C.fgFaint, fontSize: 11, margin: "8px 0 0" }}>{isMobile ? "Touchez un objet pour le régler · glissez pour le placer." : "Cliquez un objet pour le régler · glissez pour le placer · double-clic pour écrire."}</p>
             {sel && (isMobile
               ? <div style={{ display: "flex", justifyContent: "center", marginTop: 10 }}><button onClick={() => setSheetOpen(true)} style={chipStyle(true)}>Modifier l'élément</button></div>
-              : <p style={{ textAlign: "center", color: C.fgMuted, fontSize: 11, margin: "10px 0 0" }}>Élément sélectionné — onglet « Sélection », à droite.</p>)}
+              : <p style={{ textAlign: "center", color: C.fgMuted, fontSize: 11, margin: "10px 0 0" }}>Élément sélectionné : réglages dans l'onglet « Sélection », à droite.</p>)}
           </>}
         </div>
 
@@ -1386,7 +1386,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               qrPng ? (
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 10 }}>
                   <div style={{ width: 48, height: 48, borderRadius: 8, background: "#fff", overflow: "hidden", flexShrink: 0, border: `1px solid ${C.hairline}` }}><img src={qrPng} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} /></div>
-                  <span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted, lineHeight: 1.4 }}>QR importé — placé tel quel sur le support.</span>
+                  <span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted, lineHeight: 1.4 }}>QR importé, placé tel quel sur le support.</span>
                   <button onClick={() => setQrPng(null)} aria-label="Retirer le QR" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: 8, width: 34, height: 34, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button>
                 </div>
               ) : (
@@ -1634,7 +1634,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 {qrSource === "mine"
                   ? (myQRs.length > 0
                       ? <>{<select aria-label="QR code à placer" value={qrPickId} onChange={e => setQrPickId(e.target.value)} className="ui-select" style={{ marginTop: 8 }}>{myQRs.map(q => <option key={q.id} value={q.id}>{q.label}</option>)}</select>}{blocAlerteQr}</>
-                      : <p style={{ fontSize: 12, color: C.fgMuted, margin: "8px 0 0", lineHeight: 1.45 }}>Aucun QR — <Link href="/dashboard/qr-codes" style={{ color: C.gold, display: "inline-flex", alignItems: "center", minHeight: 36, verticalAlign: "middle" }}>créez-en un</Link> ou importez un PNG.</p>)
+                      : <p style={{ fontSize: 12, color: C.fgMuted, margin: "8px 0 0", lineHeight: 1.45 }}>Aucun QR : <Link href="/dashboard/qr-codes" style={{ color: C.gold, display: "inline-flex", alignItems: "center", minHeight: 36, verticalAlign: "middle" }}>créez-en un</Link> ou importez un PNG.</p>)
                   : (qrPng
                       ? <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8 }}><div style={{ width: 42, height: 42, borderRadius: 8, background: "#fff", overflow: "hidden", flexShrink: 0, border: `1px solid ${C.hairline}` }}><img src={qrPng} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} /></div><span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted }}>QR importé.</span><button onClick={() => setQrPng(null)} aria-label="Retirer le QR" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: 8, width: 34, height: 34, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button></div>
                       : <button onClick={() => qrPngInput.current?.click()} style={{ marginTop: 8, width: "100%", minHeight: 42, borderRadius: 11, border: "1.5px dashed var(--line-strong)", background: "transparent", color: "var(--ink)", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Importer un PNG</button>)}
@@ -1668,7 +1668,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 const label = worst === "ok" ? "QR lisible" : worst === "warn" ? "QR lisible — à surveiller" : "QR peu lisible"
                 return <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 600, color: col, background: C.surfaceUp, borderRadius: 999, padding: "8px 12px", alignSelf: "flex-start" }}>{worst === "ok" ? <Check size={13} /> : <AlertTriangle size={13} />} {label}{preflight.scanDistanceM ? ` · ~${preflight.scanDistanceM} m` : ""}</div>
               })()}
-              <p style={{ margin: 0, fontSize: 11, color: C.fgFaint, lineHeight: 1.4 }}>On met en scène votre QR existant — il reste pilotable (destination modifiable) même après impression.</p>
+              <p style={{ margin: 0, fontSize: 11, color: C.fgFaint, lineHeight: 1.4 }}>Votre QR existant est mis en scène : il reste pilotable (destination modifiable) même après impression.</p>
             </>}
           </div>
         </>
@@ -1742,7 +1742,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             )
           })}
         </div>
-        {!qrReady && <p style={{ margin: "12px 0 0", fontSize: 12, color: C.gold, display: "inline-flex", alignItems: "center", gap: 6 }}><AlertTriangle size={13} /> Ajoutez d'abord votre QR — onglet « {isMobile ? "QR" : "Contenu"} ».</p>}
+        {!qrReady && <p style={{ margin: "12px 0 0", fontSize: 12, color: C.gold, display: "inline-flex", alignItems: "center", gap: 6 }}><AlertTriangle size={13} /> Ajoutez d'abord votre QR, onglet « {isMobile ? "QR" : "Contenu"} ».</p>}
         {qrReady && blocAlerteQr}
         <div style={{ marginTop: 16 }}>
           <Button variant="primary" fullWidth disabled={!ok || !qrReady} leftIcon={<Download size={18} />} loading={relecture} onClick={async () => { if (await qrReluAvantImpression()) { setControl(false); setPrinting(true) } }}>{!ok ? "Corrigez les points rouges" : !qrReady ? "Ajoutez votre QR pour exporter" : relecture ? "Relecture du QR…" : "Imprimer ou enregistrer en PDF"}</Button>
@@ -1750,7 +1750,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
         <p style={{ color: C.fgFaint, fontSize: 11, textAlign: "center", margin: "8px 0 0" }}>{phraseFormatPdf(item)}, texte et QR vectoriels — via « Enregistrer en PDF » de l'impression.</p>
         {qrSource === "mine" && (
           <div style={{ marginTop: 16 }}>
-            <p style={{ margin: "0 0 6px", fontSize: 13, fontWeight: 700, color: C.fgFaint }}>Autres formats — QR seul</p>
+            <p style={{ margin: "0 0 6px", fontSize: 13, fontWeight: 700, color: C.fgFaint }}>Autres formats : QR seul</p>
             <div style={{ display: "flex", gap: 10 }}>
               <Button variant="secondary" fullWidth disabled={!ok || !qrReady || busy} leftIcon={done ? <Check size={16} /> : <Download size={16} />} onClick={() => exportQr("png")}>{busy ? "…" : done ? "Téléchargé" : "PNG"}</Button>
               <Button variant="secondary" fullWidth disabled={!ok || !qrReady || busy} onClick={() => exportQr("svg")}>SVG</Button>
@@ -1763,7 +1763,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
       {/* Décliner : choisir un autre support en gardant tout le design + textes + QR. */}
       {declineOpen && (
         <Modal open={declineOpen} onClose={() => setDeclineOpen(false)} title="Décliner sur un autre support" maxWidth={720}>
-          <p style={{ margin: "0 0 14px", fontSize: 13, color: C.fgMuted }}>Le design, les textes et le QR sont conservés — même campagne, autre format.</p>
+          <p style={{ margin: "0 0 14px", fontSize: 13, color: C.fgMuted }}>Le design, les textes et le QR sont conservés : même campagne, autre format.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(130px,1fr))", gap: 10 }}>
             {filterItems("Tout", "Tout").map(it => (
               <button key={it.id} className="ps-card" onClick={() => switchSupport(it.id)} style={{ textAlign: "left", background: it.id === item.id ? "var(--surface-2)" : C.surfaceUp, border: `1px solid ${it.id === item.id ? "color-mix(in srgb, var(--ink) 45%, transparent)" : C.hairline}`, borderRadius: R.card, padding: 10, cursor: "pointer", color: C.fg, display: "flex", flexDirection: "column", gap: 8 }}>
@@ -1832,7 +1832,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 {!isMobile && <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
                   <Button onClick={() => setCalib(true)} variant="ghost" size="sm">Ajuster à mon écran</Button>
                 </div>}
-                <p style={{ textAlign: "center", color: "rgba(255,255,255,0.42)", fontSize: 11, margin: 0, maxWidth: 340 }}>Approximatif selon l'écran{!isMobile ? " — ajustez avec une carte bancaire pour une précision au millimètre." : "."}</p>
+                <p style={{ textAlign: "center", color: "rgba(255,255,255,0.42)", fontSize: 11, margin: 0, maxWidth: 340 }}>Approximatif selon l'écran{!isMobile ? ". Ajustez avec une carte bancaire pour une précision au millimètre." : "."}</p>
               </>
             ) : (
               <>
@@ -1873,7 +1873,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
           <style>{`@keyframes psspin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.ps-spin{animation:none!important}}`}</style>
           <div className="ps-spin" style={{ width: 44, height: 44, borderRadius: "50%", border: `3px solid ${C.hairline}`, borderTopColor: C.gold, animation: "psspin .8s linear infinite" }} />
           <div style={{ fontSize: 17, fontWeight: 600, color: C.fg }}>Préparation de votre fichier PDF…</div>
-          <div style={{ fontSize: 13, color: C.fgMuted, maxWidth: 320, textAlign: "center", lineHeight: 1.5 }}>La fenêtre d'impression va s'ouvrir — choisissez <b style={{ color: C.fg }}>« Enregistrer au format PDF »</b> comme destination.</div>
+          <div style={{ fontSize: 13, color: C.fgMuted, maxWidth: 320, textAlign: "center", lineHeight: 1.5 }}>La fenêtre d'impression va s'ouvrir : choisissez <b style={{ color: C.fg }}>« Enregistrer au format PDF »</b> comme destination.</div>
         </div>
       )}
 

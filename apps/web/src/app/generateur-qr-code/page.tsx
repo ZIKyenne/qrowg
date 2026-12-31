@@ -110,7 +110,7 @@ export default async function GeneratorPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 14, marginTop: 18 }}>
             <div>
               <p style={{ color: INK, fontSize: 15, fontWeight: 700, margin: "0 0 8px" }}>Statique (cet outil)</p>
-              <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.6 }}>Le contenu est encodé directement dans le QR. Gratuit, illimité, permanent, fonctionne hors ligne — mais la destination ne peut plus changer une fois imprimé.</p>
+              <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.6 }}>Le contenu est encodé directement dans le QR. Gratuit, illimité, permanent, fonctionne hors ligne. Mais la destination ne peut plus changer une fois imprimé.</p>
             </div>
             <div>
               <p style={{ color: INK, fontSize: 15, fontWeight: 700, margin: "0 0 8px" }}>Dynamique (avec un compte)</p>

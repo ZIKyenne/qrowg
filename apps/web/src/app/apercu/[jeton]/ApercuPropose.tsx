@@ -70,7 +70,7 @@ export function ApercuPropose({ apercu }: { apercu: ApercuStocke }) {
       setEnCours(false)
       setEchec(resultat.reason === "too_big"
         ? "Ce modèle est trop lourd pour être repris ici. Écrivez-nous, on vous l'installe."
-        : "Votre navigateur bloque le stockage local — en navigation privée, par exemple. Réessayez dans une fenêtre normale.")
+        : "Votre navigateur bloque le stockage local (en navigation privée, par exemple). Réessayez dans une fenêtre normale.")
       return
     }
     // `?draft=1` : l'éditeur restaure alors le brouillon D'OFFICE. Sans ce
@@ -119,7 +119,7 @@ export function ApercuPropose({ apercu }: { apercu: ApercuStocke }) {
           <Button
             data-testid="reprendre-le-modele" size="lg" fullWidth
             loading={enCours} onClick={reprendre}>
-            {enCours ? "Ouverture de l'éditeur…" : "Ce modèle me plaît — je le personnalise"}
+            {enCours ? "Ouverture de l'éditeur…" : "Ce modèle me plaît, je le personnalise"}
           </Button>
         </div>
       </div>

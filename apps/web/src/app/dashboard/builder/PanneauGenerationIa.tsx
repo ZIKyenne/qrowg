@@ -60,7 +60,7 @@ export default function PanneauGenerationIa({ session, plan, isMobile, onPage }:
         <a href="/upgrade?reason=ia" className="da-btn-primary da-btn-primary--sm" style={{ display: "inline-flex", minHeight: 44, alignItems: "center" }}>Voir les offres</a>
       </div>
     ) : <>
-    <p style={{ margin: "0 0 10px", color: MUTED, fontSize: 11.5, lineHeight: 1.4 }}>Décrivez votre activité en une phrase — l&apos;IA construit une page complète, prête à personnaliser.</p>
+    <p style={{ margin: "0 0 10px", color: MUTED, fontSize: 11.5, lineHeight: 1.4 }}>Décrivez votre activité en une phrase : l&apos;IA construit une page complète, prête à personnaliser.</p>
     <div style={{ display: "flex", flexDirection: isMobile ? "column" as const : "row" as const, gap: 8, alignItems: isMobile ? "stretch" : "flex-start" }}>
       <textarea
         value={aiGenPrompt}

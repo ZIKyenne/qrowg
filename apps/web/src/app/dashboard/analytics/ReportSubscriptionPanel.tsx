@@ -30,14 +30,14 @@ const PALIER_RAPPORTS = minPlanFor("dynStatsDetaillees")
 const FREQ_CONFIG = {
   weekly: {
     label:   "Hebdomadaire",
-    desc:    "Chaque lundi — résumé de la semaine passée",
+    desc:    "Chaque lundi : résumé de la semaine passée",
     icon:    <Calendar size={16} />,
     detail:  "Visites, scans et liens de la semaine, comparés à la précédente",
     color:   "var(--accent)",
   },
   monthly: {
     label:   "Mensuel",
-    desc:    "Le 1er de chaque mois — bilan du mois",
+    desc:    "Le 1er de chaque mois : bilan du mois",
     icon:    <BarChart2 size={16} />,
     detail:  "Évolution du mois, pages et liens les plus consultés",
     color:   "var(--success)",

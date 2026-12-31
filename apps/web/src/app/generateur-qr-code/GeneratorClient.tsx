@@ -436,7 +436,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
         <div style={{ ...card, borderColor: BOR }}>
           <p style={{ color: INK, fontSize: 14, fontWeight: 700, margin: "0 0 4px", display: "flex", alignItems: "center", gap: 7 }}><Zap size={16} color={MUT} /> {typoFr(dynGuest ? "QR dynamique — sans compte, autrement" : isDyn ? "QR dynamique — inclus dans votre formule" : qrType === "link" ? "Besoin de le modifier après impression ?" : "QR statique — pour toujours")}</p>
           <p style={{ color: MUT, fontSize: 13, margin: 0, lineHeight: 1.5 }}>{dynGuest
-            ? <>{typoFr("Un QR dynamique pointe vers une adresse qui lui appartient : elle doit être créée quelque part, donc dans un compte. Sans compte, une ")}<strong style={{ color: MUT }}>page modifiable</strong> rend le même service — le QR imprimé ne change jamais, son contenu, si.</>
+            ? <>{typoFr("Un QR dynamique pointe vers une adresse qui lui appartient : elle doit être créée quelque part, donc dans un compte. Sans compte, une ")}<strong style={{ color: MUT }}>page modifiable</strong>{typoFr(" rend le même service : le QR imprimé ne change jamais, son contenu, si.")}</>
             : isDyn
             ? <>Ce QR pointera vers un lien <strong style={{ color: MUT }}>traçable et modifiable après impression</strong>, sans expiration. Le nombre est compris dans <Link href="/upgrade" style={{ color: G, textDecoration: "none", fontWeight: 700 }}>votre formule</Link>.</>
             : qrType === "link"

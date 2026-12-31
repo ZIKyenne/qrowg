@@ -25,8 +25,8 @@ export const metadata: Metadata = {
 const FAQ = [
   { q: "Quelle taille minimale pour un QR code ?", a: "Comptez environ un dixième de la distance de lecture : 3 cm de côté pour un code scanné à 30 cm, 30 cm pour une affiche lue à 3 m. En dessous de 2 cm de côté, un QR code devient capricieux même de tout près." },
   { q: "Pourquoi mon QR code doit-il être plus grand que la règle du dixième ?", a: "Parce qu'il contient beaucoup de données. Un code long a plus de carrés ; à taille égale, chacun devient plus petit. En dessous d'environ 0,4 mm par carré, l'encre bave et les carrés se touchent. Raccourcir l'adresse est souvent la meilleure solution." },
-  { q: "Faut-il laisser une marge autour du code ?", a: "Oui, une marge blanche large d'environ quatre carrés — à peu près l'épaisseur d'un des trois grands carrés d'angle. C'est la première chose que supprime un recadrage un peu serré, et une des premières causes de code illisible." },
-  { q: "Quelle taille pour un QR code sur une carte de visite ?", a: "Une carte se tient en main, à environ 20 cm : 2 cm de côté suffisent pour une adresse courte. Si votre lien est long, il faudra monter à 3 cm — ou raccourcir le lien." },
+  { q: "Faut-il laisser une marge autour du code ?", a: "Oui, une marge blanche large d'environ quatre carrés, soit à peu près l'épaisseur d'un des trois grands carrés d'angle. C'est la première chose que supprime un recadrage un peu serré, et une des premières causes de code illisible." },
+  { q: "Quelle taille pour un QR code sur une carte de visite ?", a: "Une carte se tient en main, à environ 20 cm : 2 cm de côté suffisent pour une adresse courte. Si votre lien est long, il faudra monter à 3 cm, ou raccourcir le lien." },
   { q: "Quelle taille pour un QR code sur une vitrine ?", a: "On s'approche du verre sans le toucher, comptez 60 cm de lecture, soit environ 6 cm de côté. Pensez aussi au reflet : évitez de le coller face au soleil de l'après-midi." },
   { q: "Un QR code sur un véhicule, ça marche ?", a: "Seulement à l'arrêt. Personne ne scanne un code sur un véhicule en mouvement. Pour un utilitaire garé qu'on lit à 5 m, comptez 50 cm de côté." },
 ]

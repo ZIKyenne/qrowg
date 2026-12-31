@@ -64,7 +64,7 @@ function AnalyticsMockup() {
           background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.14)",
           borderRadius: 6, padding: "3px 10px",
           display: "flex", alignItems: "center", gap: 5,
-        }} title="Données de démonstration — pas vos chiffres réels">
+        }} title="Données de démonstration, pas vos chiffres réels">
           <span style={{ color:"#C8C2B6", fontSize: 13, fontWeight:600 }}>Exemple</span>
         </div>
       </div>

@@ -1238,7 +1238,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
         {claimed && (
           <div role="status" style={{ position: "fixed", top: 14, left: "50%", transform: "translateX(-50%)", zIndex: 380, background: "color-mix(in srgb, var(--success) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 35%, transparent)", borderRadius: 12, padding: "10px 16px", display: "flex", alignItems: "center", gap: 9, maxWidth: "calc(100vw - 28px)" }}>
             <Check size={14} color="var(--success)" />
-            <span style={{ color: "var(--success)", fontSize: 13, fontWeight: 600 }}>{autoPubRef.current ? "Votre page vous a suivi et part en ligne." : "Votre page vous a suivi — elle est maintenant dans votre compte."}</span>
+            <span style={{ color: "var(--success)", fontSize: 13, fontWeight: 600 }}>{autoPubRef.current ? "Votre page vous a suivi et part en ligne." : "Votre page vous a suivi : elle est maintenant dans votre compte."}</span>
             <button onClick={() => setClaimed(false)} aria-label="Fermer" style={{ background: "none", border: "none", color: "var(--success)", cursor: "pointer", fontSize: 15, lineHeight: 1, padding: 0 }}>×</button>
           </div>
         )}
@@ -1333,8 +1333,8 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               et le nom de la page se coupait au milieu d'un mot. Le bandeau du canvas,
               juste en dessous, porte déjà la même information — celle-ci est en trop. */}
           {guest && !isMobile && draftState === "saved" && <span style={{ color: MUTED, fontSize: 11, display: "flex", alignItems: "center", gap: 3, whiteSpace: "nowrap" }}><Check size={10} /> Brouillon gardé</span>}
-          {guest && draftState === "too_big" && <span style={{ color: "var(--warning)", fontSize: 11, whiteSpace: "nowrap" }} title="Le brouillon dépasse ce que le navigateur peut garder — créez un compte pour ne rien perdre.">{isMobile ? "Trop lourd" : "Brouillon trop lourd"}</span>}
-          {guest && draftState === "unavailable" && <span style={{ color: "var(--warning)", fontSize: 11, whiteSpace: "nowrap" }} title="Ce navigateur refuse d'enregistrer (navigation privée ?) — créez un compte pour garder votre page.">{isMobile ? "Non gardé" : "Rien ne peut être gardé ici"}</span>}
+          {guest && draftState === "too_big" && <span style={{ color: "var(--warning)", fontSize: 11, whiteSpace: "nowrap" }} title="Le brouillon dépasse ce que le navigateur peut garder : créez un compte pour ne rien perdre.">{isMobile ? "Trop lourd" : "Brouillon trop lourd"}</span>}
+          {guest && draftState === "unavailable" && <span style={{ color: "var(--warning)", fontSize: 11, whiteSpace: "nowrap" }} title="Ce navigateur refuse d'enregistrer (navigation privée ?). Créez un compte pour garder votre page.">{isMobile ? "Non gardé" : "Rien ne peut être gardé ici"}</span>}
           {!guest && !pageId && !isMobile && <span style={{ color: "var(--muted)", fontSize: 11 }}>Mode démo</span>}
           {/* Ce vide extensible partageait la place restante avec le champ du nom :
               mesure au navigateur sur un ecran de 360 px, le nom de la page tombait
@@ -1472,7 +1472,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                   ))}
                 </div>
                 {!(isMobile && activeCategory==="essentials") && <p style={{ color: MUTED, fontSize: 11.5, margin: "6px 0 0", paddingLeft: 2 }}>
-                  {activeCategory==="essentials" ? (metier === "default" ? "Les blocs les plus utiles pour démarrer" : "Choisis d'après les blocs de votre page") + " — parcourez les catégories pour tout voir." : activeCategory==="recents" ? `${recentBlocks.length} bloc${recentBlocks.length>1?"s":""} récent${recentBlocks.length>1?"s":""}` : activeCategory==="favorites" ? `${favorites.length} bloc${favorites.length>1?"s":""} favori${favorites.length>1?"s":""}` : BLOCK_CATEGORIES.find(c => c.id===activeCategory)?.desc}
+                  {activeCategory==="essentials" ? (metier === "default" ? "Les blocs les plus utiles pour démarrer" : "Choisis d'après les blocs de votre page") + " : parcourez les catégories pour tout voir." : activeCategory==="recents" ? `${recentBlocks.length} bloc${recentBlocks.length>1?"s":""} récent${recentBlocks.length>1?"s":""}` : activeCategory==="favorites" ? `${favorites.length} bloc${favorites.length>1?"s":""} favori${favorites.length>1?"s":""}` : BLOCK_CATEGORIES.find(c => c.id===activeCategory)?.desc}
                 </p>}
               </div>
             )}

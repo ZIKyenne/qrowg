@@ -115,7 +115,7 @@ export default function FileUpload({ value, onChange, hint }: Props) {
                     ))}
                   </div>
                 : libAssets.length === 0
-                ? <p style={{ color: MUTED, fontSize: 12, textAlign: "center", padding: "14px 0" }}>Aucun fichier encore — utilisez « Ajouter ».</p>
+                ? <p style={{ color: MUTED, fontSize: 12, textAlign: "center", padding: "14px 0" }}>Aucun fichier pour l'instant. Utilisez « Ajouter ».</p>
                 : libAssets.map(a => (
                     <div key={a.url} style={{ display: "flex", alignItems: "center", gap: 9, background: value === a.url ? "color-mix(in srgb, var(--accent) 8%, transparent)" : "rgba(255,255,255,0.02)", border: `1px solid ${value === a.url ? "color-mix(in srgb, var(--accent) 40%, transparent)" : "rgba(255,255,255,0.07)"}`, borderRadius: 9, padding: "8px 11px" }}>
                       <FileText size={15} color="var(--muted)" style={{ flexShrink: 0 }} />

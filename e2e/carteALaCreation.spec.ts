@@ -15,7 +15,7 @@ test("modèle Restaurant : la page naît avec la carte collée, à la place des 
 
   await fenetre.getByRole("button", { name: "Vous avez déjà une carte ? Collez-la" }).click()
   await fenetre.getByLabel("Votre carte (facultatif)").fill("COCKTAILS\nMojito 10€\nRhum, menthe\nSpritz 8€\n\nSOFTS\nCoca 4€")
-  await expect(fenetre.getByText("2 sections · 3 produits — ils remplaceront les 6 produits d'exemple du modèle.")).toBeVisible()
+  await expect(fenetre.getByText("2 sections · 3 produits. Ils remplaceront les 6 produits d'exemple du modèle.")).toBeVisible()
   await fenetre.screenshot({ path: `test-results/carte-a-la-creation-${info.project.name}.png` })
 
   await fenetre.getByRole("button", { name: /^Composer ma page/ }).click()

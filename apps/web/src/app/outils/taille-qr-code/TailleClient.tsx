@@ -113,7 +113,7 @@ export default function TailleClient() {
       </div>
 
       <p style={{ color: MUT, fontSize: 13, lineHeight: 1.7, margin: "0 auto", textAlign: "center", maxWidth: "var(--mesure-texte)" }}>
-        {typoFr("Ajoutez une marge blanche tout autour, large d'environ quatre carrés — c'est à peu près l'épaisseur d'un des trois grands carrés d'angle. Puis imprimez un exemplaire et scannez-le vraiment : aucun calcul ne connaît votre encre ni votre papier.")}
+        {typoFr("Ajoutez une marge blanche tout autour, large d'environ quatre carrés, soit à peu près l'épaisseur d'un des trois grands carrés d'angle. Puis imprimez un exemplaire et scannez-le vraiment : aucun calcul ne connaît votre encre ni votre papier.")}
       </p>
     </div>
   )

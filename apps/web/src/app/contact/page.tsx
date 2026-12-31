@@ -88,7 +88,7 @@ const FAQ = [
   },
   {
     q: "Puis-je modifier ma page après avoir imprimé le QR code ?",
-    a: "Oui. Le QR code imprimé ne change pas : vous modifiez votre page ou sa destination à tout moment depuis votre tableau de bord — sans réimprimer.",
+    a: "Oui. Le QR code imprimé ne change pas : vous modifiez votre page ou sa destination à tout moment depuis votre tableau de bord, sans réimprimer.",
   },
 ]
 

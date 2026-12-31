@@ -147,7 +147,7 @@ export function ReglagesDuBloc({
               <div>
                 <label style={labelStyle}>Intensité du fond</label>
                 <Segmented value={bc.__intensity || "Plein"} options={BLOCK_INTENSITY_OPTIONS} onChange={v => set("__intensity", v)} active={G} muted={MUTED} />
-                <p style={{ color: MUTED, fontSize: 11.5, margin: "4px 0 0" }}>« Léger » laisse transparaître le fond de la page — plus doux, texte toujours lisible.</p>
+                <p style={{ color: MUTED, fontSize: 11.5, margin: "4px 0 0" }}>« Léger » laisse transparaître le fond de la page : plus doux, texte toujours lisible.</p>
               </div>
             )}
             {toggle("__border", "Bordure", <Square size={12} />)}

@@ -360,7 +360,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
               <p style={{ margin: 0, fontSize: 14 }}>{CE_QUE_LA_PAGE_DONNE[annonce.page!]}</p>
               <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Elle suivra chaque publication de votre page.</p>
               {choixDePage}
-              {(pages.length === 1 || pilotee) && <p data-page-lue style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{pages.find(p => p.id === page)?.titre ?? pages[0]?.titre}</strong>{pilotee && pages.length > 1 ? " — à changer en haut du Studio" : ""}</p>}
+              {(pages.length === 1 || pilotee) && <p data-page-lue style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{pages.find(p => p.id === page)?.titre ?? pages[0]?.titre}</strong>{pilotee && pages.length > 1 ? ", à changer en haut du Studio" : ""}</p>}
               {lectureSoirees && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>Lecture des soirées de « {pages.find(p => p.id === page)?.titre ?? "votre page"} »…</p>}
               {soirees.length > 0 && (
                 <ul aria-label="Soirées de votre page" style={{ margin: 0, padding: 0, listStyle: "none", borderTop: "1px solid var(--line)" }}>

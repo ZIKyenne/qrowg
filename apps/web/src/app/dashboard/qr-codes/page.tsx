@@ -63,7 +63,7 @@ export default async function QRCodesPage() {
       {/* ===== Studio ===== */}
       <div className="qrh-content">
         <PageHeader back={{ href: LIEN_MES_PAGES, label: "Mes pages" }} title="QR de mes pages" gap={18}
-          sub="Le QR code de chacune de vos pages QRowg — personnalisez-le et exportez-le"
+          sub="Le QR code de chacune de vos pages QRowg : personnalisez-le et exportez-le"
           actions={<>
             {/* Compteurs d'en-tête : valeurs réelles, sans animation. */}
             <div className="qrh-kpis">

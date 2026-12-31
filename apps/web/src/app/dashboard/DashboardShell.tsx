@@ -129,11 +129,11 @@ const CREATE_ACTIONS = [
 // propose que celles qui aboutissent vraiment — et pas davantage la page vierge.
 // Dans le Studio, « Créer » veut d'abord dire « une annonce » : l'entrée qui reste sur place passe en tête
 // (cahier Studio §5 — la feuille globale ne propose sinon que des pages, des QR et des supports).
-const ACTION_STUDIO = { href: "/dashboard/studio?onglet=creer", icon: Megaphone, label: "Une annonce (Studio)", sub: "Soirée, plat du jour, nouveauté — visuels prêts à publier" }
+const ACTION_STUDIO = { href: "/dashboard/studio?onglet=creer", icon: Megaphone, label: "Une annonce (Studio)", sub: "Soirée, plat du jour, nouveauté : visuels prêts à publier" }
 
 const GUEST_CREATE_ACTIONS = [
   { href: "/dashboard/templates", icon: LayoutTemplate, label: "Partir d'un modèle", sub: `${MODELES_TOTAL} modèles par métier, à personnaliser` },
-  { href: "/dashboard/qr-link", icon: Link2, label: "QR vers un lien", sub: "Site web, Wi-Fi, téléphone — sans compte" },
+  { href: "/dashboard/qr-link", icon: Link2, label: "QR vers un lien", sub: "Site web, Wi-Fi, téléphone, sans compte" },
 ]
 
 export default function DashboardShell({ children, initialSignedIn, initialCollapsed = false }: { children: React.ReactNode; initialSignedIn: boolean; initialCollapsed?: boolean }) {

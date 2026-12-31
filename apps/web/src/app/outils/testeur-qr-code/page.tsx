@@ -32,7 +32,7 @@ const POINTS = [
 ]
 
 const ETAPES = [
-  "Récupérez le fichier d'origine de votre QR code — pas une photo, pas une capture d'écran.",
+  "Récupérez le fichier d'origine de votre QR code : pas une photo, pas une capture d'écran.",
   "Déposez-le ci-dessus. Rien n'est envoyé sur Internet : l'analyse se fait sur votre appareil.",
   "Lisez le rapport et corrigez ce qui est signalé en rouge avant de lancer le tirage.",
   "Retestez le fichier corrigé, puis imprimez un exemplaire et scannez-le pour de vrai.",

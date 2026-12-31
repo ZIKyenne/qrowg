@@ -617,7 +617,7 @@ Tiramisu;6,50€;Fait maison`
             { suffix: "name", nom: "Nom", placeholder: "Saint-Joseph" },
             { suffix: "type", nom: "Rubrique", placeholder: "Rouges, Blancs, Cocktails, Bières…" },
             { suffix: "origin", nom: "Origine", placeholder: "Vallée du Rhône" },
-            { suffix: "detail", nom: "Détail", placeholder: "Syrah — ou les ingrédients d'un cocktail" },
+            { suffix: "detail", nom: "Détail", placeholder: "Syrah, ou les ingrédients d'un cocktail" },
             { suffix: "p1", nom: "Prix 1 (verre)", placeholder: "7 €" },
             { suffix: "p2", nom: "Prix 2 (bouteille)", placeholder: "34 €" },
             { suffix: "badge", nom: "Badge", options: ["Aucun", ...BADGES_BOISSON] },

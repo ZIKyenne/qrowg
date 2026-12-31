@@ -63,7 +63,7 @@ describe("la mise en ligne promise a bien lieu", () => {
 
   it("le bandeau de reprise dit ce qui se passe réellement", () => {
     expect(editeur).toContain("Votre page vous a suivi et part en ligne.")
-    expect(editeur).toContain("Votre page vous a suivi — elle est maintenant dans votre compte.")
+    expect(editeur).toContain("Votre page vous a suivi : elle est maintenant dans votre compte.")
   })
 })
 

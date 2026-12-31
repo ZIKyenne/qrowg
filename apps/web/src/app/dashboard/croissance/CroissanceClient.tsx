@@ -40,7 +40,7 @@ type Bilan = {
 /** Ce que l'écran répond quand la lecture n'a rien donné, et pourquoi. */
 const EXPLICATION: Record<string, string> = {
   "vide": "Rien à lire : collez au moins une ligne d'en-tête et une ligne d'établissement.",
-  "sans en-tête": "Il manque la ligne d'en-tête. Sans elle, impossible de savoir quelle colonne est le nom, laquelle la commune — et une colonne mal attribuée donnerait un verdict faux sans le dire.",
+  "sans en-tête": "Il manque la ligne d'en-tête. Sans elle, impossible de savoir quelle colonne est le nom, laquelle la commune. Et une colonne mal attribuée donnerait un verdict faux sans le dire.",
   "colonnes inconnues": "Aucune colonne de nom reconnue. Nommez-la « Nom », « Enseigne » ou « Raison sociale ».",
 }
 
@@ -91,7 +91,7 @@ export default function CroissanceClient() {
           était en 13,5 px. Elle associe aussi le label au champ (htmlFor/id). */}
       <Textarea
         label="Votre liste"
-        hint="Une ligne d'en-tête, puis un établissement par ligne. Tabulation, point-virgule ou virgule — le séparateur est reconnu tout seul."
+        hint="Une ligne d'en-tête, puis un établissement par ligne. Tabulation, point-virgule ou virgule : le séparateur est reconnu tout seul."
         value={texte}
         onChange={e => setTexte(e.target.value)}
         placeholder={EXEMPLE}

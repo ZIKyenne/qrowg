@@ -260,7 +260,7 @@ export default function DashboardClient({
         // donnent pas deux fois plus envie — ils font douter qu'ils mènent au même
         // endroit (refonte du 28 septembre).
         const tip = etape === "diffuser"
-          ? { icon: <QrCode size={17} />, text: <>Votre page est en ligne : montrez son QR code à vos clients — vitrine, comptoir, réseaux.</>, label: "Voir mon QR code", href: "/dashboard/qr-codes" }
+          ? { icon: <QrCode size={17} />, text: <>Votre page est en ligne : montrez son QR code à vos clients : vitrine, comptoir, réseaux.</>, label: "Voir mon QR code", href: "/dashboard/qr-codes" }
           : etape === "elargir"
           ? { icon: <Plus size={17} />, text: <>Créez une 2ᵉ page pour un autre usage (menu, événement, promo).</>, label: "Nouvelle page", href: "/dashboard/templates" }
           : null   // « imprimer » : c'est le bloc d'impression, plus bas, qui le porte

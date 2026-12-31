@@ -61,7 +61,7 @@ export default function ColleClient({ page, importer = importerCarte }: { page: 
   return (
     <div style={{ maxWidth: largeurAvecGouttiere("formulaire"), marginRight: "auto", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 140px" }}>
       <PageHeader back={{ href: retour, label: "Ma carte" }} title="Importer une carte"
-        sub="Copiez le texte de votre carte — un PDF, un document, votre site — et collez-le ici. QRowg reconnaît les sections, les produits et les prix." />
+        sub="Copiez le texte de votre carte (un PDF, un document, votre site) et collez-le ici. QRowg reconnaît les sections, les produits et les prix." />
 
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         <Input label="Nom de la carte" value={titre} onChange={e => setTitre(e.target.value)} autoComplete="off" maxLength={limite("titreDeCarte")} />

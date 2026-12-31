@@ -5,7 +5,7 @@
 import { SharedLeadFormView } from "./SharedLeadFormView"
 import type { SharedLeadFormModel } from "./formTypes"
 
-export const EDITOR_FORM_PREVIEW_NOTICE = "Aperçu du formulaire — aucune donnée ne sera envoyée"
+export const EDITOR_FORM_PREVIEW_NOTICE = "Aperçu du formulaire : aucune donnée ne sera envoyée"
 
 export function EditorLeadFormAdapter({ model, idPrefix, TEXT, MUTED, accent }: {
   model: SharedLeadFormModel; idPrefix: string; TEXT: string; MUTED: string; accent: string

@@ -95,7 +95,7 @@ export default function KitClient({ refCode, demos, appUrl }: { refCode: string 
         </Select>
         <p style={{ margin: 0, fontSize: 13, color: "var(--muted)", lineHeight: 1.6 }}>
           {demo
-            ? <>Démonstration en direct : pendant que le gérant scanne, épuisez un produit dans « Ma carte » de <strong style={{ color: "var(--ink)" }}>{demo.title || demo.slug}</strong> — il le voit barré sur son téléphone.</>
+            ? <>Démonstration en direct : pendant que le gérant scanne, épuisez un produit dans « Ma carte » de <strong style={{ color: "var(--ink)" }}>{demo.title || demo.slug}</strong> : il le voit barré sur son téléphone.</>
             : demos.length
               ? "La fiche montre la carte d'exemple de QRowg (pas de démonstration en direct avec elle)."
               : "Aucune de vos pages en ligne n'a de carte : la fiche montre la carte d'exemple de QRowg."}

@@ -44,7 +44,7 @@ export default function CarteALaCreation({ exemples, onChange }: {
       {texte.trim() && (
         <p {...propsAnnonce("info")} style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: lue.produits ? "var(--success)" : "var(--muted)" }}>
           {lue.produits
-            ? `${lue.sections.length} section${lue.sections.length > 1 ? "s" : ""} · ${lue.produits} produit${lue.produits > 1 ? "s" : ""}${exemples ? ` — ils remplaceront les ${exemples} produits d'exemple du modèle` : ""}.`
+            ? `${lue.sections.length} section${lue.sections.length > 1 ? "s" : ""} · ${lue.produits} produit${lue.produits > 1 ? "s" : ""}${exemples ? `. Ils remplaceront les ${exemples} produits d'exemple du modèle` : ""}.`
             : "Aucun produit reconnu pour l'instant : une ligne par produit, avec son prix."}
           {lue.aVerifier.length > 0 && <span style={{ color: "var(--warning, #FBBF24)" }}> {lue.aVerifier.length} ligne{lue.aVerifier.length > 1 ? "s" : ""} à revoir ensuite dans « Ma carte ».</span>}
         </p>

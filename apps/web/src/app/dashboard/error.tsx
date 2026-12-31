@@ -46,7 +46,7 @@ export default function DashboardError({ error, reset }: { error: Error & { dige
         <p style={{ color: "var(--muted)", fontSize: 13.5, margin: "0 0 20px", lineHeight: 1.6 }}>
           {chunk
             ? "Une nouvelle version vient d'être publiée. Rechargement en cours… Si rien ne se passe, appuyez sur Recharger."
-            : "Cette page n'a pas pu s'afficher. Réessayez — si le problème persiste, rechargez complètement ou contactez le support."}
+            : "Cette page n'a pas pu s'afficher. Réessayez. Si le problème persiste, rechargez complètement ou contactez le support."}
         </p>
         <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
           <Button type="button" onClick={retry} size="sm"><RotateCw size={15} /> {chunk ? "Recharger" : "Réessayer"}</Button>

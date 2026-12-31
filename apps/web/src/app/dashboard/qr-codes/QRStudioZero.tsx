@@ -721,7 +721,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                     <button type="button" onClick={() => logoInput.current?.click()} style={{ ...smallBtn, flex: 1 }}>Remplacer</button>
                     <button type="button" onClick={() => setStyleConf(s => ({ ...s, logoUrl: "" }))} title="Retirer" style={{ ...smallBtn, width: 34, padding: 0, color: "var(--danger)" }}><Trash2 size={14} /></button>
                   </div>
-                  <p style={miniLabel}>Taille — plafonnée pour rester lisible</p>
+                  <p style={miniLabel}>Taille, plafonnée pour rester lisible</p>
                   <input type="range" min={10} max={22} step={1} aria-label="Taille du logo" value={styleConf.logoSize ?? 18} onChange={e => setStyleConf(s => ({ ...s, logoSize: Number(e.target.value) }))} style={{ width: "100%", accentColor: "var(--accent)" }} />
                   <p style={{ ...miniLabel, marginTop: 8 }}>Forme</p>
                   <div style={{ display: "flex", gap: 6 }}>
