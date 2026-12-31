@@ -278,7 +278,7 @@ export const GUIDES: Record<string, Guide> = {
     emoji: "urgence",
     category: "Dépannage",
     metaTitle: "Mon QR code ne fonctionne pas : que faire ?",
-    metaDescription: "QR code qui ne scanne pas : les huit causes réelles, dans l'ordre où les vérifier : contraste, taille, marge, pliure, reflet, logo, impression, lien mort.",
+    metaDescription: "Un QR code qui ne scanne pas ? Les huit causes réelles, dans l'ordre où les vérifier : contraste, taille, marge, pliure, reflet, logo, impression, lien mort.",
     h1: "Mon QR code ne fonctionne pas : que faire ?",
     lede: "Un QR qui refuse de se scanner a presque toujours l'une de ces huit causes. Vérifiez-les dans cet ordre : les premières sont les plus fréquentes.",
     tldr: "Le plus souvent : contraste insuffisant, QR trop petit pour la distance, ou marge blanche supprimée. Testez d'abord à l'écran ; si ça marche à l'écran mais pas sur papier, le problème vient de l'impression.",
