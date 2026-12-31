@@ -9,6 +9,7 @@ import { toggleFavorite, pushRecentType } from "../../dashboard/builder/builderL
 import { reorderArray } from "../../dashboard/builder/builderHooks"
 import { type Block } from "../../dashboard/builder/types"
 import { BLOCK_DEFS } from "../../dashboard/builder/blockDefs"
+import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 
 const genId = (() => { let n = 0; return () => "blk-" + (++n) })()
 function make(type: string): Block { return { id: genId(), type, content: { ...(BLOCK_DEFS[type]?.defaultContent as any) }, visible: true } }
@@ -47,7 +48,7 @@ export function BuilderMobileHarness() {
           style={{ textAlign: "left", padding: "18px 14px", border: "none", cursor: "pointer", opacity: b.visible ? 1 : 0.4,
             background: selectedId === b.id ? "rgba(201,168,76,0.08)" : "rgba(255,255,255,0.02)",
             boxShadow: selectedId === b.id ? "inset 0 0 0 2px #C9A84C" : "none", color: "#F5F0E8", fontSize: 15 }}>
-          {(BLOCK_DEFS[b.type]?.icon ?? "▫") + " " + (BLOCK_DEFS[b.type]?.label ?? b.type)}
+          <span aria-hidden="true" style={{ display: "inline-flex", verticalAlign: "-2px", marginRight: 8 }}><IconeDeBloc glyphe={BLOCK_DEFS[b.type]?.icon} taille={15} /></span>{BLOCK_DEFS[b.type]?.label ?? b.type}
         </button>
       ))}
     </div>
