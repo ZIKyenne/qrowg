@@ -163,7 +163,7 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
                             <Icone size={14} strokeWidth={1.9} aria-hidden="true" style={{ flex: "0 0 auto", marginTop: 2 }} />
                             <span>
                               <strong style={{ fontWeight: 600 }}>{p.avis.titre}</strong>
-                              {" — "}
+                              {" · "}
                               <span style={{ color: MUTED }}>{p.avis.detail}</span>
                             </span>
                           </p>
