@@ -38,6 +38,7 @@ import { getPlan, pageLimit, type PlanId } from "@/lib/plans"
 import { TAILLES_PROPOSEES, phraseTaille } from "./taillePourImpression"
 import { ajouterUnSupport, messageDeSupport } from "./ajoutDeSupport"
 import { peutAjouterUnSupport, phraseRestants } from "@/lib/supportImprime"
+import { CREER_SA_PAGE } from "@/app/dashboard/atterrissage"
 import { verrouDe, reglagesFermes, type Verrou } from "./droitsDuStudio"
 import { creerSauvegardeParQr, type EtatDeQr } from "./sauvegardeParQr"
 import { effetDe, refusDuServeur } from "@/lib/effetConfirme"
@@ -61,7 +62,6 @@ const FAINT = "rgba(245,240,232,0.42)"
 const SHELL_BG = "#0B0A08"
 const SURF = "rgba(255,255,255,0.035)"
 const LINE = "rgba(255,255,255,0.08)"
-
 
 // Mesure d'un conteneur → taille carrée d'aperçu qui s'ajuste (fit-to-view, pas de scroll).
 function useFitSize(min = 180, max = 380) {
@@ -625,7 +625,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
             <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, color: MUTED, padding: 24, textAlign: "center" }}>
               <QrCode size={40} color={FAINT} />
               <p style={{ margin: 0, fontSize: 14 }}>{qrCodes.length ? "Choisissez un QR dans la liste." : "Créez votre première page pour obtenir un QR."}</p>
-              {!qrCodes.length && <ButtonLink href="/dashboard/templates" variant="secondary" size="sm">Nouvelle page</ButtonLink>}
+              {!qrCodes.length && <ButtonLink href={CREER_SA_PAGE} variant="secondary" size="sm">Nouvelle page</ButtonLink>}
             </div>
           )}
         </section>

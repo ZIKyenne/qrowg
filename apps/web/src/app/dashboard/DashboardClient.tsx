@@ -23,6 +23,7 @@ import AbonnementActive from "@/components/AbonnementActive"
 import AvisAbonnement from "@/components/AvisAbonnement"
 import { erreurLisible } from "@/lib/erreurLisible"
 import { prochaineEtape } from "./prochaineEtape"
+import { CREER_SA_PAGE } from "./atterrissage"
 import { raisonDeProposer, accrocheOffre, avantagesEnPlus } from "./offreUtile"
 import { debutDuMois, debutDuJour, heureDuCommerce } from "@/lib/jourDuCommerce"
 import { ActionSheet } from "@/components/mobile/ActionSheet"
@@ -242,7 +243,7 @@ export default function DashboardClient({
         title={<>{greeting}{prenomDe(profile?.full_name) ? ", " + prenomDe(profile?.full_name) : ""}</>}
         actions={
           // v867 : l'or plein seulement pour un compte sans page ; ensuite, créer n'est plus le geste du jour.
-          <Link href="/dashboard/onboarding" className={pagesTotal === 0 ? "da-btn-primary da-btn-primary--sm qd-btn" : "da-btn-neutral da-btn-neutral--sm qd-btn"} style={isMobile ? { width: "100%", justifyContent: "center" } : undefined}>
+          <Link href={CREER_SA_PAGE} className={pagesTotal === 0 ? "da-btn-primary da-btn-primary--sm qd-btn" : "da-btn-neutral da-btn-neutral--sm qd-btn"} style={isMobile ? { width: "100%", justifyContent: "center" } : undefined}>
             <Plus className="da-ic da-ic-plus" size={16} strokeWidth={2.4} /> <span>Nouvelle page</span>
           </Link>
         } />
@@ -260,9 +261,9 @@ export default function DashboardClient({
         // donnent pas deux fois plus envie — ils font douter qu'ils mènent au même
         // endroit (refonte du 28 septembre).
         const tip = etape === "diffuser"
-          ? { icon: <QrCode size={17} />, text: <>Votre page est en ligne : montrez son QR code à vos clients : vitrine, comptoir, réseaux.</>, label: "Voir mon QR code", href: "/dashboard/qr-codes" }
+          ? { icon: <QrCode size={17} />, text: <>Votre page est en ligne. Montrez son QR code à vos clients : vitrine, comptoir, réseaux.</>, label: "Voir mon QR code", href: "/dashboard/qr-codes" }
           : etape === "elargir"
-          ? { icon: <Plus size={17} />, text: <>Créez une 2ᵉ page pour un autre usage (menu, événement, promo).</>, label: "Nouvelle page", href: "/dashboard/templates" }
+          ? { icon: <Plus size={17} />, text: <>Créez une 2ᵉ page pour un autre usage (menu, événement, promo).</>, label: "Nouvelle page", href: CREER_SA_PAGE }
           : null   // « imprimer » : c'est le bloc d'impression, plus bas, qui le porte
         if (!tip) return null
         return <NextStepCard icon={tip.icon} ctaLabel={tip.label} href={tip.href} ton="secondaire">{tip.text}</NextStepCard>
@@ -272,8 +273,8 @@ export default function DashboardClient({
       {guide && (() => {
         const firstPage = pages[0]
         const steps = [
-          { label: "Créer une page", desc: "Partez d'un modèle adapté à votre métier.", done: pages.length > 0, cta: { label: "Créer ma première page", href: "/dashboard/templates", Icon: Plus } },
-          { label: "Publier votre page", desc: "Rendez-la accessible via son lien et son QR.", done: publishedCount > 0, cta: firstPage ? { label: "Publier ma page", href: "/dashboard/builder/" + firstPage.id, Icon: Globe } : { label: "Créer une page", href: "/dashboard/templates", Icon: Plus } },
+          { label: "Créer une page", desc: "Dites ce que vous voulez faire : la page et son QR sont préparés.", done: pages.length > 0, cta: { label: "Créer ma première page", href: CREER_SA_PAGE, Icon: Plus } },
+          { label: "Publier votre page", desc: "Rendez-la accessible via son lien et son QR.", done: publishedCount > 0, cta: firstPage ? { label: "Publier ma page", href: "/dashboard/builder/" + firstPage.id, Icon: Globe } : { label: "Créer une page", href: CREER_SA_PAGE, Icon: Plus } },
           { label: "Obtenir un premier scan", desc: "Testez ou partagez votre QR pour démarrer le suivi.", done: totalScans > 0, cta: { label: "Afficher le QR à scanner", href: lienQrDeLaPage((pages.find((p: any) => p.status === "published") ?? firstPage)?.id), Icon: QrCode } },
         ]
         const doneN = steps.filter(s => s.done).length

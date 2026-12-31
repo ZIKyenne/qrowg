@@ -20,7 +20,7 @@ describe("le conseil de l'accueil suit la situation, pas un compte d'objets", ()
   })
   it("les trois conseils existent, et « diffuser » mène au QR, pas à un nouveau modèle", () => {
     expect(client).toContain('const tip = etape === "diffuser"')
-    expect(client).toContain("Votre page est en ligne : montrez son QR code à vos clients")
+    expect(client).toContain("Votre page est en ligne. Montrez son QR code à vos clients")
     expect(client).toContain('label: "Voir mon QR code", href: "/dashboard/qr-codes"')
     expect(client).toContain('etape === "elargir"')
     expect(client).toContain("Créez une 2ᵉ page pour un autre usage")

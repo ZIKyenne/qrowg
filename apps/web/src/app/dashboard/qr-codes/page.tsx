@@ -8,6 +8,7 @@ import { Plus, Link2 } from "lucide-react"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { lienQrLienDepuis } from "@/lib/retourDeQrLien"
 import { LIEN_MES_PAGES } from "@/lib/actionsDePage"
+import { CREER_SA_PAGE } from "@/app/dashboard/atterrissage"
 
 export const metadata: Metadata = { title: "QR de mes pages - QRowg" }
 
@@ -91,7 +92,7 @@ export default async function QRCodesPage() {
               <a href={lienQrLienDepuis("qr-codes")} className="da-btn-ghost da-btn-ghost--sm">
                 <Link2 size={15} aria-hidden="true" /> Créer un QR
               </a>
-              <a href="/dashboard/templates" className="da-btn-primary da-btn-primary--sm">
+              <a href={CREER_SA_PAGE} className="da-btn-primary da-btn-primary--sm">
                 <Plus size={16} aria-hidden="true" /> <span>Nouvelle page</span>
               </a>
             </div>
