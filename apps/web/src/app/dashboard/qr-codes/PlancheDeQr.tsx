@@ -229,7 +229,7 @@ export default function PlancheDeQr({ open, onClose, genererQr, verrou, surVerro
           </div>
 
           <label className="cible-doigt" style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10, minHeight: 44, cursor: "pointer", color: "var(--ink)", fontSize: 13 }}>
-            <input type="checkbox" checked={traitsDeCoupe} onChange={e => setTraitsDeCoupe(e.target.checked)} style={{ accentColor: "var(--accent)", width: 18, height: 18 }} />
+            <input type="checkbox" checked={traitsDeCoupe} onChange={e => setTraitsDeCoupe(e.target.checked)} style={{ accentColor: "var(--accent)", width: 18, height: 18, flexShrink: 0 }} />
             Traits de coupe autour de chaque QR
           </label>
         </>

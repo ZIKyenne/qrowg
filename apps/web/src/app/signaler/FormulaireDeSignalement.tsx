@@ -39,23 +39,23 @@ export default function FormulaireDeSignalement({ cible, reference }: { cible: C
 
   return (
     <form onSubmit={envoyer} noValidate>
-      <p style={{ fontSize: 13, color: "#9A927F", margin: "0 0 22px" }}>
-        Vous signalez {cible === "page" ? "la page" : "le QR code"} <code style={{ color: "#F5F0E8" }}>{reference}</code>.
+      <p style={{ fontSize: 13, color: "var(--muted)", margin: "0 0 22px" }}>
+        Vous signalez {cible === "page" ? "la page" : "le QR code"} <code style={{ color: "var(--ink)" }}>{reference}</code>.
       </p>
       <fieldset style={{ border: 0, padding: 0, margin: "0 0 22px" }}>
         <legend style={ETIQUETTE}>Motif</legend>
         {(Object.keys(MOTIFS) as Motif[]).map(m => (
           <label key={m} style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 44, fontSize: 15, cursor: "pointer" }}>
-            <input type="radio" name="motif" value={m} checked={motif === m} onChange={() => setMotif(m)} style={{ width: 18, height: 18, accentColor: "#C9A84C" }} />
+            <input type="radio" name="motif" value={m} checked={motif === m} onChange={() => setMotif(m)} style={{ width: 18, height: 18, flexShrink: 0, accentColor: "var(--accent)" }} />
             {MOTIFS[m]}
           </label>
         ))}
       </fieldset>
       <div style={{ margin: "0 0 20px" }}>
-        <Textarea id="details" label={<>Ce qui ne va pas {motif === "autre" ? "" : <span style={{ fontWeight: 400, color: "#9A927F" }}>(facultatif)</span>}</>} value={details} onChange={e => setDetails(e.target.value)} maxLength={DETAILS_MAX} rows={4} />
+        <Textarea id="details" label={<>Ce qui ne va pas {motif === "autre" ? "" : <span style={{ fontWeight: 400, color: "var(--muted)" }}>(facultatif)</span>}</>} value={details} onChange={e => setDetails(e.target.value)} maxLength={DETAILS_MAX} rows={4} />
       </div>
       <div style={{ margin: "0 0 24px" }}>
-        <Input id="contact" type="email" inputMode="email" autoComplete="email" label={<>Votre e-mail <span style={{ fontWeight: 400, color: "#9A927F" }}>(facultatif, pour vous répondre)</span></>} value={contact} onChange={e => setContact(e.target.value)} maxLength={CONTACT_MAX} />
+        <Input id="contact" type="email" inputMode="email" autoComplete="email" label={<>Votre e-mail <span style={{ fontWeight: 400, color: "var(--muted)" }}>(facultatif, pour vous répondre)</span></>} value={contact} onChange={e => setContact(e.target.value)} maxLength={CONTACT_MAX} />
       </div>
       {refus && <p {...propsAnnonce("erreur")} style={{ color: "var(--danger)", fontSize: 14, margin: "0 0 16px" }}>{refus}</p>}
       <Button type="submit" loading={envoi === "en_cours"} fullWidth>Envoyer le signalement</Button>

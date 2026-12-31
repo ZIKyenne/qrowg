@@ -1,6 +1,7 @@
 import { typoFr } from "@/lib/typographieFr"
 import type { Metadata } from "next"
 import FormulaireDeSignalement from "./FormulaireDeSignalement"
+import QrowgLogo from "@/components/QrowgLogo"
 
 // « Signaler ce contenu » (vague 2, point 6). On arrive ici depuis le pied d'une
 // page publique (?page=<slug>) ou d'un écran de QR (?qr=<code>). Hors index :
@@ -19,19 +20,20 @@ export default async function SignalerPage({ searchParams }: { searchParams: Pro
   const page = un(p.page), qr = un(p.qr)
   const cible = page ? { cible: "page" as const, reference: page } : qr ? { cible: "qr" as const, reference: qr } : null
   return (
-    <main style={{ minHeight: "100vh", background: "#080808", color: "#F5F0E8", fontFamily: "DM Sans, Arial, sans-serif", display: "flex", justifyContent: "center", padding: "48px 20px" }}>
+    <main style={{ minHeight: "100vh", background: "var(--bg)", color: "var(--ink)", fontFamily: "'DM Sans',system-ui,sans-serif", display: "flex", justifyContent: "center", padding: "48px 20px" }}>
       <div style={{ maxWidth: 520, width: "100%" }}>
-        <h1 style={{ fontSize: 26, fontWeight: 700, margin: "0 0 10px" }}>Signaler un contenu</h1>
-        <p style={{ fontSize: 15, lineHeight: 1.65, color: "#BDB6A8", margin: "0 0 28px" }}>
+        <a href="/" aria-label="QRowg — accueil" style={{ display: "inline-flex", alignItems: "center", minHeight: 44, textDecoration: "none", marginBottom: 16 }}><QrowgLogo size={26} /></a>
+        <h1 style={{ fontFamily: "var(--police-titre)", fontSize: 26, fontWeight: 700, margin: "0 0 10px" }}>Signaler un contenu</h1>
+        <p style={{ fontSize: 15, lineHeight: 1.65, color: "var(--muted)", margin: "0 0 28px" }}>
           {typoFr("Une page ou un QR code hébergé sur QRowg vous semble frauduleux, dangereux ou illicite ? Dites-le-nous : chaque signalement est examiné, et un contenu dangereux est suspendu.")}
         </p>
         {cible
           ? <FormulaireDeSignalement cible={cible.cible} reference={cible.reference} />
           : <>
-              <p role="status" style={{ fontSize: 15, lineHeight: 1.65, color: "#F5F0E8", margin: "0 0 20px" }}>
-                {typoFr("Ce lien ne désigne aucun contenu. Utilisez le lien « Signaler » en bas de la page ou de l'écran concerné, ou écrivez à ")}<a href="mailto:contact@qrowg.com" style={{ color: "#C9A84C" }}>contact@qrowg.com</a> en indiquant son adresse.
+              <p role="status" style={{ fontSize: 15, lineHeight: 1.65, color: "var(--ink)", margin: "0 0 20px" }}>
+                {typoFr("Ce lien ne désigne aucun contenu. Utilisez le lien « Signaler » en bas de la page ou de l'écran concerné, ou écrivez à ")}<a href="mailto:contact@qrowg.com" style={{ color: "var(--ink)", textUnderlineOffset: 3 }}>contact@qrowg.com</a> en indiquant son adresse.
               </p>
-              <a href="/" style={{ fontSize: 14, color: "#BDB6A8", textDecoration: "underline", textUnderlineOffset: 3 }}>Revenir à l&apos;accueil de QRowg</a>
+              <a href="/" style={{ fontSize: 14, color: "var(--muted)", textDecoration: "underline", textUnderlineOffset: 3 }}>Revenir à l&apos;accueil de QRowg</a>
             </>}
       </div>
     </main>
