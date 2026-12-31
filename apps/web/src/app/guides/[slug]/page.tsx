@@ -130,13 +130,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               )}
               {s.table && (
                 <div style={{ overflowX: "auto", border: `1px solid ${BOR}`, borderRadius: 12, marginTop: 6 }}>
-                  <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 420 }}>
+                  <table style={{ borderCollapse: "collapse", width: "100%" }}>
                     <thead><tr>{s.table.head.map((h, j) => (
-                      <th key={j} style={{ textAlign: "left", padding: "11px 14px", borderBottom: `1px solid ${BOR}`, color: "var(--ink)", fontSize: 14, fontWeight: 650, background: "rgba(255,255,255,0.02)" }}>{typoFr(h)}</th>
+                      <th key={j} style={{ textAlign: "left", padding: "11px 12px", borderBottom: `1px solid ${BOR}`, color: "var(--ink)", fontSize: 14, fontWeight: 650, background: "rgba(255,255,255,0.02)" }}>{typoFr(h)}</th>
                     ))}</tr></thead>
                     <tbody>{s.table.rows.map((row, r) => (
                       <tr key={r}>{row.map((cell, c) => (
-                        <td key={c} style={{ padding: "11px 14px", borderBottom: r < s.table!.rows.length - 1 ? "1px solid rgba(255,255,255,0.06)" : "none", color: c === 0 ? INK : "#D8D2C6", fontSize: 14, fontWeight: c === 0 ? 600 : 400 }}>{typoFr(cell)}</td>
+                        <td key={c} style={{ padding: "11px 12px", borderBottom: r < s.table!.rows.length - 1 ? "1px solid rgba(255,255,255,0.06)" : "none", color: c === 0 ? INK : "#D8D2C6", fontSize: 14, fontWeight: c === 0 ? 600 : 400 }}>{typoFr(cell)}</td>
                       ))}</tr>
                     ))}</tbody>
                   </table>
