@@ -84,10 +84,9 @@ export function PricingSection() {
                       display:flex; flex-direction:column;
                       transition:transform 0.3s var(--mo-ease-spring), box-shadow 0.3s, border-color 0.25s; }
         .plan-pied  { margin-top:auto; }
-        .plan-card:hover { transform:translateY(-6px); }
-        .plan-card.highlight { transform:translateY(-10px); box-shadow:0 22px 50px rgba(0,0,0,0.45); }
-        .plan-card.highlight:hover { transform:translateY(-16px); }
-        @media(max-width:1024px){ .plans-grid{ grid-template-columns:repeat(2,1fr)!important; max-width:680px!important; margin:0 auto!important; } .plan-card.highlight{ transform:none!important; } .plan-card.highlight:hover{ transform:translateY(-6px)!important; } }
+        /* v1467 : plus de carte surélevée ni de soulèvement au survol (ombre de 50 px) : comme sur /upgrade,
+           la formule conseillée se distingue par son badge et son bouton plein, les quatre boutons sont alignés. */
+        @media(max-width:1024px){ .plans-grid{ grid-template-columns:repeat(2,1fr)!important; max-width:680px!important; margin:0 auto!important; } }
         /* En une seule colonne, il n'y a plus rien à aligner : la bande du badge
            deviendrait 50 px de vide en tête de chaque carte. Seule celle qui
            porte vraiment un badge la garde. */
@@ -159,9 +158,7 @@ export function PricingSection() {
                   : "var(--line)"),
                 boxShadow: "none",
                 opacity: visible ? 1 : 0,
-                transform: visible
-                  ? (plan.highlight ? "scale(1.04)" : "translateY(0)")
-                  : "translateY(28px)",
+                transform: visible ? "translateY(0)" : "translateY(28px)",
                 transition: `opacity 0.5s ease ${i * 0.12}s, transform 0.5s ease ${i * 0.12}s, border-color 0.25s, box-shadow 0.3s`,
               }}
             >
@@ -247,12 +244,12 @@ export function PricingSection() {
                 <ButtonLink href={plan.isFree ? plan.ctaHref : lienVersOffre(plan.id, annual)} variant={plan.highlight ? "primary" : "secondary"} fullWidth>
                   {plan.cta}
                 </ButtonLink>
-                {plan.note && (
-                  <p style={{
-                    color:"var(--texte-discret)", fontSize:11,
-                    textAlign:"center", margin:"12px 0 0", lineHeight:1.5,
-                  }}>{plan.note}</p>
-                )}
+                {/* La ligne de note réserve sa place sur toutes les cartes : sans elle, le
+                    bouton de la carte gratuite (seule à en avoir une) montait plus haut que les autres. */}
+                <p aria-hidden={plan.note ? undefined : true} style={{
+                  color:"var(--texte-discret)", fontSize:11,
+                  textAlign:"center", margin:"12px 0 0", lineHeight:1.5, minHeight: "1.5em",
+                }}>{plan.note}</p>
               </div>
             </div>
           ))}

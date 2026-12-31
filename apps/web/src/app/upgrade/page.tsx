@@ -264,8 +264,8 @@ export default function UpgradePage() {
           {/* v1397 : la bande de l'étiquette « Recommandé » est réservée sur TOUTES les cartes tant
               qu'elles sont côte à côte — sinon le titre et le prix de la carte conseillée descendaient
               de 20 px par rapport à ses voisines. En une colonne, seule la carte étiquetée la garde. */}
-          <style>{`.up-carte { padding: 46px 22px 26px; } .up-sous { min-height: 4.35em; } @media (max-width: 560px) { .up-carte:not(.up-carte--badge) { padding-top: 26px; } .up-sous { min-height: 0; } }`}</style>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: 16, alignItems: "start" }}>
+          <style>{`.up-carte { padding: 46px 22px 26px; display: flex; flex-direction: column; } .up-carte > ul { flex: 1 0 auto; } .up-sous { min-height: 4.35em; } @media (max-width: 560px) { .up-carte:not(.up-carte--badge) { padding-top: 26px; } .up-sous { min-height: 0; } }`}</style>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: 16, alignItems: "stretch" }}>
             {PLANS.map(plan => {
               // « Actuel » n'a de sens que pour un compte : un visiteur n'a pas de plan.
               const isCurrentPlan = signedIn === true && currentPlan === plan.id
