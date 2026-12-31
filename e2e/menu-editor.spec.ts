@@ -22,7 +22,7 @@ test.describe("éditeur menu — import + prompt IA", () => {
     await expect(page.getByText("Remplir le menu avec une photo (IA)")).toBeVisible()
     // le prompt contient le format attendu par le parseur
     await expect(page.locator("pre")).toContainText("Nom;Prix;Description")
-    await expect(page.getByText("Copier le prompt")).toBeVisible()
+    await expect(page.getByText("Copier le texte")).toBeVisible()
     await expect(page.getByRole("link", { name: /Ouvrir ChatGPT/ })).toHaveAttribute("href", /chatgpt\.com/)
   })
 })

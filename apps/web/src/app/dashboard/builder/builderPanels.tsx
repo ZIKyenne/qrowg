@@ -78,8 +78,8 @@ Tiramisu;6,50€;Fait maison`
                 <button onClick={() => setHelpOpen(false)} aria-label="Fermer" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, color: MUTED, cursor: "pointer", width: 28, height: 28 }}><X size={14} /></button>
               </div>
               <ol style={{ color: "var(--ink)", fontSize: 13, lineHeight: 1.6, margin: "0 0 12px", paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
-                <li>Copiez le prompt ci-dessous.</li>
-                <li>Ouvrez ChatGPT, collez le prompt et <b>ajoutez une photo</b> de votre carte.</li>
+                <li>Copiez le texte ci-dessous.</li>
+                <li>Ouvrez ChatGPT, collez ce texte et <b>ajoutez une photo</b> de votre carte.</li>
                 <li>Copiez la réponse de ChatGPT.</li>
                 <li>Collez-la dans le champ d'import de la section, puis validez.</li>
               </ol>
@@ -90,7 +90,7 @@ Tiramisu;6,50€;Fait maison`
                 <button type="button" onClick={copyPrompt}
                   className={copied ? undefined : "da-btn-primary da-btn-primary--sm"}
                   style={copied ? { flex: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "11px", borderRadius: 10, border: "none", background: "color-mix(in srgb, var(--success) 15%, transparent)", color: "var(--success)", fontSize: 13, fontWeight: 700, cursor: "pointer" } : { flex: 1, justifyContent: "center" }}>
-                  {copied ? <><Check size={15} /> Copié</> : <><Copy size={15} /> <span>Copier le prompt</span></>}
+                  {copied ? <><Check size={15} /> Copié</> : <><Copy size={15} /> <span>Copier le texte</span></>}
                 </button>
                 <ButtonLink href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" variant="ghost" size="sm" rightIcon={<ExternalLink size={14} aria-hidden />}>Ouvrir ChatGPT</ButtonLink>
               </div>
