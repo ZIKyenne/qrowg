@@ -82,7 +82,7 @@ describe("le plan gratuit annonce partout ce que la source de vérité contient"
   it("la carte de l'accueil annonce le même nombre que le tableau comparatif", () => {
     const ligneQr = PLAN_COMPARISON.find(l => l.feature === "QR vers un lien")
     expect(ligneQr?.free).toBe("Illimités")
-    expect(accueil, "la carte gratuite doit dire « illimités »").toMatch(/QR vers un lien illimités, dont 1 modifiable/)
+    expect(accueil, "la carte gratuite doit dire « illimités »").toMatch(/QR vers un lien : illimités, dont 1 modifiable/)
   })
 
   it("l'accueil ne promet plus d'essai mensuel de QR dynamique", () => {

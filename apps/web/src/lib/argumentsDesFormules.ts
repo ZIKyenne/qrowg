@@ -4,7 +4,6 @@
 // Le détail complet vit dans le comparatif (PLAN_COMPARISON, lib/plans).
 
 import { detailMesure } from "./ceQueMesureLeProduit"
-import { DUREE_ESSAI_JOURS } from "./essaiGratuit"
 
 // Bénéfices orientés résultat (Pb 12) — on vend ce que ça apporte, pas une liste de specs.
 //
@@ -17,8 +16,10 @@ import { DUREE_ESSAI_JOURS } from "./essaiGratuit"
 // qu'elle affirme, non.
 export const ARGUMENTS_DES_FORMULES: Record<string, { text: string; ok: boolean; preuve?: string }[]> = {
   free: [
-    { text: `1 page en ligne avec son QR, pendant ${DUREE_ESSAI_JOURS} jours`, ok: true, preuve: "limits.pages" },
-    { text: "QR vers un lien illimités, dont 1 modifiable après impression", ok: true, preuve: "limits.qr" },
+    // 31 déc. : la durée est déjà dite à côté du prix (« 0 € pendant 30 jours ») sur
+    // les deux écrans qui montrent cette liste ; la répéter une ligne plus bas pesait.
+    { text: "1 page en ligne avec son QR", ok: true, preuve: "limits.pages" },
+    { text: "QR vers un lien : illimités, dont 1 modifiable après impression", ok: true, preuve: "limits.qr" },
     { text: "Vues illimitées", ok: true, preuve: "limits.views" },
     { text: "Statistiques des pages : jour, appareil, pays", ok: true, preuve: "produit:app/dashboard/analytics/AnalyticsClient.tsx" },
     // L'atelier d'impression est gratuit pour tous : il était vendu dans la

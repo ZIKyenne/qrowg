@@ -148,7 +148,7 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
     limits: { pages: 1, views: null, qr: null, dyn: 1, team: null },
     caps: { printStudio: true, qrStudioAdvanced: false, ai: false, removeBranding: false, pageIntro: false, exportFormats: ["png"],
             dynStatsDetaillees: false, dynDomaineMarque: false, dynSecuriteLien: false, dynEnMasse: false, apiAppelsMois: null },
-    features: [`1 page, en ligne ${DUREE_ESSAI_JOURS} jours`, "Vues illimitées", "QR vers un lien illimités, dont 1 modifiable", "Mention QRowg visible", "Statistiques de base"],
+    features: [`1 page, en ligne ${DUREE_ESSAI_JOURS} jours`, "Vues illimitées", "QR vers un lien : illimités, dont 1 modifiable", "Mention QRowg visible", "Statistiques de base"],
     perks: [
       { text: `1 page en ligne avec son QR, pendant ${DUREE_ESSAI_JOURS} jours`, included: true, preuve: "limits.pages", groupe: "Pages" },
       // « un QR imprimé ne s'arrête jamais » : faux sur ce plan. Un retour au
@@ -156,7 +156,7 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
       // supports imprimés sur six, pour qui en avait six (lot v82). La promesse
       // porte sur ce qu'elle peut tenir : le nombre de vues.
       { text: "Vues illimitées", included: true, preuve: "limits.views", groupe: "Pages" },
-      { text: "QR vers un lien illimités et permanents", included: true, preuve: "limits.qr", groupe: "QR codes" },
+      { text: "QR vers un lien : illimités et permanents", included: true, preuve: "limits.qr", groupe: "QR codes" },
       { text: "1 QR modifiable après impression", included: true, preuve: "limits.dyn", groupe: "QR codes" },
       { text: "Hébergement inclus", included: true, preuve: "produit:app/[slug]/page.tsx", groupe: "Pages" },
       { text: "Statistiques des pages : jour, appareil, pays", included: true, preuve: "produit:app/dashboard/analytics/AnalyticsClient.tsx", groupe: "Statistiques" },
@@ -191,12 +191,12 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
     limits: { pages: 3, views: null, qr: null, dyn: 5, team: null },
     caps: { printStudio: true, qrStudioAdvanced: true, ai: false, removeBranding: true, pageIntro: false, exportFormats: ["png", "png-t", "webp"],
             dynStatsDetaillees: false, dynDomaineMarque: false, dynSecuriteLien: false, dynEnMasse: false, apiAppelsMois: null },
-    features: ["3 QR de page actifs", "QR vers un lien illimités, dont 5 modifiables", "Sans mention QRowg", "QR personnalisé : couleurs, formes, logo", "QR sans fond (PNG transparent)"],
+    features: ["3 QR de page actifs", "QR vers un lien : illimités, dont 5 modifiables", "Sans mention QRowg", "QR personnalisé : couleurs, formes, logo", "QR sans fond (PNG transparent)"],
     perks: [
       { text: "3 QR de page actifs (une page en ligne par QR)", included: true, preuve: "limits.pages", groupe: "Pages" },
       { text: "Vues illimitées", included: true, preuve: "limits.views", groupe: "Pages" },
       { text: "Hébergement inclus", included: true, preuve: "produit:app/[slug]/page.tsx", groupe: "Pages" },
-      { text: "QR vers un lien illimités", included: true, preuve: "limits.qr", groupe: "QR codes" },
+      { text: "QR vers un lien : illimités", included: true, preuve: "limits.qr", groupe: "QR codes" },
       { text: "5 QR modifiables après impression", included: true, preuve: "limits.dyn", groupe: "QR codes" },
       { text: "Changer la destination sans réimprimer", included: true, preuve: "produit:app/dashboard/qr-link/page.tsx", groupe: "QR codes" },
       { text: "Mention QRowg retirée", included: true, preuve: "caps.removeBranding", groupe: "Image de marque" },
@@ -221,12 +221,12 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
     limits: { pages: 10, views: null, qr: null, dyn: 20, team: null },
     caps: { printStudio: true, qrStudioAdvanced: true, ai: true, removeBranding: true, pageIntro: true, exportFormats: ["png", "png-t", "webp", "svg", "pdf"],
             dynStatsDetaillees: true, dynDomaineMarque: true, dynSecuriteLien: true, dynEnMasse: false, apiAppelsMois: 1000 },
-    features: ["10 QR de page actifs", "QR vers un lien illimités, dont 20 modifiables après impression", "Sans mention QRowg", "Votre nom de domaine", "Statistiques des QR, export et rapports", "QR personnalisé : couleurs, formes, logo"],
+    features: ["10 QR de page actifs", "QR vers un lien : illimités, dont 20 modifiables après impression", "Sans mention QRowg", "Votre nom de domaine", "Statistiques des QR, export et rapports", "QR personnalisé : couleurs, formes, logo"],
     perks: [
       { text: "10 QR de page actifs, de quoi couvrir un commerce entier", included: true, preuve: "limits.pages", groupe: "Pages" },
       { text: "Vues illimitées", included: true, preuve: "limits.views", groupe: "Pages" },
       { text: "Hébergement inclus", included: true, preuve: "produit:app/[slug]/page.tsx", groupe: "Pages" },
-      { text: "QR vers un lien illimités", included: true, preuve: "limits.qr", groupe: "QR codes" },
+      { text: "QR vers un lien : illimités", included: true, preuve: "limits.qr", groupe: "QR codes" },
       { text: "20 QR modifiables après impression", included: true, preuve: "limits.dyn", groupe: "QR codes" },
       { text: "Statistiques des pages : jour, appareil, pays", included: true, preuve: "produit:app/dashboard/analytics/AnalyticsClient.tsx", groupe: "Statistiques" },
       { text: "Changer la destination sans réimprimer", included: true, preuve: "produit:app/dashboard/qr-link/page.tsx", groupe: "QR codes" },
@@ -263,7 +263,7 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
       { text: "Vues illimitées", included: true, preuve: "limits.views", groupe: "Pages" },
       { text: "Hébergement inclus", included: true, preuve: "produit:app/[slug]/page.tsx", groupe: "Pages" },
       { text: "Tous les modèles", included: true, preuve: "produit:app/dashboard/templates/page.tsx", groupe: "Pages" },
-      { text: "QR vers un lien illimités", included: true, preuve: "limits.qr", groupe: "QR codes" },
+      { text: "QR vers un lien : illimités", included: true, preuve: "limits.qr", groupe: "QR codes" },
       { text: "QR modifiables après impression illimités", included: true, preuve: "limits.dyn", groupe: "QR codes" },
       { text: "Statistiques des pages : jour, appareil, pays", included: true, preuve: "produit:app/dashboard/analytics/AnalyticsClient.tsx", groupe: "Statistiques" },
       { text: "Changer la destination sans réimprimer", included: true, preuve: "produit:app/dashboard/qr-link/page.tsx", groupe: "QR codes" },
