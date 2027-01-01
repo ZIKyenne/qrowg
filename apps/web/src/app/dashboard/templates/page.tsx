@@ -813,21 +813,21 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
 
         {/* Nom */}
         <div style={{ marginBottom: 14 }}>
-          <Reglage nom="Nom affiché sur la page" style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 600 }}>{id => <input id={id} value={name} onChange={e => setName(e.target.value)} placeholder="Ex. : Le Comptoir" autoComplete="organization" style={inputStyle} autoFocus />}</Reglage>
-          {!nameValid && name.length > 0 && <p style={{ color: "var(--danger)", fontSize: 11, margin: "4px 0 0" }}>Le nom doit faire de 2 à 80 caractères.</p>}
+          <Reglage nom="Nom affiché sur la page" style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5, fontWeight: 600 }}>{id => <input id={id} value={name} onChange={e => setName(e.target.value)} placeholder="Ex. : Le Comptoir" autoComplete="organization" style={inputStyle} autoFocus />}</Reglage>
+          {!nameValid && name.length > 0 && <p style={{ color: "var(--danger)", fontSize: 12, margin: "4px 0 0" }}>Le nom doit faire de 2 à 80 caractères.</p>}
         </div>
 
         {/* Adresse de la page (« slug ») — masquée sans compte : elle se choisit au moment de publier. */}
         <div style={{ marginBottom: 14, display: guest ? "none" : undefined }}>
-          <Reglage nom="Adresse de la page" style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 600 }}>{id => <input id={id} value={slug} onChange={e => { setSlugTouched(true); setSlug(slugify(e.target.value)) }} placeholder="le-bistrot-parisien" style={{ ...inputStyle, fontFamily: "monospace" }} />}</Reglage>
+          <Reglage nom="Adresse de la page" style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5, fontWeight: 600 }}>{id => <input id={id} value={slug} onChange={e => { setSlugTouched(true); setSlug(slugify(e.target.value)) }} placeholder="le-bistrot-parisien" style={{ ...inputStyle, fontFamily: "monospace" }} />}</Reglage>
           <div style={{ display: "flex", alignItems: "center", gap: 6, margin: "5px 0 0", minHeight: 16 }}>
-            {slugStatus === "checking" && <span style={{ color: MUTED, fontSize: 11 }}>Vérification…</span>}
-            {slugStatus === "available" && <span style={{ color: "var(--success)", fontSize: 11, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}><Check size={12} aria-hidden /> Disponible</span>}
-            {slugStatus === "taken" && <span style={{ color: "var(--danger)", fontSize: 11, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}><X size={12} aria-hidden /> Déjà pris</span>}
-            {slugStatus === "reserved" && <span style={{ color: "var(--danger)", fontSize: 11, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}><X size={12} aria-hidden /> Adresse réservée</span>}
-            {slugStatus === "invalid" && <span style={{ color: "var(--warning)", fontSize: 11, fontWeight: 600 }}>2 à 60 caractères : minuscules, chiffres et tirets</span>}
+            {slugStatus === "checking" && <span style={{ color: MUTED, fontSize: 12 }}>Vérification…</span>}
+            {slugStatus === "available" && <span style={{ color: "var(--success)", fontSize: 12, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}><Check size={12} aria-hidden /> Disponible</span>}
+            {slugStatus === "taken" && <span style={{ color: "var(--danger)", fontSize: 12, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}><X size={12} aria-hidden /> Déjà pris</span>}
+            {slugStatus === "reserved" && <span style={{ color: "var(--danger)", fontSize: 12, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}><X size={12} aria-hidden /> Adresse réservée</span>}
+            {slugStatus === "invalid" && <span style={{ color: "var(--warning)", fontSize: 12, fontWeight: 600 }}>2 à 60 caractères : minuscules, chiffres et tirets</span>}
           </div>
-          <p style={{ color: MUTED, fontSize: 11, margin: "4px 0 0", fontFamily: "monospace" }}>qrowg.com/{slug || "..."}</p>
+          <p style={{ color: MUTED, fontSize: 12, margin: "4px 0 0", fontFamily: "monospace" }}>qrowg.com/{slug || "..."}</p>
           {(slugStatus === "taken") && suggestions.length > 0 && (
             <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginTop: 7 }}>
               {suggestions.map(s => (
@@ -864,7 +864,7 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
         {/* Style visuel (T3.b — moteur de templates) : un même métier, décliné en plusieurs ambiances. */}
         {lookOpen && styleOptions && styleOptions.length > 0 && (
           <div style={{ marginBottom: 16 }} data-testid="naming-style">
-            <label style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 7, fontWeight: 600 }}>Style visuel</label>
+            <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 7, fontWeight: 600 }}>Style visuel</label>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
               {styleOptions.map(s => {
                 const active = s.key === styleKey
@@ -880,7 +880,7 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
         {/* Disposition (T3.b) : densité des blocs (Standard / Compact / Aéré). */}
         {lookOpen && layoutOptions && layoutOptions.length > 0 && (
           <div style={{ marginBottom: 18 }} data-testid="naming-layout">
-            <label style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 7, fontWeight: 600 }}>Disposition</label>
+            <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 7, fontWeight: 600 }}>Disposition</label>
             <div style={{ display: "flex", gap: 6 }}>
               {layoutOptions.map(l => {
                 const active = l.key === layoutKey
@@ -909,7 +909,7 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
             </button>
           </span>
         </div>
-        <p style={{ color: MUTED, fontSize: 11, margin: "12px 0 0", textAlign: "center" }}>
+        <p style={{ color: MUTED, fontSize: 12, margin: "12px 0 0", textAlign: "center" }}>
           {guest ? "Aucun compte n'est demandé : votre page sera gardée dans ce navigateur." : "Vous pourrez modifier ce nom plus tard."}
         </p>
       </div>

@@ -1317,7 +1317,7 @@ export default function ProfilePage() {
                   </div>
 
                   {filteredRefs.length > 8 && (
-                    <p style={{ color:MUTED, fontSize:11, textAlign:"center" as const, margin:"4px 0 0" }}>
+                    <p style={{ color:MUTED, fontSize:12, textAlign:"center" as const, margin:"4px 0 0" }}>
                       +{filteredRefs.length - 8} autres filleuls
                     </p>
                   )}
@@ -1470,7 +1470,7 @@ export default function ProfilePage() {
                       style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:copiedKey==="new"?"rgba(57,255,143,0.12)":"rgba(255,255,255,0.06)", border:`1px solid ${copiedKey==="new"?"rgba(57,255,143,0.3)":"rgba(255,255,255,0.1)"}`, borderRadius:8, color:copiedKey==="new"?"var(--success)":"var(--ink)", fontSize:11, fontWeight:600, cursor:"pointer" }}>
                       {copiedKey==="new" ? <><Check size={12}/> Copiée</> : <><Copy size={12}/> Copier la clé</>}
                     </button>
-                    <p style={{ color:"rgba(57,255,143,0.5)", fontSize:11, margin:"8px 0 0" }}>
+                    <p style={{ color:"rgba(57,255,143,0.5)", fontSize:12, margin:"8px 0 0" }}>
                       Une fois cette fenêtre fermée, la clé complète ne s'affiche plus. Gardez-la dans un endroit sûr.
                     </p>
                   </div>
@@ -1550,16 +1550,16 @@ export default function ProfilePage() {
                         </div>
                         {/* Meta cle */}
                         <div style={{ display:"flex", gap:12, padding:"7px 13px", background:"rgba(0,0,0,0.15)", borderTop:"1px solid rgba(255,255,255,0.04)" }}>
-                          <span style={{ color:MUTED, fontSize:11 }}>Créée le {dateLisible(key.created_at, {day:"numeric",month:"short",year:"numeric"})}</span>
+                          <span style={{ color:MUTED, fontSize:12 }}>Créée le {dateLisible(key.created_at, {day:"numeric",month:"short",year:"numeric"})}</span>
                           {key.last_used_at ? (
-                            <span style={{ color:MUTED, fontSize:11 }}>
+                            <span style={{ color:MUTED, fontSize:12 }}>
                               Utilisée {leJour(key.last_used_at)}
                             </span>
                           ) : (
-                            <span style={{ color:MUTED, fontSize:11 }}>Jamais utilisée</span>
+                            <span style={{ color:MUTED, fontSize:12 }}>Jamais utilisée</span>
                           )}
                           {key.expires_at && (
-                            <span style={{ color:new Date(key.expires_at)<new Date()?"var(--danger)":MUTED, fontSize:11 }}>
+                            <span style={{ color:new Date(key.expires_at)<new Date()?"var(--danger)":MUTED, fontSize:12 }}>
                               {new Date(key.expires_at)<new Date() ? "Expirée le" : "Expire le"} {dateLisible(key.expires_at, {day:"numeric",month:"short",year:"numeric"})}
                             </span>
                           )}
