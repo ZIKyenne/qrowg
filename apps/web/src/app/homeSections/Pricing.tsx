@@ -78,21 +78,19 @@ export function PricingSection() {
            nombre de lignes, les trois boutons finissaient à trois hauteurs
            différentes — sur une grille de tarifs, c'est le premier endroit où
            l'œil cherche une comparaison.
-           La bande du badge est maintenant réservée sur les TROIS cartes, et la
-           carte est une colonne dont le bas est poussé par margin-top:auto. */
-        .plan-card  { border-radius:18px; padding:50px 20px 24px; position:relative; overflow:hidden;
+           La carte est une colonne dont le bas est poussé par margin-top:auto.
+           1er janv. 2027 : plus de pastille « Recommandé » au-dessus du nom (ni de
+           bande vide réservée pour elle) : le mot suit le nom, comme sur /upgrade. */
+        .plan-card  { border-radius:18px; padding:26px 20px 24px; position:relative; overflow:hidden;
                       display:flex; flex-direction:column;
                       transition:transform 0.3s var(--mo-ease-spring), box-shadow 0.3s, border-color 0.25s; }
         .plan-pied  { margin-top:auto; }
         /* v1467 : plus de carte surélevée ni de soulèvement au survol (ombre de 50 px) : comme sur /upgrade,
-           la formule conseillée se distingue par son badge et son bouton plein, les quatre boutons sont alignés. */
+           la formule conseillée se distingue par le mot qui suit son nom et son bouton plein, les quatre boutons sont alignés. */
         @media(max-width:1024px){ .plans-grid{ grid-template-columns:repeat(2,1fr)!important; max-width:680px!important; margin:0 auto!important; } }
-        /* En une seule colonne, il n'y a plus rien à aligner : la bande du badge
-           deviendrait 50 px de vide en tête de chaque carte. Seule celle qui
-           porte vraiment un badge la garde. */
         /* Téléphone (30 déc.) : les quatre cartes empilées faisaient 2 600 px. Elles forment une
            rangée qu'on fait glisser ; la carte suivante dépasse au bord : on voit qu'il y en a d'autres. */
-        @media(max-width:560px){ .plan-card{ padding-top:24px; } .plan-card.highlight{ padding-top:50px; }
+        @media(max-width:560px){ .plan-card{ padding-top:24px; }
           .plans-grid{ display:flex!important; max-width:none!important; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px!important;
             margin:0 calc(-1 * var(--gouttiere))!important; padding:12px var(--gouttiere) 10px; scrollbar-width:none; overscroll-behavior-x:contain; }
           .plans-grid::-webkit-scrollbar{ display:none; }
@@ -162,22 +160,11 @@ export function PricingSection() {
                 transition: `opacity 0.5s ease ${i * 0.12}s, transform 0.5s ease ${i * 0.12}s, border-color 0.25s, box-shadow 0.3s`,
               }}
             >
-              {/* Badge */}
-              {plan.badge && (
-                <div style={{
-                  position:"absolute", top:14, left:"50%", transform:"translateX(-50%)",
-                  background:"var(--surface-2)", border:"1px solid var(--line-strong)",
-                  borderRadius:20, padding:"4px 14px",
-                  fontSize:11, fontWeight: 600, color:"var(--ink)",
-                  letterSpacing:0.5, whiteSpace:"nowrap", zIndex:3,
-                }}>{plan.badge}</div>
-              )}
-
               {/* Plan name */}
               <p style={{
                 color: "#F5F0E8", fontSize: 15, fontWeight:700,
                 margin:"0 0 4px",
-              }}>{plan.name}</p>
+              }}>{plan.name}{plan.badge && <span style={{ color: "var(--muted)", fontWeight: 600, fontSize: 13 }}> · {plan.badge}</span>}</p>
               <p style={{ color:"var(--texte-discret)", fontSize:12,
                 margin:"0 0 20px", lineHeight:1.4, minHeight:"2.8em" }}>{plan.tagline}</p>
 
