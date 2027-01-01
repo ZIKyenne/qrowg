@@ -1,7 +1,9 @@
 // La vue du pilotage — sans état, rendue côté serveur.
 import { PageHeader } from "@/components/ui/PageHeader"
 import { PLANS } from "@/lib/plans"
-import type { Pilotage } from "@/lib/pilotage"
+import { SCANS_POUR_ETRE_ACTIF, type Pilotage } from "@/lib/pilotage"
+
+const euros = (n: number) => `${n.toFixed(2).replace(".", ",")}\u00A0€`
 import { dureeLisible, type Mediane, type MesuresParcours, type MesuresStudio, type Part } from "@/lib/studio/mesures"
 import { LIBELLE_USAGE } from "@/lib/studio/preferences"
 import type { SemaineDuParcours } from "@/lib/studio/entonnoir"
@@ -73,6 +75,18 @@ export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pi
         <p role="alert" style={{ color: "var(--danger)", fontSize: 14 }}>{erreur}</p>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          {/* Feuille de route 2027 : l'indicateur n°1 passe avant tout le reste. */}
+          <section className="qd-carte" aria-labelledby="t-etoile" style={{ padding: 16 }}>
+            <h2 id="t-etoile" style={{ fontSize: 16, margin: "0 0 6px", color: "var(--ink)" }}>Établissements actifs</h2>
+            <p style={{ margin: 0, fontSize: 28, fontWeight: 700, color: "var(--ink)", fontVariantNumeric: "tabular-nums" }}>
+              {pilotage.etablissementsActifs.nombre}
+              {pilotage.etablissementsActifs.objectif && <span style={{ fontSize: 14, fontWeight: 500, color: MUTED }}> sur {pilotage.etablissementsActifs.objectif.actifs} visés {pilotage.etablissementsActifs.objectif.libelle}</span>}
+            </p>
+            <p style={{ margin: "6px 0 0", fontSize: 13, color: MUTED, lineHeight: 1.5 }}>
+              {typoFr(`Actif : au moins ${SCANS_POUR_ETRE_ACTIF} scans hors robots sur les 30 derniers jours (une page en ligne et un QR posé en salle). Revenu mensuel : ${euros(pilotage.revenu.mensuelEuros)}${pilotage.etablissementsActifs.objectif ? `, ${pilotage.revenu.payants} payant${pilotage.revenu.payants > 1 ? "s" : ""} sur ${pilotage.etablissementsActifs.objectif.payants} visés` : ""}.`)}
+            </p>
+          </section>
+
           <section className="qd-carte" aria-labelledby="t-activation" style={{ overflowX: "auto" }}>
             <h2 id="t-activation" style={{ fontSize: 16, margin: "16px 16px 4px", color: "var(--ink)" }}>Activation · comptes créés sur {pilotage.fenetreJours} jours</h2>
             <table style={{ width: "100%", borderCollapse: "collapse" }}>

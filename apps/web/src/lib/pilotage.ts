@@ -11,7 +11,22 @@
 // Règle maison : sous le seuil, pas de pourcentage — « 2 sur 3 » n'est pas
 // « 67 % ». Module PUR : la page serveur lit, ce module calcule.
 
+import { PLANS } from "./plans"
+
+const PRIX_MENSUEL: Record<string, number> = Object.fromEntries(Object.entries(PLANS).map(([id, p]) => [id, p.priceMonthly]))
+
 export const SEUIL_TAUX = 10
+
+/** Feuille de route 2027 (docs/ROADMAP-BUSINESS-2027.md, § 3.5) : un établissement
+ *  est ACTIF quand ses pages ont reçu au moins 20 scans humains sur 30 jours —
+ *  une page en ligne ET un QR réellement posé en salle. C'est l'indicateur n°1. */
+export const SCANS_POUR_ETRE_ACTIF = 20
+export const OBJECTIFS_2027: { avant: string; libelle: string; actifs: number; payants: number }[] = [
+  { avant: "2027-01-31", libelle: "fin janvier", actifs: 10, payants: 2 },
+  { avant: "2027-03-31", libelle: "fin mars", actifs: 30, payants: 10 },
+  { avant: "2027-06-30", libelle: "fin juin", actifs: 80, payants: 40 },
+  { avant: "2027-12-31", libelle: "fin décembre", actifs: 300, payants: 150 },
+]
 const JOUR = 864e5
 
 /** `parrain` : profiles.referred_by — le compte dont le code a servi à l'inscription. */
@@ -36,7 +51,10 @@ export type Pilotage = {
   fenetreJours: number
   etapes: Etape[]
   retention: { comptesDePlusDe30j: number; actifsSur30j: number; taux: number | null }
-  revenu: { payants: number; parPlan: Record<string, number>; resiliationsProgrammees: number; impayes: number }
+  /** L'indicateur n°1 et le prochain objectif daté (null une fois 2027 passée). */
+  etablissementsActifs: { nombre: number; objectif: (typeof OBJECTIFS_2027)[number] | null }
+  /** `mensuelEuros` : au tarif mensuel de chaque formule — un abonnement annuel y compte comme 12 mois au prix mensuel (estimation). */
+  revenu: { payants: number; parPlan: Record<string, number>; resiliationsProgrammees: number; impayes: number; mensuelEuros: number }
   /** Kit de démarchage : comptes de la fenêtre inscrits avec VOTRE code de parrainage. null : pas demandé. */
   demarchage: { inscrits: number; publies: number } | null
   nonMesure: string[]
@@ -60,6 +78,8 @@ export function calculerPilotage(
   fenetreJours = 90,
   /** L'administrateur qui regarde : ses filleuls sont les comptes venus du démarchage. */
   moi: string | null = null,
+  /** Prix mensuel par formule : ceux de lib/plans (données pures) par défaut. */
+  prixMensuel: Record<string, number> = PRIX_MENSUEL,
 ): Pilotage {
   const debut = maintenant - fenetreJours * JOUR
   const cohorte = e.comptes.filter(c => Date.parse(c.inscritLe) >= debut)
@@ -101,6 +121,17 @@ export function calculerPilotage(
   const anciens = new Set(e.comptes.filter(c => Date.parse(c.inscritLe) <= il30).map(c => c.id))
   const actifs = new Set(e.scans.filter(s => Date.parse(s.scanned_at) >= il30).map(s => proprietaire.get(s.page_id)).filter((u): u is string => !!u && anciens.has(u)))
 
+  // Indicateur n°1 : scans humains des 30 derniers jours, par propriétaire.
+  const scans30 = new Map<string, number>()
+  for (const s of e.scans) {
+    if (Date.parse(s.scanned_at) < il30) continue
+    const u = proprietaire.get(s.page_id)
+    if (u) scans30.set(u, (scans30.get(u) ?? 0) + 1)
+  }
+  const nombreActifs = [...scans30.values()].filter(n => n >= SCANS_POUR_ETRE_ACTIF).length
+  const aujourdhui = new Date(maintenant).toISOString().slice(0, 10)
+  const objectif = OBJECTIFS_2027.find(o => o.avant >= aujourdhui) ?? null
+
   const enCours = e.abonnements.filter(a => PAYANT.has(a.status ?? ""))
   const parPlan: Record<string, number> = {}
   for (const a of enCours) parPlan[a.plan ?? "inconnu"] = (parPlan[a.plan ?? "inconnu"] ?? 0) + 1
@@ -113,10 +144,12 @@ export function calculerPilotage(
     demarchage,
     etapes,
     retention: { comptesDePlusDe30j: anciens.size, actifsSur30j: actifs.size, taux: taux(actifs.size, anciens.size) },
+    etablissementsActifs: { nombre: nombreActifs, objectif },
     revenu: {
       payants: enCours.length, parPlan,
       resiliationsProgrammees: enCours.filter(a => a.cancel_at_period_end).length,
       impayes: enCours.filter(a => a.status === "past_due").length,
+      mensuelEuros: Math.round(enCours.filter(a => a.status !== "trialing").reduce((t, a) => t + (prixMensuel[a.plan ?? ""] ?? 0), 0) * 100) / 100,
     },
     nonMesure: [
       "Export réellement terminé (l'impression passe par le navigateur ; aucun retour n'arrive en base)",
