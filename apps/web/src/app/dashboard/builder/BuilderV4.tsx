@@ -1621,10 +1621,11 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               )}
               {!preview && <div data-barre-collante="" style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12, padding: "6px 12px", background: "color-mix(in srgb, var(--bg) 88%, transparent)", border: "1px solid var(--line)", borderRadius: 9, backdropFilter: "blur(10px)", position: "sticky", top: 0, zIndex: 10 }}>
                 <span style={{ fontSize: 13, color: "var(--muted)", fontWeight: 700 }}>Page</span>
-                <span style={{ background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 6, padding: "2px 7px", fontSize: 11, color: "var(--ink)" }}>{blocks.length} bloc{blocks.length!==1?"s":""}</span>
+                {/* 1er janv. 2027 : des faits en texte, plus de pastilles. */}
+                <span style={{ fontSize: 12, color: "var(--muted)" }}>· {blocks.length} bloc{blocks.length!==1?"s":""}</span>
                 {blocks.filter(b => b.draft).length > 0 && (
-                  <span style={{ background: "color-mix(in srgb, var(--warning) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--warning) 25%, transparent)", borderRadius: 6, padding: "2px 6px", fontSize: 11, color: "var(--warning)", display: "inline-flex", alignItems: "center", gap: 3 }}>
-                    <Pencil size={9} /> {blocks.filter(b => b.draft).length} brouillon{blocks.filter(b => b.draft).length > 1 ? "s" : ""}
+                  <span style={{ fontSize: 12, color: "var(--warning)", fontWeight: 600 }}>
+                    · {blocks.filter(b => b.draft).length} brouillon{blocks.filter(b => b.draft).length > 1 ? "s" : ""}
                   </span>
                 )}
                 {guest && isMobile && draftState === "saved" && <span style={{ color: MUTED, fontSize: 11, marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 4 }}><Check size={11} /> Brouillon gardé</span>}

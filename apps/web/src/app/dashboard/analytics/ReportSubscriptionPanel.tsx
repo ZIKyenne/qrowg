@@ -27,20 +27,20 @@ interface Props {
 // et désormais vérifié aussi par /api/reports/subscribe.
 const PALIER_RAPPORTS = minPlanFor("dynStatsDetaillees")
 
+// 1er janv. 2027 : plus de couleur par fréquence (or pour l'une, vert pour
+// l'autre) ni de pastille « ACTIF » : l'interrupteur, doré comme partout, dit l'état.
 const FREQ_CONFIG = {
   weekly: {
     label:   "Hebdomadaire",
     desc:    "Chaque lundi : résumé de la semaine passée",
     icon:    <Calendar size={16} />,
     detail:  "Visites, scans et liens de la semaine, comparés à la précédente",
-    color:   "var(--accent)",
   },
   monthly: {
     label:   "Mensuel",
     desc:    "Le 1er de chaque mois : bilan du mois",
     icon:    <BarChart2 size={16} />,
     detail:  "Évolution du mois, pages et liens les plus consultés",
-    color:   "var(--success)",
   },
 } as const
 
@@ -167,21 +167,16 @@ export default function ReportSubscriptionPanel({ userEmail, plan }: Props) {
                 const ok   = saved === freq
 
                 return (
-                  <div key={freq} style={{ padding: "16px 18px", background: on ? `color-mix(in srgb, ${cfg.color} 3%, transparent)` : "rgba(255,255,255,0.02)", border: on ? `1px solid color-mix(in srgb, ${cfg.color} 19%, transparent)` : "1px solid var(--line)", borderRadius: 12, transition: "all 0.2s" }}>
+                  <div key={freq} style={{ padding: "16px 18px", background: "rgba(255,255,255,0.02)", border: "1px solid var(--line)", borderRadius: 12, transition: "all 0.2s" }}>
                     <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
 
                       <div style={{ display: "flex", gap: 12, flex: 1 }}>
-                        <div style={{ width: 40, height: 40, background: on ? `color-mix(in srgb, ${cfg.color} 8%, transparent)` : "rgba(255,255,255,0.04)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>
+                        <div style={{ width: 40, height: 40, background: "rgba(255,255,255,0.04)", color: on ? "var(--ink)" : MUTED, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>
                           {cfg.icon}
                         </div>
                         <div style={{ flex: 1 }}>
                           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3 }}>
                             <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: 0 }}>{cfg.label}</p>
-                            {on && (
-                              <span style={{ background: `color-mix(in srgb, ${cfg.color} 13%, transparent)`, border: `1px solid color-mix(in srgb, ${cfg.color} 25%, transparent)`, borderRadius: 5, padding: "1px 6px", fontSize: 11.5, color: cfg.color, fontWeight: 700 }}>
-                                ACTIF
-                              </span>
-                            )}
                           </div>
                           <p style={{ color: MUTED, fontSize: 12, margin: "0 0 4px" }}>{cfg.desc}</p>
                           <p style={{ color: MUTED, fontSize: 11.5, margin: 0, opacity: 0.7 }}>{cfg.detail}</p>
@@ -195,7 +190,7 @@ export default function ReportSubscriptionPanel({ userEmail, plan }: Props) {
                       </div>
 
                       <button {...propsInterrupteur(`Rapport ${cfg.label.toLowerCase()}`, on, busy)} onClick={() => toggle(freq)} disabled={busy}
-                        style={{ width: 44, height: 24, borderRadius: 12, border: "none", background: on ? cfg.color : "rgba(255,255,255,0.1)", cursor: busy ? "wait" : "pointer", position: "relative", transition: "all 0.2s", flexShrink: 0, opacity: busy ? 0.7 : 1 }}>
+                        style={{ width: 44, height: 24, borderRadius: 12, border: "none", background: on ? "var(--accent)" : "rgba(255,255,255,0.1)", cursor: busy ? "wait" : "pointer", position: "relative", transition: "all 0.2s", flexShrink: 0, opacity: busy ? 0.7 : 1 }}>
                         {busy ? (
                           <Loader size={12} color={on ? "var(--bg)" : MUTED} style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", animation: "mo-spin 0.8s linear infinite" }} />
                         ) : ok ? (
