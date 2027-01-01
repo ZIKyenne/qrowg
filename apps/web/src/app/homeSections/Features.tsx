@@ -47,7 +47,7 @@ const FEATURES = [
     title: "Vos visuels et votre écran TV",
     desc: "Une soirée ajoutée à la page devient story, post, affiche, et passe sur l'écran du bar.",
     // Insécable : « Multi-sites » se coupait au trait d'union (« Multi- / sites »), en téléphone comme en bureau.
-    formule: PLANS.business.label,
+    formule: PLANS.pro.label,
   },
 ] as const
 

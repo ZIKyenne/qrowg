@@ -436,7 +436,7 @@ const LIGNES_COMPARATIF: LigneComparatif[] = [
   { feature: "Personnalisation du QR", lire: p => p.caps.qrStudioAdvanced ? "Couleurs, formes, logo" : "De base" },
   { feature: "Atelier d'impression", lire: p => p.caps.printStudio ? "Inclus" : NON },
   // La promesse de l'accueil (réseaux et écran TV) : le Studio, dès Établissement (canStudio).
-  { feature: "Visuels réseaux et écran TV (Studio)", lire: p => PLAN_ORDER.indexOf(p.id) >= PLAN_ORDER.indexOf("business") ? OUI : NON },
+  { feature: "Visuels réseaux et écran TV (Studio)", lire: p => canStudio(p.id) ? OUI : NON },
   { feature: "Statistiques des pages", lire: () => "Jour, appareil, pays" },
   { feature: "Statistiques des QR vers un lien", lire: p => p.caps.dynStatsDetaillees ? "Détaillées + export" : "Total et dernier scan" },
   { feature: "Mot de passe · expiration d'un lien", lire: p => p.caps.dynSecuriteLien ? OUI : NON },

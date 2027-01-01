@@ -46,7 +46,10 @@ export const ARGUMENTS_DES_FORMULES: Record<string, { text: string; ok: boolean;
   // du dessous. « Changez la destination… » et « sans mention QRowg » figuraient déjà
   // chez Essentiel, juste à côté ; et le quota, 2ᵉ ligne chez Essentiel, arrivait ici
   // en dernier — on ne pouvait pas comparer d'un coup d'œil.
+  // 1er janv. 2027 (décision du propriétaire) : le Studio est l'argument de la formule
+  // principale — il passe de Multi-sites à Établissement, en tête de carte.
   pro: [
+    { text: "Vos visuels pour les réseaux et l'écran TV, prêts depuis votre page", ok: true, preuve: "produit:app/dashboard/studio/page.tsx" },
     { text: "10 pages avec leur QR", ok: true, preuve: "limits.pages" },
     { text: "20 QR vers un lien modifiables après impression", ok: true, preuve: "limits.dyn" },
     // 1er janv. 2027 : la même ligne que celle qu'Essentiel barre. Avant, la carte
@@ -58,11 +61,8 @@ export const ARGUMENTS_DES_FORMULES: Record<string, { text: string; ok: boolean;
     { text: "Votre propre nom de domaine", ok: true, preuve: "caps.dynDomaineMarque" },
     { text: "Tout ce que comprend Essentiel", ok: true, preuve: "caps.removeBranding" },
   ],
-  // La promesse de l'accueil (« sur les écrans et sur les réseaux ») se paie ici :
-  // elle doit donc se LIRE ici (30 déc. — elle n'apparaissait sur aucune carte).
   business: [
     { text: "Plusieurs établissements, une seule facture", ok: true, preuve: "limits.pages" },
-    { text: "Vos visuels pour les réseaux et l'écran TV, prêts depuis votre page", ok: true, preuve: "produit:app/dashboard/studio/page.tsx" },
     { text: "Travaillez à plusieurs, jusqu'à 5 membres", ok: true, preuve: "limits.team" },
     { text: "Plusieurs QR créés d'un coup depuis un tableur", ok: true, preuve: "caps.dynEnMasse" },
     { text: "Tout ce que comprend Établissement", ok: true, preuve: "caps.printStudio" },

@@ -12,17 +12,21 @@ import { creerUrl, creerUrlModele } from "../creer/entry"
 // désormais par l'usage SEO équivalent : même secteur, même modèle présélectionné.
 // Audit D2 : un cas d'usage qui énumère des blocs ouvre le modèle qui les CONTIENT
 // (vérifié par casDUsage.test) — pas une galerie où la promesse se perd.
-export const MODELE_DU_CAS: Record<string, string> = { restaurant: "resto_bistrot" }
+// 1er janv. 2027 (plan d'affaires) : six mois pour les bars et les restaurants seulement.
+// Les six métiers d'avant (indépendant, créateur, immobilier, événement…) sont partis :
+// l'accueil ne montre plus que le secteur visé, chaque cas ouvre le modèle qui tient sa démo.
+export const MODELE_DU_CAS: Record<string, string> = { restaurant: "resto_bistrot", bar: "resto_pub", fastfood: "resto_fastfood" }
 
 /** Ce que la démo annonce → le type de bloc du modèle qui le tient. */
 export const BLOC_DE_LA_DEMO: Record<string, string> = {
   "Carte des plats": "menu_section", "Réservations": "table_booking", "Avis Google": "google_review",
   "Avis clients": "testimonials", "Réseaux sociaux": "social_links", "Horaires": "opening_hours", "Itinéraire": "google_maps_embed",
+  "Carte des boissons": "carte_boissons", "Happy hour": "happy_hour", "Wi-Fi": "wifi",
+  "Carte illustrée": "carte_illustree", "Annonce du jour": "announcement", "Bouton de commande": "cta_button",
 }
 
 export const USAGE_DU_CAS: Record<string, string> = {
-  restaurant: "restaurant", freelance: "carte-de-visite", creator: "instagram",
-  immo: "immobilier", event: "evenement", commerce: "boutique",
+  restaurant: "restaurant", bar: "bar", fastfood: "food-truck",
 }
 
 const USE_CASES = [
@@ -43,84 +47,36 @@ const USE_CASES = [
     cta: "Composer ma page restaurant",
   },
   {
-    id: "commerce",
-    icon: "commerce",
-    label: "Commerce local",
-    title: "Vos horaires, vos offres et votre itinéraire depuis la vitrine.",
-    desc: "Vos promotions, vos produits et vos horaires toujours à jour. Un scan depuis la rue suffit.",
+    id: "bar",
+    icon: "bar",
+    label: "Bar",
+    title: "La carte des boissons, l'happy hour et le Wi-Fi au même endroit.",
+    desc: "Le QR de la table ouvre votre carte à jour. Vous changez un prix ou l'heure de l'happy hour, c'est fait partout.",
     blocks: [
-      { icon:"promotion",  label:"Promotions",        note:"Offres du moment" },
-      { icon:"catalogue", label:"Catalogue produits", note:"Produits et prix" },
-      { icon:"horaires", label:"Horaires",           note:"Jours fériés inclus" },
-      { icon:"avis", label:"Avis clients",        note:"Lien Google / Tripadvisor" },
-      { icon:"lieu", label:"Itinéraire",          note:"Ouvre Google Maps" },
-      { icon:"message", label:"Contact rapide",      note:"WhatsApp ou appel" },
+      { icon:"menu", label:"Carte des boissons", note:"Prix modifiables à tout moment" },
+      { icon:"promotion", label:"Happy hour",      note:"« En cours » s'affiche tout seul" },
+      { icon:"wifi", label:"Wi-Fi",               note:"Le code, sans le demander au comptoir" },
+      { icon:"horaires", label:"Horaires",        note:"Fermetures exceptionnelles comprises" },
+      { icon:"lien", label:"Réseaux sociaux",     note:"Instagram, Facebook en un geste" },
+      { icon:"lieu", label:"Itinéraire",          note:"Google Maps intégré" },
     ],
-    cta: "Composer ma page commerce",
+    cta: "Composer ma page bar",
   },
   {
-    id: "freelance",
-    icon: "freelance",
-    label: "Indépendant",
-    title: "Vos services, vos réalisations et un moyen de vous joindre.",
-    desc: "Un seul QR sur vos cartes pro. Le client arrive sur votre portfolio, vos services et votre contact.",
+    id: "fastfood",
+    icon: "fastfood",
+    label: "Fast-food",
+    title: "Une carte en photos qui donne faim, et la commande à un geste.",
+    desc: "Vos menus avec leurs photos et leurs prix, l'offre du jour en haut, le bouton pour commander.",
     blocks: [
-      { icon:"portfolio",  label:"Portfolio",       note:"Galerie de projets" },
-      { icon:"services",  label:"Services et tarifs",note:"Vos prestations" },
-      { icon:"message", label:"WhatsApp direct",   note:"Bouton de prise de contact" },
-      { icon:"document", label:"CV téléchargeable", note:"Fichier PDF" },
-      { icon:"lien", label:"Liens sociaux",     note:"LinkedIn, Behance…" },
-      { icon:"reservation", label:"Calendly",          note:"Prise de rendez-vous" },
+      { icon:"menu", label:"Carte illustrée",     note:"Photos, prix, badges" },
+      { icon:"annonce", label:"Annonce du jour",  note:"Le menu du moment en tête" },
+      { icon:"livraison", label:"Bouton de commande", note:"Vers votre lien de commande" },
+      { icon:"horaires", label:"Horaires",        note:"Ouvert ou fermé, en direct" },
+      { icon:"lien", label:"Réseaux sociaux",     note:"Instagram, TikTok en un geste" },
+      { icon:"lieu", label:"Itinéraire",          note:"Google Maps intégré" },
     ],
-    cta: "Composer ma page indépendant",
-  },
-  {
-    id: "creator",
-    icon: "musique",
-    label: "Créateur",
-    title: "Tous vos liens et vos contenus sur une page.",
-    desc: "Centralisez vos réseaux, musiques, vidéos et collaborations sur une page élégante.",
-    blocks: [
-      { icon:"galerie", label:"Instagram / TikTok", note:"Vos dernières publications" },
-      { icon:"video", label:"YouTube / Twitch",   note:"Lien vers votre chaîne" },
-      { icon:"musique", label:"Streaming",          note:"Spotify, Apple Music…" },
-      { icon:"partenariat", label:"Partenariats",       note:"Vos codes promo" },
-      { icon:"newsletter", label:"Newsletter",         note:"Formulaire d'inscription" },
-      { icon:"commerce",  label:"Boutique",          note:"Vos produits" },
-    ],
-    cta: "Composer ma page créateur",
-  },
-  {
-    id: "immo",
-    icon: "immobilier",
-    label: "Immobilier",
-    title: "Le QR du panneau mène à la fiche du bien.",
-    desc: "Collez votre QR sur vos panneaux et brochures. L'acheteur accède à tous les détails en 1 scan.",
-    blocks: [
-      { icon:"immobilier", label:"Fiche du bien",      note:"Photos, surface, prix" },
-      { icon:"telephone", label:"Contact direct",     note:"Appel ou message" },
-      { icon:"reservation", label:"Visites",            note:"Demande de visite en ligne" },
-      { icon:"document", label:"Brochure PDF",       note:"À télécharger" },
-      { icon:"lieu",  label:"Localisation",      note:"Google Maps intégré" },
-      { icon:"galerie", label:"Photos",             note:"Galerie du bien" },
-    ],
-    cta: "Composer ma page immobilier",
-  },
-  {
-    id: "event",
-    icon: "evenement",
-    label: "Événement",
-    title: "Le programme, le lieu et les inscriptions au même endroit.",
-    desc: "Programme, billets, accès et mises à jour : tout sur une page modifiable même la veille.",
-    blocks: [
-      { icon:"menu", label:"Programme",          note:"Modifiable à tout moment" },
-      { icon:"billetterie", label:"Billetterie",        note:"Lien d'achat direct" },
-      { icon:"compteARebours", label:"Compte à rebours",   note:"Décompte automatique" },
-      { icon:"lieu", label:"Lieu et accès",       note:"Plan et transport" },
-      { icon:"galerie", label:"Galerie",            note:"Photos de l'édition passée" },
-      { icon:"annonce", label:"Intervenants",       note:"Biographies et horaires" },
-    ],
-    cta: "Composer ma page événement",
+    cta: "Composer ma page fast-food",
   },
 ] as const
 
@@ -161,11 +117,11 @@ export function UseCasesSection() {
           margin: "0 auto 16px", lineHeight: 1.1,
           maxWidth: "var(--mesure-titre)", letterSpacing: "var(--approche-titre)",
         }}>
-          Fait pour votre métier
+          Fait pour les bars et les restaurants
         </h2>
         <p style={{ color: "var(--texte-discret)", fontSize: 16,
           maxWidth: "var(--mesure-texte)", margin: "0 auto", lineHeight: 1.65 }}>
-          Les blocs prévus pour votre activité.
+          Partez d'une page déjà construite pour votre établissement.
         </p>
       </div>
 

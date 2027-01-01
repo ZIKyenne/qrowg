@@ -13,7 +13,7 @@ describe("chaque cas d'usage de l'accueil ouvre son secteur", () => {
   it("aucun cas d'usage ne retombe sur la galerie entière", () => {
     const src = readFileSync(join(__dirname, "UseCases.tsx"), "utf8")
     const ids = [...src.matchAll(/^\s+id: "([a-z]+)",/gm)].map(m => m[1])
-    expect(ids.length).toBeGreaterThan(3)
+    expect(ids.length).toBeGreaterThanOrEqual(3)
     for (const id of ids) expect(creerUrl(USAGE_DU_CAS[id]), id).not.toBe("/creer")
     expect(src).not.toContain('<ButtonLink href="/creer"')
   })
@@ -42,7 +42,7 @@ describe("la démo Restaurant ouvre le modèle qui tient ses promesses", () => {
     expect(modele).toBeTruthy()
     expect(new URL(creerUrlModele(modele.key, "Restaurant"), "https://x").searchParams.get("modele")).toBe("resto_bistrot")
     const src = readFileSync(join(__dirname, "UseCases.tsx"), "utf8")
-    const resto = src.slice(src.indexOf('id: "restaurant"'), src.indexOf('id: "commerce"'))
+    const resto = src.slice(src.indexOf('id: "restaurant"'), src.indexOf('id: "bar"'))
     const annonces = [...resto.matchAll(/label:"([^"]+)"/g)].map(m => m[1])
     expect(annonces.length).toBe(6)
     const types = modele.blocks.map(b => b.type)
@@ -55,5 +55,23 @@ describe("la démo Restaurant ouvre le modèle qui tient ses promesses", () => {
     const { BLOC_DE_LA_DEMO } = await import("./UseCases")
     expect(BLOC_DE_LA_DEMO["Avis Google"]).toBe("google_review")
     expect(BLOC_DE_LA_DEMO["Avis clients"]).toBe("testimonials")
+  })
+})
+
+// 1er janv. 2027 : chaque cas du secteur visé ouvre un modèle qui contient TOUT ce que sa démo annonce.
+describe("les trois cas bars et restaurants tiennent leurs promesses", () => {
+  it("bar et fast-food : chaque bloc annoncé existe dans le modèle ouvert", async () => {
+    const { MODELE_DU_CAS, BLOC_DE_LA_DEMO } = await import("./UseCases")
+    const { PAGE_TEMPLATES } = await import("../dashboard/builder/page-templates")
+    const src = readFileSync(join(__dirname, "UseCases.tsx"), "utf8")
+    const ids = [...src.matchAll(/^\s+id: "([a-z]+)",/gm)].map(m => m[1])
+    expect(ids).toEqual(["restaurant", "bar", "fastfood"])
+    for (const [id, fin] of [["bar", 'id: "fastfood"'], ["fastfood", "] as const"]] as const) {
+      const bout = src.slice(src.indexOf(`id: "${id}"`), src.indexOf(fin))
+      const annonces = [...bout.matchAll(/label:"([^"]+)"/g)].map(m => m[1])
+      expect(annonces.length).toBe(6)
+      const types = PAGE_TEMPLATES.find(t => t.key === MODELE_DU_CAS[id])!.blocks.map(b => b.type)
+      for (const a of annonces) expect(types, `${id} : « ${a} »`).toContain(BLOC_DE_LA_DEMO[a])
+    }
   })
 })
