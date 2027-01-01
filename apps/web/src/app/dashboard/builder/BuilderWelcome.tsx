@@ -152,8 +152,9 @@ export default function BuilderWelcome({ mobile = false, redessine = false }: { 
           <div style={{ minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <h2 style={{ fontSize: 20, fontWeight: 700, color: INK, margin: 0, letterSpacing: "-0.01em" }}>{step.title}</h2>
-              <span style={{ fontSize: 11.5, fontWeight: 700, color: "var(--muted)", background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 999, padding: "2px 9px", whiteSpace: "nowrap" }}>
-                {step.hintD}
+              {/* Où regarder, en texte discret — plus une pastille à côté du titre. */}
+              <span style={{ fontSize: 13, color: "var(--muted)", whiteSpace: "nowrap" }}>
+                · {step.hintD}
               </span>
             </div>
             <p style={{ color: MUT, fontSize: 14, lineHeight: 1.6, margin: "7px 0 0" }}>{step.body}</p>

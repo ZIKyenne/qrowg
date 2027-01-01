@@ -104,23 +104,18 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
 
           {/* Infos */}
           <div style={{ flex:1, minWidth:0 }}>
-            <div style={{ display:"flex", alignItems:"center", gap:7, marginBottom:3, flexWrap:"wrap" }}>
-              <span style={{ color:"var(--ink)", fontSize:13, fontWeight:700 }}>{rec.domain}</span>
-              {isPrimary && (
-                <span style={{ background:"var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:6, padding:"2px 8px", fontSize: 13, color:"var(--ink)", fontWeight:600 }}>
-                  Principal
-                </span>
-              )}
-              {!isPrimary && rec.verified && hasPrimary && (
-                <span style={{ background:"rgba(56,189,248,0.1)", border:"1px solid rgba(56,189,248,0.2)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:"var(--action)", fontWeight:600 }}>
-                  Renvoie vers le principal
-                </span>
-              )}
+            {/* 1er janv. 2027 : le nom seul, puis une ligne de faits en point + mot,
+                comme la liste des domaines — plus de pastilles. */}
+            <p style={{ color:"var(--ink)", fontSize:13, fontWeight:700, margin:"0 0 3px", overflowWrap:"anywhere" }}>{rec.domain}</p>
+            <div style={{ display:"flex", alignItems:"center", gap:6, flexWrap:"wrap", fontSize:12, color:MUTED }}>
               <StatusBadge status={rec.vercel_status} verified={rec.verified}/>
+              {isPrimary && <><span aria-hidden="true" className="qd-sep">·</span><span style={{ color:"var(--ink)", fontWeight:600 }}>Principal</span></>}
+              {!isPrimary && rec.verified && hasPrimary && <><span aria-hidden="true" className="qd-sep">·</span><span>Renvoie vers le principal</span></>}
+              <span aria-hidden="true" className="qd-sep">·</span>
+              <span>Page : {rec.pages?.title ?? pages.find(p => p.id === rec.page_id)?.title ?? "Page non liée"}</span>
+              <span aria-hidden="true" className="qd-sep">·</span>
+              <span>{dateLisible(rec.created_at, { day: "2-digit", month: "2-digit", year: "numeric" })}</span>
             </div>
-            <p style={{ color:MUTED, fontSize:11, margin:0 }}>
-              Page : {rec.pages?.title ?? pages.find(p => p.id === rec.page_id)?.title ?? "Page non liée"} · {dateLisible(rec.created_at, { day: "2-digit", month: "2-digit", year: "numeric" })}
-            </p>
           </div>
 
           {/* Actions */}
