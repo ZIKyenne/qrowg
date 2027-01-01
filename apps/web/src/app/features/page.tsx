@@ -322,7 +322,7 @@ export default function FeaturesPage() {
                 <div style={{display:"flex",flexDirection:"column",gap:12}}>
                   <Check text="Suivi des scans et vues par jour, semaine, mois" />
                   <Check text="Détail par appareil : mobile, tablette, ordinateur" />
-                  <Check text="D’où viennent vos visiteurs : QR code, réseaux sociaux, e-mail" />
+                  <Check text="D'où viennent vos visiteurs : QR code, réseaux sociaux, e-mail" />
                   <Check text="Pages les plus visitées" />
                                   </div>
               </div>

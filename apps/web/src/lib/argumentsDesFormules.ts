@@ -54,7 +54,7 @@ export const ARGUMENTS_DES_FORMULES: Record<string, { text: string; ok: boolean;
     // que TOUTES les formules ont pour les pages ; ce qui s'ajoute ici, ce sont les
     // statistiques des QR vers un lien (caps.dynStatsDetaillees) et les exports.
     { text: "Statistiques des QR vers un lien et exports", ok: true, preuve: "caps.dynStatsDetaillees" },
-    { text: "Fichiers prêts pour l’imprimeur : PDF et SVG", ok: true, preuve: "caps.exportFormats" },
+    { text: "Fichiers prêts pour l'imprimeur : PDF et SVG", ok: true, preuve: "caps.exportFormats" },
     { text: "Votre propre nom de domaine", ok: true, preuve: "caps.dynDomaineMarque" },
     { text: "Tout ce que comprend Essentiel", ok: true, preuve: "caps.removeBranding" },
   ],
@@ -62,9 +62,9 @@ export const ARGUMENTS_DES_FORMULES: Record<string, { text: string; ok: boolean;
   // elle doit donc se LIRE ici (30 déc. — elle n'apparaissait sur aucune carte).
   business: [
     { text: "Plusieurs établissements, une seule facture", ok: true, preuve: "limits.pages" },
-    { text: "Vos visuels pour les réseaux et l’écran TV, prêts depuis votre page", ok: true, preuve: "produit:app/dashboard/studio/page.tsx" },
-    { text: "Travaillez à plusieurs, jusqu’à 5 membres", ok: true, preuve: "limits.team" },
-    { text: "Plusieurs QR créés d’un coup depuis un tableur", ok: true, preuve: "caps.dynEnMasse" },
+    { text: "Vos visuels pour les réseaux et l'écran TV, prêts depuis votre page", ok: true, preuve: "produit:app/dashboard/studio/page.tsx" },
+    { text: "Travaillez à plusieurs, jusqu'à 5 membres", ok: true, preuve: "limits.team" },
+    { text: "Plusieurs QR créés d'un coup depuis un tableur", ok: true, preuve: "caps.dynEnMasse" },
     { text: "Tout ce que comprend Établissement", ok: true, preuve: "caps.printStudio" },
   ],
 }
