@@ -61,7 +61,9 @@ export function produit(c: Record<string, any> | null | undefined): Produit | nu
 
 export type ProduitVedette = Produit & { badge: { texte: string; fond: string; texteSur: string; icone: string } | null }
 
-export function produitVedette(c: Record<string, any> | null | undefined): ProduitVedette | null {
+// 1er janv. 2027 : une étiquette libre (« Signature », « Du moment »…) prend la couleur
+// du thème de la page, plus l'or de QRowg : le bloc la transmet ; l'or ne reste qu'en repli.
+export function produitVedette(c: Record<string, any> | null | undefined, couleurDuTheme = "#C9A84C"): ProduitVedette | null {
   const src = c || {}
   // Ce bloc-ci se montre des qu'il a un nom OU une image : c'est une vitrine,
   // le prix y est facultatif. Et surtout, on n'en invente pas : l'apercu
@@ -71,7 +73,7 @@ export function produitVedette(c: Record<string, any> | null | undefined): Produ
   const ancienPrix = txt(src.old_price)
   const stock = stockStatus(txt(src.stock))
   const badge = txt(src.badge)
-  const bs = badge ? productBadgeStyle(badge, "#C9A84C") : null
+  const bs = badge ? productBadgeStyle(badge, couleurDuTheme) : null
   return {
     image, nom, prix, ancienPrix,
     remise: priceDiscount(prix, ancienPrix),

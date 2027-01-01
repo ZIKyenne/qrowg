@@ -22,7 +22,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
       <div style={{
         position: "relative", borderRadius: radiusOf(c.radius, 16), overflow: "hidden",
         minHeight: Math.round(h * u.scale), display: "flex", flexDirection: "column", justifyContent: justify,
-        background: img ? undefined : "linear-gradient(135deg,rgba(201,168,76,0.25),rgba(0,0,0,0.5))",
+        background: img ? undefined : `linear-gradient(135deg,color-mix(in srgb, ${u.G} 25%, transparent),rgba(0,0,0,0.5))`, // sans photo : la couleur de la page, plus l'or de QRowg
         backgroundImage: img ? `url("${img}")` : undefined, backgroundSize: "cover", backgroundPosition: "center",
       }}>
         <div aria-hidden style={{ position: "absolute", inset: 0, background: `linear-gradient(to top, rgba(0,0,0,${pct01(c.overlay, 0.62)}), rgba(0,0,0,${pct01(c.overlay, 0.62) * 0.25}))`, pointerEvents: "none" }} />

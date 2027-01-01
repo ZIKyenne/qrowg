@@ -11,7 +11,7 @@ import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockE
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 
 function Vue({ u, c, accent }: { u: UnifiedCtx; c: Record<string, any>; accent: string }) {
-  const p = produitVedette(c)!
+  const p = produitVedette(c, u.G)!
   const bouton = { display: "block", background: u.G, borderRadius: 11, padding: `${sz(u, 13)}px`, textAlign: "center" as const, fontSize: sz(u, 14), fontWeight: 800, color: encreSur(u.G), textDecoration: "none", fontFamily: u.FONT_B }
   return (
     <div style={{ padding: `${sz(u, 10)}px ${sz(u, 24)}px ${sz(u, 14)}px`, fontFamily: u.FONT_B }}>
