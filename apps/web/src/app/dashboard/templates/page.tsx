@@ -496,12 +496,9 @@ export default function TemplatesPage() {
                       )}
                     </button>
 
-                    {/* Badge plan (haut gauche) — hors du bouton, purement informatif.
-                        Sur téléphone, seulement pour un modèle PAYANT : « Gratuit »
-                        sur 59 petites cartes n'apprenait rien et cachait la vignette. */}
-                    {getPlan(template.plan).id !== "free" && <div style={{ position: "absolute", top: isMobile ? 5 : 10, left: isMobile ? 5 : 10, zIndex: 4, pointerEvents: "none", display: "flex", alignItems: "center", gap: 4, background: "color-mix(in srgb, var(--bg) 75%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 999, padding: "3px 9px" }}>
-                      <span style={{ color: "var(--ink)", fontSize: 11, fontWeight: 600, letterSpacing: ".04em" }}>{planCfg.label}</span>
-                    </div>}
+                    {/* 1er janv. 2027 : plus de pastille de formule dans le coin de la vignette.
+                        Verrouillé, le voile dit déjà « Formule … » avec son cadenas ; déverrouillé,
+                        le nom de la formule n'apprend rien à qui l'a déjà. */}
 
                     {/* 30 déc. 2026 : le cœur « favori » est retiré — il enregistrait un choix que rien
                         ne relisait (aucun filtre, aucune liste « Mes favoris »). */}
