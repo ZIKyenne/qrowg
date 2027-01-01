@@ -1394,7 +1394,7 @@ Tiramisu;6,50€;Fait maison`
         <div style={{ display: "flex", borderBottom: "1px solid rgba(255,255,255,0.06)", marginBottom: 14, flexShrink: 0 }}>
           {(["themes","colors","fonts","bg","blocks","intro"] as const).map(tab => (
             <button key={tab} onClick={() => setThemeTab(tab)}
-              style={{ flex: 1, padding: "10px 2px", background: "transparent", border: "none", borderBottom: `2px solid ${themeTab===tab ? G : "transparent"}`, color: themeTab===tab ? G : MUTED, fontSize: 12, fontWeight: themeTab===tab ? 700 : 400, cursor: "pointer" }}>
+              style={{ flex: 1, padding: "10px 2px", background: "transparent", border: "none", borderBottom: `2px solid ${themeTab===tab ? G : "transparent"}`, color: themeTab===tab ? "var(--ink)" : MUTED, fontSize: 12, fontWeight: themeTab===tab ? 700 : 400, cursor: "pointer" }}>
               {tab==="themes" ? "Thèmes" : tab==="colors" ? "Couleurs" : tab==="fonts" ? "Polices" : tab==="bg" ? "Fond" : tab==="blocks" ? "Blocs" : "Intro"}
             </button>
           ))}
@@ -1998,7 +1998,7 @@ Tiramisu;6,50€;Fait maison`
                   <button key={id} onClick={() => { setAnimation(id); onThemeChange({...theme, bgAnimation: id} as any) }}
                     style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", background: animation===id ? "var(--surface-2)" : "rgba(255,255,255,0.03)", border: `1.5px solid ${animation===id ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "rgba(255,255,255,0.07)"}`, borderRadius: 11, cursor: "pointer" }}>
                     <div style={{ flex: 1, textAlign: "left" }}>
-                      <p style={{ color: animation===id ? G : "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 2px" }}>{label}</p>
+                      <p style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 2px" }}>{label}</p>
                       <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>{desc}</p>
                     </div>
                     {animation===id && <Check size={13} color="var(--ink)" style={{ flexShrink: 0 }} />}

@@ -326,7 +326,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
                           <div style={{ display:"flex", alignItems:"center", gap:6 }}>
                             {route.subdomain === null && <Star size={11} color="var(--ink)"/>}
                             {route.subdomain === "*" && <span style={{ color:MUTED, fontSize:11.5 }}>*</span>}
-                            <code style={{ color: route.subdomain === null ? G : "var(--ink)", fontSize:12, fontWeight: route.subdomain === null ? 700 : 500, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>
+                            <code style={{ color: "var(--ink)", fontSize:12, fontWeight: route.subdomain === null ? 700 : 500, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>
                               {fullUrl(rootDomain, route.subdomain)}
                             </code>
                           </div>

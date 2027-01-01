@@ -1804,7 +1804,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               <div style={{ display: focusMode ? "none" : "flex", flexDirection: "column", width: "100%", borderBottom: "1px solid var(--line)", flexShrink: 0 }}>
                 {(["edit","theme"] as const).map(tab => (
                   <button key={tab} onClick={() => { setRightTab(tab); setRightCollapsed(false) }} aria-label={tab==="edit" ? "Ouvrir les réglages du bloc" : "Ouvrir le thème de la page"}
-                    style={{ minHeight: 40, padding: "8px 4px", background: "transparent", border: "none", borderLeft: `2px solid ${rightTab===tab ? G : "transparent"}`, color: rightTab===tab ? G : MUTED, cursor: "pointer" }}>
+                    style={{ minHeight: 40, padding: "8px 4px", background: "transparent", border: "none", borderLeft: `2px solid ${rightTab===tab ? G : "transparent"}`, color: rightTab===tab ? "var(--ink)" : MUTED, cursor: "pointer" }}>
                     {tab==="edit" ? <Pencil size={13} /> : <Palette size={13} />}
                   </button>
                 ))}
