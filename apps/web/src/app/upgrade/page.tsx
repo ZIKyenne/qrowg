@@ -279,13 +279,12 @@ export default function UpgradePage() {
                 <div key={plan.id} id={`offre-${plan.id}`} className="up-carte"
                   style={{ outline: vise ? "2px solid color-mix(in srgb, var(--ink) 45%, transparent)" : undefined, outlineOffset: 3, background: "var(--surface)", border: "1px solid " + (plan.highlight ? "color-mix(in srgb, var(--ink) 30%, transparent)" : isCurrentPlan ? "color-mix(in srgb, var(--success) 40%, transparent)" : "var(--line-strong)"), borderRadius: 14, position: "relative", overflow: "hidden" }}>
 
-                  {isCurrentPlan && (
-                    <div style={{ position: "absolute", top: 16, right: 16, background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 20, padding: "4px 12px", fontSize: 12, fontWeight: 600, color: "var(--ink)" }}>Votre formule</div>
-                  )}
 
                   <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
                     <div>
-                      <p style={{ color: "var(--ink)", fontSize: 17, fontWeight: 700, margin: 0 }}>{plan.name}{plan.badge && <span style={{ color: MUTED, fontSize: 13, fontWeight: 500 }}> · {plan.badge}</span>}</p>
+                      <p style={{ color: "var(--ink)", fontSize: 17, fontWeight: 700, margin: 0 }}>{plan.name}{isCurrentPlan
+                        ? <span style={{ color: "var(--success)", fontSize: 13, fontWeight: 600 }}> · Votre formule</span>
+                        : plan.badge && <span style={{ color: MUTED, fontSize: 13, fontWeight: 500 }}> · {plan.badge}</span>}</p>
                       <p className="up-sous" style={{ color: MUTED, fontSize: 13, margin: 0, lineHeight: 1.45 }}>{plan.description}</p>
                     </div>
                   </div>
