@@ -92,7 +92,7 @@ describe("les miniatures ne trichent plus avec du texte minuscule", () => {
   it("« PRO » sur un motif verrouillé se lit dans les deux grilles", () => {
     // Les deux grilles sont dans deux fichiers depuis v424 : la grille courte
     // reste au Studio, la bibliothèque complète a son écran (cliquet de taille).
-    const pastille = /fontSize: 11\.5, fontWeight: 700, color: G, background: "rgba\(0,0,0,0\.6\)"/g
+    const pastille = /fontSize: 11\.5, fontWeight: 700, color: "var\(--ink\)", background: "rgba\(0,0,0,0\.6\)"/g
     for (const f of ["dashboard/qr-codes/QRStudioZero.tsx", "dashboard/qr-codes/FenetreDesStyles.tsx"]) {
       const src = lire(f)
       expect(src, `${f} : 7,5 px ne se lit pas`).not.toContain("fontSize: 7.5")

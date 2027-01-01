@@ -651,7 +651,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                         {Array.from({ length: 9 }).map((_, i) => <span key={i} style={{ background: [0, 2, 4, 6, 8, 3, 5].includes(i) ? p.fg : "transparent", borderRadius: dotR }} />)}
                       </div>
                       <span style={{ display: "block", marginTop: 6, fontSize: 11.5, fontWeight: 700, color: textOn(p.bg), whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", textAlign: "center" }}>{p.label}</span>
-                      {locked && <span style={{ position: "absolute", top: 4, right: 4, fontSize: 11.5, fontWeight: 700, color: G, background: "rgba(0,0,0,0.6)", borderRadius: 5, padding: "1px 4px" }}>{verrouDuPreset(p)?.nomDuPlan}</span>}
+                      {locked && <span style={{ position: "absolute", top: 4, right: 4, fontSize: 11.5, fontWeight: 700, color: "var(--ink)", background: "rgba(0,0,0,0.6)", borderRadius: 5, padding: "1px 4px" }}>{verrouDuPreset(p)?.nomDuPlan}</span>}
                     </button>
                   )
                 })}
@@ -812,7 +812,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                   <button key={fmt} type="button" onClick={() => v ? (setDlOpen(false), setUpsell(v)) : download(fmt)} disabled={!!dlBusy} style={{ display: "flex", alignItems: "center", gap: 12, padding: "11px 13px", borderRadius: 12, background: SURF, border: `1px solid ${LINE}`, color: v ? MUTED : INK, cursor: "pointer", textAlign: "left" }}>
                     <Download size={16} color={v ? MUTED : G} />
                     <span style={{ flex: 1 }}><span style={{ display: "block", fontSize: 13, fontWeight: 700 }}>{label}</span><span style={{ display: "block", fontSize: 11.5, color: MUTED }}>{sub}</span></span>
-                    {v && <span style={{ fontSize: 11.5, fontWeight: 700, color: G, whiteSpace: "nowrap" }}>Dès {v.nomDuPlan}</span>}
+                    {v && <span style={{ fontSize: 12, fontWeight: 600, color: "var(--muted)", whiteSpace: "nowrap" }}>Dès {v.nomDuPlan}</span>}
                     {dlBusy === fmt && <span className="mo-pulse" style={{ fontSize: 11, color: MUTED }}>…</span>}
                   </button>
                     )

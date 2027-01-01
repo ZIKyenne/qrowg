@@ -29,7 +29,6 @@ export type TeamData = {
   invitationsExpirees?: number
 }
 
-const GOLD = "var(--accent)"
 const ROLE_LABEL: Record<Role, string> = { owner: "Propriétaire", admin: "Administrateur", editor: "Éditeur", viewer: "Lecture" }
 
 function RoleBadge({ role }: { role: Role }) {
@@ -173,7 +172,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
           {data.myRole === "owner" && !data.teamEnabled && (
             <div style={{ ...card, borderColor: "color-mix(in srgb, var(--accent) 35%, transparent)" }}>
               <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: "0 0 8px", display: "flex", alignItems: "center", gap: 8 }}>Invitez votre équipe</p>
-              <p style={{ color: "var(--muted)", fontSize: 14, margin: "0 0 16px", lineHeight: 1.6 }}>La collaboration en équipe est incluse dans la formule <strong style={{ color: GOLD }}>{PLANS.business.label}</strong> : jusqu'à {PLANS.business.limits.team} personnes, éditeurs ou administrateurs.</p>
+              <p style={{ color: "var(--muted)", fontSize: 14, margin: "0 0 16px", lineHeight: 1.6 }}>La collaboration en équipe est incluse dans la formule <strong style={{ color: "var(--ink)" }}>{PLANS.business.label}</strong> : jusqu'à {PLANS.business.limits.team} personnes, éditeurs ou administrateurs.</p>
               <span className="da-halo-wrap">
                 <Link href="/upgrade?reason=team" className="da-btn-primary da-btn-primary--sm">
                   <span>Passer à {PLANS.business.label}</span> <ArrowRight className="da-ic da-ic-arrow" size={15} />
