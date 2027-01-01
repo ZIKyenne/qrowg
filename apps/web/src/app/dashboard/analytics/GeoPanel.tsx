@@ -217,7 +217,7 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
                 <div>
                   <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>{row.name}</span>
                   {row.cities && (
-                    <p style={{ color: MUTED, fontSize: 11.5, margin: "1px 0 0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    <p style={{ color: MUTED, fontSize: 12, margin: "1px 0 0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       {row.cities}
                     </p>
                   )}
@@ -251,7 +251,7 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
                     </span>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>{city.city}</span>
-                      <span style={{ color: MUTED, fontSize: 11.5, marginLeft: 6 }}>{city.country}</span>
+                      <span style={{ color: MUTED, fontSize: 12, marginLeft: 6 }}>{city.country}</span>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                       <QrCode size={10} color="var(--muted)" />
@@ -332,13 +332,13 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
 
           {/* Légende */}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 12 }}>
-            <span style={{ color: MUTED, fontSize: 11.5 }}>Aucune visite</span>
+            <span style={{ color: MUTED, fontSize: 12 }}>Aucune visite</span>
             <div style={{ display: "flex", gap: 2 }}>
               {["#1a1a0e", "#2a2210", "#4a3a14", "#7a5c1a", "#b08228", "var(--accent)"].map((c, i) => (
                 <div key={i} style={{ width: 20, height: 10, background: c, borderRadius: 2 }} />
               ))}
             </div>
-            <span style={{ color: MUTED, fontSize: 11.5 }}>Maximum</span>
+            <span style={{ color: MUTED, fontSize: 12 }}>Maximum</span>
           </div>
 
           {/* Top 5 pays sous la carte */}

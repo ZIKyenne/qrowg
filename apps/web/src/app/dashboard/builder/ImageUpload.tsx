@@ -151,7 +151,7 @@ export default function ImageUpload({ value, onChange, label, nom, hint, cropAsp
               {/* Au doigt, on ne « dépose » rien et on ne « clique » pas (20 nov.). */}
               <div>
               <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600, margin: "0 0 4px" }}><span className="mot-souris">Cliquez ou déposez une image</span><span className="mot-doigt">Touchez pour choisir une image</span></p>
-              <p style={{ color: MUTED, fontSize: 11, margin: 0 }}>{hint || "JPG, PNG ou WebP, 5 Mo au plus"}</p>
+              <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>{hint || "JPG, PNG ou WebP, 5 Mo au plus"}</p>
               </div>
             </>
           )}
@@ -178,7 +178,7 @@ export default function ImageUpload({ value, onChange, label, nom, hint, cropAsp
           onClick: () => { setPickerOpen(false); openLibrary() } },
       ]} />
 
-      {error && <p {...propsAnnonce("erreur")} style={{ color: "var(--danger)", fontSize: 11, margin: "6px 0 0" }}>{error}</p>}
+      {error && <p {...propsAnnonce("erreur")} style={{ color: "var(--danger)", fontSize: 12, margin: "6px 0 0" }}>{error}</p>}
       <input ref={inputRef} type="file" aria-label="Choisir une image" accept="image/*" style={{ display: "none" }}
         onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f); e.target.value = "" }} />
 

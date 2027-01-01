@@ -135,7 +135,7 @@ export function OverviewChart({ daily, rangeLabel = "30 derniers jours" }: { dai
             <div style={{ position: "absolute", top: 0, bottom: 0, left: hvX, width: 1, background: "color-mix(in srgb, var(--accent) 45%, transparent)", pointerEvents: "none" }} />
             <div style={{ position: "absolute", left: hvX, top: hvY, width: 9, height: 9, margin: "-5px 0 0 -5px", borderRadius: "50%", background: GOLD, boxShadow: "0 0 0 2px var(--surface)", pointerEvents: "none" }} />
             <div style={{ position: "absolute", left: hvX, top: 8, transform: `translateX(${hvShift})`, padding: "10px 13px", borderRadius: 11, background: "rgba(15,13,11,.97)", border: "1px solid var(--line-strong)", boxShadow: "0 14px 30px -18px rgba(0,0,0,.95)", pointerEvents: "none", whiteSpace: "nowrap" }}>
-              <span style={{ display: "block", fontSize: 11, color: T3, marginBottom: 5 }}>{g.dates[hover]}</span>
+              <span style={{ display: "block", fontSize: 12, color: T3, marginBottom: 5 }}>{g.dates[hover]}</span>
               <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, fontWeight: 700, color: T1 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: GOLD }} />{pluriel(g.scans[hover], "scan")}</span>
               <span style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 3, fontSize: 12.5, fontWeight: 700, color: T1 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: GREEN }} />{pluriel(g.views[hover], "vue")}</span>
             </div>
@@ -205,8 +205,8 @@ export function TopPagesCard({ pages, periode }: { pages: PageRow[]; periode: nu
                     <span style={{ fontSize: 13.5, fontWeight: 600, color: T1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{p.title || "Page sans titre"}</span>
                     <span style={{ flex: "none", display: "flex", alignItems: "baseline", gap: 7 }}>
                       <span style={{ fontSize: 14, fontWeight: 700, color: v ? T1 : T3, fontVariantNumeric: "tabular-nums" }}>{v}</span>
-                      <span style={{ fontSize: 11.5, color: T3 }}>{v === 1 ? "vue" : "vues"}</span>
-                      <span style={{ width: 38, textAlign: "right", fontSize: 11.5, color: T4, fontVariantNumeric: "tabular-nums" }}>{part} %</span>
+                      <span style={{ fontSize: 12, color: T3 }}>{v === 1 ? "vue" : "vues"}</span>
+                      <span style={{ minWidth: 40, textAlign: "right", fontSize: 12, color: T4, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{part} %</span>
                     </span>
                   </div>
                   <span style={{ position: "relative", height: 6, borderRadius: 3, background: "#1e1b18", overflow: "hidden" }}>

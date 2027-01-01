@@ -56,11 +56,11 @@ export default function PanneauGenerationIa({ session, plan, isMobile, onPage }:
     {iaPanneau.etat === "fermee" ? (
       // Pas de champ à remplir pour rien : la formule se dit d'abord.
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
-        <p style={{ margin: 0, color: MUTED, fontSize: 11.5, lineHeight: 1.4, flex: "1 1 220px" }}>L&apos;IA construit une page complète à partir d&apos;une phrase. {iaPanneau.phrase}</p>
+        <p style={{ margin: 0, color: MUTED, fontSize: 12, lineHeight: 1.4, flex: "1 1 220px" }}>L&apos;IA construit une page complète à partir d&apos;une phrase. {iaPanneau.phrase}</p>
         <a href="/upgrade?reason=ia" className="da-btn-primary da-btn-primary--sm" style={{ display: "inline-flex", minHeight: 44, alignItems: "center" }}>Voir les offres</a>
       </div>
     ) : <>
-    <p style={{ margin: "0 0 10px", color: MUTED, fontSize: 11.5, lineHeight: 1.4 }}>Décrivez votre activité en une phrase : l&apos;IA construit une page complète, prête à personnaliser.</p>
+    <p style={{ margin: "0 0 10px", color: MUTED, fontSize: 12, lineHeight: 1.4 }}>Décrivez votre activité en une phrase : l&apos;IA construit une page complète, prête à personnaliser.</p>
     <div style={{ display: "flex", flexDirection: isMobile ? "column" as const : "row" as const, gap: 8, alignItems: isMobile ? "stretch" : "flex-start" }}>
       <textarea
         value={aiGenPrompt}
@@ -79,11 +79,11 @@ export default function PanneauGenerationIa({ session, plan, isMobile, onPage }:
     </div>
     {aiGenError && (aiGenSoon || aiGenUpgrade
       ? <div {...propsAnnonce("info")} style={{ margin: "9px 0 0", padding: "9px 11px", borderRadius: 9, background: "var(--surface-2)", border: "1px solid var(--line-strong)", color: "#E8D9A8", fontSize: 11.5, lineHeight: 1.45, display: "flex", gap: 7 }}><span>{aiGenError}</span></div>
-      : <p {...propsAnnonce("erreur")} style={{ margin: "7px 0 0", color: "var(--danger)", fontSize: 11.5 }}>{aiGenError}</p>)}
+      : <p {...propsAnnonce("erreur")} style={{ margin: "7px 0 0", color: "var(--danger)", fontSize: 12 }}>{aiGenError}</p>)}
     {aiGenError && aiGenUpgrade && (
       <a href="/upgrade?reason=ia" className="da-btn-primary da-btn-primary--sm" style={{ marginTop: 8, display: "inline-flex" }}>Voir les offres</a>
     )}
-    {aiGenLoading && <p style={{ margin: "7px 0 0", color: MUTED, fontSize: 11 }}>L&apos;IA rédige votre page… (quelques secondes)</p>}
+    {aiGenLoading && <p style={{ margin: "7px 0 0", color: MUTED, fontSize: 12 }}>L&apos;IA rédige votre page… (quelques secondes)</p>}
     </>}
     </div>
   )

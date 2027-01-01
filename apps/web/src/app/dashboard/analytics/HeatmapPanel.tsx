@@ -69,14 +69,14 @@ export default function HeatmapPanel({ grid, byBlock, total, blocks }: Props) {
               <span style={{ position: "absolute", top: 4, left: 6, fontSize: 11.5, color: "rgba(255,255,255,0.6)", pointerEvents: "none" }}>haut</span>
               <span style={{ position: "absolute", bottom: 4, left: 6, fontSize: 11.5, color: "rgba(255,255,255,0.6)", pointerEvents: "none" }}>bas</span>
             </div>
-            <p style={{ color: MUTED, fontSize: 11, textAlign: "center", margin: "8px 0 0" }}>{total} clic{total > 1 ? "s" : ""} · 30 j</p>
+            <p style={{ color: MUTED, fontSize: 12, textAlign: "center", margin: "8px 0 0" }}>{total} clic{total > 1 ? "s" : ""} · 30 j</p>
           </div>
 
           {/* Classement des blocs les plus touchés */}
           <div style={{ flex: 1, minWidth: 190 }}>
             <p style={{ color: "var(--ink)", fontSize: 12.5, fontWeight: 700, margin: "0 0 10px" }}>Blocs les plus cliqués</p>
             {top.length === 0 ? (
-              <p style={{ color: MUTED, fontSize: 11.5 }}>Les clics enregistrés ne sont pas rattachés à un bloc précis.</p>
+              <p style={{ color: MUTED, fontSize: 12 }}>Les clics enregistrés ne sont pas rattachés à un bloc précis.</p>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {top.map(([id, n], i) => {
@@ -99,7 +99,7 @@ export default function HeatmapPanel({ grid, byBlock, total, blocks }: Props) {
                 })}
               </div>
             )}
-            <p style={{ color: MUTED, fontSize: 11, margin: "12px 0 0", lineHeight: 1.5 }}>
+            <p style={{ color: MUTED, fontSize: 12, margin: "12px 0 0", lineHeight: 1.5 }}>
               Un bloc très cliqué mérite d&apos;être remonté ou mis en avant. Un bloc jamais cliqué peut être simplifié ou déplacé.
             </p>
           </div>

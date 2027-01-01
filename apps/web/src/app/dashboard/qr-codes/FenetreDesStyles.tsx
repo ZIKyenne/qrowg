@@ -27,7 +27,7 @@ const G = "var(--accent)"
 const MUTED = "var(--muted)"
 const SHELL_BG = "#0B0A08"
 const LINE = "rgba(255,255,255,0.08)"
-const miniLabel: React.CSSProperties = { margin: "0 0 6px", fontSize: 11.5, fontWeight: 600, color: MUTED }
+const miniLabel: React.CSSProperties = { margin: "0 0 6px", fontSize: 12, fontWeight: 600, color: MUTED }
 
 type Props = {
   open: boolean
