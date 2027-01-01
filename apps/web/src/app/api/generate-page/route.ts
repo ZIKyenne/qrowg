@@ -44,10 +44,15 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Rate-limit par utilisateur : chaque génération consomme des crédits Anthropic
-    // (Opus, 4000 tokens). Sans plafond, un abonné pourrait faire exploser la facture.
+    // Rate-limit par utilisateur : chaque génération consomme des crédits Anthropic.
+    // Sans plafond, un abonné pourrait faire exploser la facture.
     if (!(await rateLimit(`ai-gen:${user.id}`, 10, 3600_000))) {
       return NextResponse.json({ error: "Trop de générations. Réessayez dans une heure." }, { status: 429 })
+    }
+    // Plafond du jour en plus (feuille de route 2027, tâche 0.4) : dix par heure
+    // laissaient encore 240 générations par jour et par compte.
+    if (!(await rateLimit(`ai-gen-jour:${user.id}`, 20, 86_400_000))) {
+      return NextResponse.json({ error: "Limite du jour atteinte. Réessayez demain." }, { status: 429 })
     }
 
     const body = await req.json().catch(() => null)
@@ -61,15 +66,23 @@ export async function POST(req: NextRequest) {
 
     const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
     const message = await client.messages.create({
-      model: "claude-opus-4-8",
-      max_tokens: 4000,
+      // 1er janv. 2027 : modèle actuel. Sa réflexion est toujours active et compte
+      // dans max_tokens — d'où la marge ; l'effort « low » suffit pour structurer
+      // une page et tient le coût (la réflexion est facturée comme la sortie).
+      model: "claude-opus-5-6",
+      max_tokens: 16000,
+      output_config: { effort: "low", format: { type: "json_schema", schema: AI_BRIEF_SCHEMA } },
       system: buildSystemPrompt(),
-      output_config: { format: { type: "json_schema", schema: AI_BRIEF_SCHEMA } },
       messages: [{ role: "user", content: `Décris et structure la page pour cette activité :\n\n${description}` }],
     } as Anthropic.MessageCreateParamsNonStreaming)
 
     if (message.stop_reason === "refusal") {
       return NextResponse.json({ error: "Cette demande n'a pas pu être traitée. Reformulez votre description." }, { status: 422 })
+    }
+
+    // Le modèle n'a pas tenu le schéma : réponse à jeter, on ne la lit pas.
+    if ((message.stop_reason as string) === "schema_enforcement_failed" || message.stop_reason === "max_tokens") {
+      return NextResponse.json({ error: "Réponse incomplète de l'IA. Réessayez." }, { status: 502 })
     }
 
     const textBlock = message.content.find((b): b is Anthropic.TextBlock => b.type === "text")
