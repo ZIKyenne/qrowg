@@ -1595,7 +1595,7 @@ Tiramisu;6,50€;Fait maison`
                       { id: "image", label: "Image" },
                     ].map(({ id, label }) => (
                       <button type="button" key={id} aria-pressed={bgMode===id} onClick={() => { setBgMode(id); onThemeChange({...theme, bgMode: id} as any) }}
-                        style={{ background: bgMode===id ? `color-mix(in srgb, ${G} 8%, transparent)` : "rgba(255,255,255,0.03)", border: `1.5px solid ${bgMode===id ? `color-mix(in srgb, ${G} 31%, transparent)` : "rgba(255,255,255,0.08)"}`, borderRadius: 9, padding: "9px 5px", cursor: "pointer", color: bgMode===id ? G : MUTED, fontSize: 11, fontWeight: bgMode===id ? 700 : 400, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+                        style={{ background: bgMode===id ? "var(--surface-2)" : "rgba(255,255,255,0.03)", border: `1.5px solid ${bgMode===id ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "rgba(255,255,255,0.08)"}`, borderRadius: 9, padding: "9px 5px", cursor: "pointer", color: bgMode===id ? "var(--ink)" : MUTED, fontSize: 12, fontWeight: bgMode===id ? 700 : 400, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
                         <span>{label}</span>
                       </button>
                     ))}
@@ -1778,7 +1778,7 @@ Tiramisu;6,50€;Fait maison`
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 5 }}>
                       {PATTERNS_LIST.map(p => (
                         <button key={p.id} onClick={() => { setPatternType(p.id); onThemeChange({...theme, bgPattern: p.id} as any) }}
-                          style={{ padding: "8px 4px", background: patternType===p.id ? `color-mix(in srgb, ${G} 8%, transparent)` : "rgba(255,255,255,0.03)", border: `1.5px solid ${patternType===p.id ? `color-mix(in srgb, ${G} 31%, transparent)` : "rgba(255,255,255,0.08)"}`, borderRadius: 8, cursor: "pointer", color: patternType===p.id ? G : MUTED, fontSize: 11, display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
+                          style={{ padding: "8px 4px", background: patternType===p.id ? "var(--surface-2)" : "rgba(255,255,255,0.03)", border: `1.5px solid ${patternType===p.id ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "rgba(255,255,255,0.08)"}`, borderRadius: 8, cursor: "pointer", color: patternType===p.id ? "var(--ink)" : MUTED, fontSize: 12, display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
                           <IconeDeBloc glyphe={p.icon} taille={16} />
                           <span>{p.label}</span>
                         </button>
@@ -1838,7 +1838,7 @@ Tiramisu;6,50€;Fait maison`
                           { val: "auto", label: "Taille réelle", desc: "Sans agrandir" },
                         ].map(({ val, label, desc }) => (
                           <button key={val} onClick={() => onThemeChange({...theme, bgImageSize: val} as any)}
-                            style={{ padding: "7px", background: ((theme as any).bgImageSize||"cover")===val ? `color-mix(in srgb, ${G} 8%, transparent)` : "rgba(255,255,255,0.04)", border: `1px solid ${((theme as any).bgImageSize||"cover")===val ? `color-mix(in srgb, ${G} 25%, transparent)` : "rgba(255,255,255,0.08)"}`, borderRadius: 8, cursor: "pointer", color: ((theme as any).bgImageSize||"cover")===val ? G : MUTED, fontSize: 11, textAlign: "left" as const }}>
+                            style={{ padding: "7px", background: ((theme as any).bgImageSize||"cover")===val ? "var(--surface-2)" : "rgba(255,255,255,0.04)", border: `1px solid ${((theme as any).bgImageSize||"cover")===val ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "rgba(255,255,255,0.08)"}`, borderRadius: 8, cursor: "pointer", color: ((theme as any).bgImageSize||"cover")===val ? "var(--ink)" : MUTED, fontSize: 12, textAlign: "left" as const }}>
                             <div style={{ fontWeight: 600 }}>{label}</div>
                             <div style={{ fontSize: 12, opacity: 0.7 }}>{desc}</div>
                           </button>
