@@ -83,7 +83,7 @@ export const VERTICALS: Record<string, Vertical> = {
     ],
     features: [
       { title: "Menu numérique modifiable", desc: "Catégories, plats, prix, allergènes, photos. Modifiables à tout moment, sans réimprimer." },
-      { title: "Réservation & appel en un geste", desc: "Boutons Réserver, Appeler, WhatsApp et itinéraire directement sur la page." },
+      { title: "Réservation et appel en un geste", desc: "Boutons Réserver, Appeler, WhatsApp et itinéraire directement sur la page." },
       { title: "Avis Google intégré", desc: "Un bouton dédié mène vos clients à votre fiche Google, sans tri ni filtre." },
       { title: "Supports prêts à imprimer", desc: "Chevalet de table, autocollant de vitrine, affiche, avec votre QR et votre marque." },
     ],
@@ -117,7 +117,7 @@ export const VERTICALS: Record<string, Vertical> = {
       { pain: "Impossible de signaler un plat du jour facilement.", gain: "Ajoutez, masquez ou réorganisez vos plats à tout moment." },
     ],
     features: [
-      { title: "Catégories & plats illimités", desc: "Entrées, plats, desserts, boissons, avec prix, description, allergènes et photo." },
+      { title: "Catégories et plats illimités", desc: "Entrées, plats, desserts, boissons, avec prix, description, allergènes et photo." },
       { title: "Mise à jour instantanée", desc: "La page reflète vos changements immédiatement, sans nouvelle impression." },
       { title: "Rapide sur mobile", desc: "Une page légère qui s'ouvre directement dans le navigateur, sans application à installer." },
       { title: "Import depuis un tableur", desc: "Collez votre carte depuis Excel ou un tableau : QRowg la structure pour vous." },
@@ -225,7 +225,7 @@ export const VERTICALS: Record<string, Vertical> = {
       { pain: "Difficile de mesurer l'intérêt d'un support.", gain: "Suivez les scans par affiche, flyer ou story." },
     ],
     features: [
-      { title: "Programme & timeline", desc: "Horaires, intervenants, temps forts, mis à jour quand vous voulez." },
+      { title: "Programme et déroulé", desc: "Horaires, intervenants, temps forts, mis à jour quand vous voulez." },
       { title: "Infos pratiques", desc: "Plan d'accès, itinéraire, contacts, FAQ, billetterie externe." },
       { title: "Lien vers la billetterie", desc: "Renvoyez vers votre plateforme de vente en un bouton." },
       { title: "Suivi par support", desc: "Comparez les scans de vos affiches, flyers et publications." },
@@ -435,7 +435,7 @@ export const VERTICALS: Record<string, Vertical> = {
       { pain: "Peu d'avis malgré des clients fidèles.", gain: "Un bouton avis transforme les habitués en avis." },
     ],
     features: [
-      { title: "Prestations & tarifs", desc: "Coupe, couleur, soin, barbe… avec descriptions et prix." },
+      { title: "Prestations et tarifs", desc: "Coupe, couleur, soin, barbe… avec descriptions et prix." },
       { title: "Prise de rendez-vous", desc: "Lien vers votre agenda ou votre plateforme de réservation." },
       { title: "Réseaux et réalisations", desc: "Instagram, photos avant/après, galerie de réalisations." },
       { title: "Avis en un geste", desc: "Un bouton mène vos clients à votre fiche Google, en un scan." },
@@ -470,10 +470,10 @@ export const VERTICALS: Record<string, Vertical> = {
       { pain: "Peu de clients qui reviennent.", gain: "Réseaux, fidélité et avis pour recréer le lien." },
     ],
     features: [
-      { title: "Catalogue & nouveautés", desc: "Produits, photos, prix et nouveautés du moment." },
+      { title: "Catalogue et nouveautés", desc: "Produits, photos, prix et nouveautés du moment." },
       { title: "Promotions à jour", desc: "Affichez et modifiez vos offres sans réimprimer." },
-      { title: "Réseaux & fidélité", desc: "Instagram, programme de fidélité, newsletter." },
-      { title: "Horaires & itinéraire", desc: "Horaires à jour, adresse et itinéraire en un geste." },
+      { title: "Réseaux et fidélité", desc: "Instagram, programme de fidélité, newsletter." },
+      { title: "Horaires et itinéraire", desc: "Horaires à jour, adresse et itinéraire en un geste." },
     ],
     steps: [
       "Composez votre page (catalogue, promos, réseaux, horaires).",
@@ -542,7 +542,7 @@ export const VERTICALS: Record<string, Vertical> = {
     features: [
       { title: "Emplacement du jour", desc: "Affichez votre position et vos prochaines dates, actualisées en direct." },
       { title: "Menu du moment", desc: "Carte modifiable selon vos produits et vos services." },
-      { title: "Réseaux & itinéraire", desc: "Instagram, itinéraire et horaires en un geste." },
+      { title: "Réseaux et itinéraire", desc: "Instagram, itinéraire et horaires en un geste." },
       { title: "Suivi des scans", desc: "Voyez quels emplacements et supports fonctionnent le mieux." },
     ],
     steps: [
@@ -578,7 +578,7 @@ export const VERTICALS: Record<string, Vertical> = {
       { title: "Galerie de réalisations", desc: "Photos avant/après et chantiers marquants." },
       { title: "Demande de devis", desc: "Un formulaire qui capte chaque demande, avec les détails utiles." },
       { title: "Contact direct", desc: "Appel, WhatsApp et itinéraire en un geste." },
-      { title: "Avis & confiance", desc: "Regroupez vos avis pour rassurer vos futurs clients." },
+      { title: "Avis et confiance", desc: "Regroupez vos avis pour rassurer vos futurs clients." },
     ],
     steps: [
       "Ajoutez vos réalisations, votre formulaire de devis et vos contacts.",
@@ -610,10 +610,10 @@ export const VERTICALS: Record<string, Vertical> = {
       { pain: "Des bénévoles difficiles à mobiliser.", gain: "Un formulaire de contact et vos réseaux au même endroit." },
     ],
     features: [
-      { title: "Adhésion & dons", desc: "Renvoyez vers votre plateforme d'adhésion ou de don existante." },
-      { title: "Agenda & événements", desc: "Prochains rendez-vous, actualisés quand vous voulez." },
+      { title: "Adhésion et dons", desc: "Renvoyez vers votre plateforme d'adhésion ou de don existante." },
+      { title: "Agenda et événements", desc: "Prochains rendez-vous, actualisés quand vous voulez." },
       { title: "Appel aux bénévoles", desc: "Formulaire de contact et présentation de vos actions." },
-      { title: "Réseaux & partage", desc: "Regroupez vos réseaux pour faire connaître vos actions." },
+      { title: "Réseaux et partage", desc: "Regroupez vos réseaux pour faire connaître vos actions." },
     ],
     steps: [
       "Composez votre page : adhésion, dons, agenda, contact.",
@@ -646,7 +646,7 @@ export const VERTICALS: Record<string, Vertical> = {
     ],
     features: [
       { title: "Profil complet", desc: "Parcours, compétences, expériences et centres d'intérêt." },
-      { title: "Portfolio & liens", desc: "Projets, LinkedIn, site et documents (CV PDF)." },
+      { title: "Portfolio et liens", desc: "Projets, LinkedIn, site et documents (CV PDF)." },
       { title: "Contact en un geste", desc: "Enregistrement de vos coordonnées (vCard) sans faute." },
       { title: "Toujours à jour", desc: "Modifiez votre profil sans réimprimer votre CV." },
     ],
@@ -751,7 +751,7 @@ export const VERTICALS: Record<string, Vertical> = {
     ],
     features: [
       { title: "Toutes les plateformes", desc: "Spotify, Apple Music, Deezer, YouTube, Bandcamp, SoundCloud." },
-      { title: "Clips & actus", desc: "Vidéos, dernières sorties et dates de concert." },
+      { title: "Clips et actus", desc: "Vidéos, dernières sorties et dates de concert." },
       { title: "Modifiable à volonté", desc: "Mettez en avant une nouvelle sortie en un instant." },
       { title: "Suivi des clics", desc: "Voyez quelles plateformes et quels liens performent." },
     ],
