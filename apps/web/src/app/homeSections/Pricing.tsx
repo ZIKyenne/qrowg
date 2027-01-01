@@ -136,7 +136,7 @@ export function PricingSection() {
           </button>
           <span style={{ color: annual ? "#F5F0E8" : "var(--texte-discret)", fontSize:14, fontWeight: annual ? 600 : 400, transition:"color 0.2s" }}>Annuel</span>
           <span style={{ color:"var(--texte-discret)", fontSize:13, fontWeight:600 }}>
-            {MOIS_OFFERTS > 0 ? `Jusqu'à ${MOIS_OFFERTS} mois offerts` : `Jusqu'à −${REMISE_MAX} %`}
+            {MOIS_OFFERTS > 0 ? `Jusqu'à ${MOIS_OFFERTS} mois offerts` : typoFr(`Jusqu'à −${REMISE_MAX} %`)}
           </span>
         </div>
         <p style={{ color:"var(--texte-discret)", fontSize:12, marginTop:12 }}>Prix TTC · Sans engagement · Résiliable en ligne</p>

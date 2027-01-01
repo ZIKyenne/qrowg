@@ -4,6 +4,7 @@
 // Bibliothèque -> aperçu packshot + 3 volets bornés -> contrôle avant export -> export.
 // Consomme les modules purs : catalog / mockup / states / tokens.
 
+import { typoFr } from "@/lib/typographieFr"
 import { trimWidthMm, mediaDims, phraseFormatPdf, cssDImpression } from "./formatImpression"
 import { alerteAvantImpression, type AlerteImpression } from "./qrQuiAboutit"
 import { createPortal } from "react-dom"
@@ -1735,7 +1736,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, marginTop: 1, display: "flex", alignItems: "center", justifyContent: "center", background: bgA, color: col }}>{c.status === "ok" ? <Check size={12} /> : <AlertTriangle size={12} />}</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ fontSize: 13, fontWeight: 600, color: C.fg }}>{c.label}</span>
-                  <p style={{ margin: "2px 0 0", fontSize: 11.5, color: C.fgMuted, lineHeight: 1.35 }}>{c.detail}</p>
+                  <p style={{ margin: "2px 0 0", fontSize: 11.5, color: C.fgMuted, lineHeight: 1.35 }}>{typoFr(c.detail)}</p>
                 </div>
                 {canFix && <Button onClick={() => fixCheck(c.id)} variant="secondary" size="sm">Corriger</Button>}
               </div>

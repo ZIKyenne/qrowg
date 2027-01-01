@@ -1,5 +1,6 @@
 "use client"
 
+import { typoFr } from "@/lib/typographieFr"
 import { lienQrDeLaPage } from "@/lib/qrDeLaPage"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { ButtonLink } from "@/components/ui/Button"
@@ -416,7 +417,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
         {!noData && tab === "overview" && phraseSupport && (
           <div data-meilleur-support className="az" style={{ animationDelay: "40ms", display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", margin: "0 0 10px", padding: "12px 16px", borderRadius: 14, background: "var(--surface)", border: "1px solid var(--line-strong)" }}>
             <Printer size={17} aria-hidden="true" style={{ color: "var(--muted)", flexShrink: 0 }} />
-            <p style={{ margin: 0, color: "var(--ink)", fontSize: 14, lineHeight: 1.5, flex: "1 1 220px" }}>{phraseSupport}</p>
+            <p style={{ margin: 0, color: "var(--ink)", fontSize: 14, lineHeight: 1.5, flex: "1 1 220px" }}>{typoFr(phraseSupport)}</p>
             <button type="button" onClick={() => setTab("supports")} style={{ background: "none", border: "none", padding: "0", minHeight: 44, color: "var(--ink)", fontSize: 13.5, fontWeight: 600, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }}>Comparer vos supports</button>
           </div>
         )}
