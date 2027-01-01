@@ -1204,9 +1204,8 @@ export default function ProfilePage() {
                   { step:"3", label:"Récompense",   desc:`1 mois ${PLANS.pro.label} offert` },
                 ] as const).map((s, i) => (
                   <div key={i} style={{ display:"flex", alignItems:"center", flex:1 }}>
-                    <div style={{ flex:1, background:SURF2, border:"1px solid var(--line)", borderRadius:9, padding:"10px 8px", textAlign:"center" as const, position:"relative" as const }}>
-                      <div style={{ position:"absolute" as const, top:-8, left:"50%", transform:"translateX(-50%)", background:"var(--surface)", border:"1px solid var(--line-strong)", borderRadius:20, padding:"1px 7px", fontSize:11.5, color:"var(--muted)", fontWeight:600 }}>{s.step}</div>
-                      <p style={{ color:"var(--ink)", fontSize:11.5, fontWeight:700, margin:"0 0 2px" }}>{s.label}</p>
+                    <div style={{ flex:1, background:SURF2, border:"1px solid var(--line)", borderRadius:9, padding:"10px 8px", textAlign:"center" as const }}>
+                      <p style={{ color:"var(--ink)", fontSize:13, fontWeight:700, margin:"0 0 2px" }}><span style={{ color:MUTED, fontWeight:600 }}>{s.step}.</span> {s.label}</p>
                       <p style={{ color:MUTED, fontSize:12, margin:0, lineHeight:1.4 }}>{s.desc}</p>
                     </div>
                     {i < 2 && <div style={{ width:16, height:1, background:"var(--line-strong)", flexShrink:0 }}/>}

@@ -290,7 +290,7 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
 
               {/* Rang */}
               <span style={{ color: MUTED, fontSize: 12, fontWeight: 600, textAlign: "center" }}>
-                {`#${i + 1}`}
+                {i + 1}
               </span>
 
               {/* Lien */}
