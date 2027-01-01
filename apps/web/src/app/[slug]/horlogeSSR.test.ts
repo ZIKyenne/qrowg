@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url"
 const ici_ = dirname(fileURLToPath(import.meta.url))
 // Le compte à rebours vit dans le renderer partagé depuis le rendu unique, lot 2 :
 // il fait partie de la page publiée, il est lu avec elle.
-const src = ["PublicPageClient.tsx", "blocsPublics.tsx", "../dashboard/builder/shared-renderer/blocks/countdown/index.tsx"].map(f => readFileSync(join(ici_, f), "utf8")).join("\n")
+const src = ["PublicPageClient.tsx", "blocsPublics.tsx", "../dashboard/builder/shared-renderer/blocks/countdown/index.tsx", "../dashboard/builder/shared-renderer/blocks/opening_hours/index.tsx", "../dashboard/builder/shared-renderer/blocks/announcement/index.tsx"].map(f => readFileSync(join(ici_, f), "utf8")).join("\n")
 
 describe("aucune horloge dans un état initial de la page publiée", () => {
   it("aucun useState n'est initialisé avec l'heure courante", () => {
@@ -46,8 +46,8 @@ describe("aucune horloge dans un état initial de la page publiée", () => {
 
   it("les trois voisins gardent le bon motif", () => {
     expect(src).toContain("const [st, setSt] = useState<ReturnType<typeof openStatus>>(null)")   // Ouvert / Fermé
-    expect(src).toContain("const [today, setToday] = useState(-1)")                              // Horaires
-    expect(src).toContain("const [now, setNow] = useState<number | null>(null)")                 // Annonce
+    expect(src).toContain("const [jour, setJour] = useState(-1)")                                // Horaires
+    expect(src).toContain("const [maintenant, setMaintenant] = useState(-1)")                    // Annonce
   })
 
   // 20 nov. : la règle ne couvrait que les trois fichiers ci-dessus. Les blocs du

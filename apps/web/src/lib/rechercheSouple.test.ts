@@ -202,7 +202,7 @@ describe("les dix-huit recherches sont branchées", () => {
   it("la FAQ de la page publique aussi — c'est le VISITEUR qui cherche", () => {
     // Un client qui cherche « horaires » dans la FAQ d'un commerce : celui-là
     // n'a pas de seconde chance, il ferme la page.
-    expect(lire("app/[slug]/blocsPublics.tsx")).toContain("correspondAuxChamps([it.q, it.a], q)")
+    // v1547 : la copie de blocsPublics (sans appelant) est retirée ; le bloc publié lit ce modèle.
     expect(lire("app/dashboard/builder/shared-renderer/models/informationsEtAnnonces.ts"))
       .toContain("correspondAuxChamps([it.q, it.a], q)")
   })

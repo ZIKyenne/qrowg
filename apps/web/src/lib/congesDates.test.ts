@@ -165,8 +165,8 @@ describe("ce qu'on en dit", () => {
 })
 
 describe("aucun rendu ne publie plus une période passée", () => {
+  // v1547 : la copie de blocsPublics (sans appelant) est retirée.
   it.each([
-    "app/[slug]/blocsPublics.tsx",
     "app/dashboard/builder/shared-renderer/blocks/opening_hours/index.tsx",
   ])("%s filtre la bannière", (f) => {
     const src = lire(f)
@@ -183,7 +183,7 @@ describe("aucun rendu ne publie plus une période passée", () => {
   it("le texte du commerçant n'est jamais effacé — seulement non publié", () => {
     const alertes = lire("app/dashboard/builder/AlertesPublication.tsx")
     expect(alertes).toContain("phraseCongesTermines")
-    for (const f of ["app/[slug]/blocsPublics.tsx", "app/dashboard/builder/shared-renderer/blocks/opening_hours/index.tsx"]) {
+    for (const f of ["app/dashboard/builder/shared-renderer/blocks/opening_hours/index.tsx"]) {
       expect(lire(f), `${f} écrit dans le contenu`).not.toMatch(/c\.exception\s*=/)
     }
   })

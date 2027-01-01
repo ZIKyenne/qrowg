@@ -103,7 +103,6 @@ describe("il n'y a qu'une façon d'être une fenêtre", () => {
 describe("garde de classe : la fenêtre de la page publiée", () => {
   it("la visionneuse de photos est une vraie fenêtre, des deux côtés du rendu", () => {
     for (const f of [
-      "app/[slug]/blocsPublics.tsx",
       "app/dashboard/builder/shared-renderer/blocks/gallery/index.tsx",
     ]) {
       const src = lire(f)
@@ -122,8 +121,6 @@ describe("garde de classe : la fenêtre de la page publiée", () => {
     expect(galerie, "et elle dit ce qu'elle ouvre").toContain("Agrandir : ")
     expect(galerie, "dans le canvas, une photo se sélectionne — elle ne s'agrandit pas")
       .toContain("if (!agrandissable) return <div style={style}>{children}</div>")
-    const legacy = lire("app/[slug]/blocsPublics.tsx")
-    expect(legacy).toContain("Agrandir : ")
   })
 
   it("le balayage voit bien les fenêtres — sinon il ne prouve rien", () => {

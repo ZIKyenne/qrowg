@@ -23,7 +23,9 @@ import { fileURLToPath } from "node:url"
 const ici = dirname(fileURLToPath(import.meta.url))
 const smart = readFileSync(join(ici, "SmartImage.tsx"), "utf8")
 // + le carrousel, primitive partagée depuis le rendu unique (lot 4).
-const publique = ["PublicPageClient.tsx", "blocsPublics.tsx", "../dashboard/builder/shared-renderer/primitives/Carrousel.tsx"].map(f => readFileSync(join(ici, "..", "app", "[slug]", f), "utf8")).join("\n")
+// v1547 : la galerie publiée est celle du moteur commun ; la copie de blocsPublics
+// (sans appelant) est retirée.
+const publique = ["PublicPageClient.tsx", "blocsPublics.tsx", "../dashboard/builder/shared-renderer/primitives/Carrousel.tsx", "../dashboard/builder/shared-renderer/blocks/gallery/index.tsx"].map(f => readFileSync(join(ici, "..", "app", "[slug]", f), "utf8")).join("\n")
 
 describe("les images de la page publiée", () => {
   it("SmartImage accepte une largeur d'affichage", () => {
@@ -50,8 +52,8 @@ describe("les images de la page publiée", () => {
   })
 
   it("la galerie ne sert plus d'images brutes", () => {
-    const i = publique.indexOf("function GalleryPublic(")
-    const j = publique.indexOf("\n}", publique.indexOf("if (layout === \"masonry\")", i))
+    const i = publique.indexOf("function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> })", publique.indexOf("galerie, sizesGrille"))
+    const j = publique.indexOf("\nfunction Tuile(", i)
     const bloc = publique.slice(i, j)
     expect(bloc.match(/<img\s/g), "un <img> brut subsiste dans la galerie").toBeNull()
     expect((bloc.match(/<SmartImage/g) || []).length, "grille, mosaïque et visionneuse").toBeGreaterThanOrEqual(3)
@@ -63,7 +65,7 @@ describe("les images de la page publiée", () => {
     // le vrai rendu, six modèles : 17 images, 17 optimisées, 0 brute.
     const restantes = publique.split("\n")
       .map((l, i) => [i + 1, l] as const)
-      .filter(([, l]) => /<img[\s>]/.test(l))
+      .filter(([, l]) => /<img[\s>]/.test(l) && !l.trim().startsWith("//"))
       .map(([n, l]) => `ligne ${n} : ${l.trim().slice(0, 90)}`)
     expect(restantes).toEqual([])
   })
@@ -86,8 +88,7 @@ describe("les images de la page publiée", () => {
   })
 
   it("chaque vignette annonce sa largeur d'affichage", () => {
-    expect(publique).toContain("sizes={sizesGrille(colsMobile, effCols)}")
-    expect(publique).toContain("sizes={sizesGrille(colsMobile, cols)}")
+    expect(publique).toContain("sizes={sizesGrille(g.colonnesMobile, g.colonnes)}")
     expect(publique).toContain('sizes="100vw"')
   })
 })

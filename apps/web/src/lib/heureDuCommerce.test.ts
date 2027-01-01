@@ -24,7 +24,7 @@ const SRC = path.join(__dirname, "..")
 
 /** Les fichiers qui rendent le bloc « horaires », page publiée et éditeur. */
 const RENDUS_HORAIRES = [
-  "app/[slug]/blocsPublics.tsx",
+  // v1547 : la copie de blocsPublics (sans appelant) est retirée.
   "app/dashboard/builder/shared-renderer/blocks/opening_hours/index.tsx",
   // builderPreview.tsx n'y figure plus : sa copie des horaires (bloc migré) a été
   // retirée au point 4 de la vague 4 ; l'aperçu passe par l'adaptateur ci-dessus.

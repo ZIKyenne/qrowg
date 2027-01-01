@@ -182,7 +182,8 @@ const PLAFONDS: Record<Zone, number> = {
   // il ne leur reste que le libellé, et le balayage les compte désormais. Même rendu
   // aux couleurs du thème du commerçant — pas un retour de bouton « produit ».
   // 11 le 29 déc. 2026 : le bouton « Créez votre page… » du pied de page devient un lien dans la ligne « Créé avec QRowg ».
-  "page publiée": 11,
+  // 10 le 1er janv. 2027 : le bouton « Copier » de l'ancien rendu, que plus rien n'appelait, est retiré.
+  "page publiée": 10,
   dashboard: 0,
   composants: 1,
   "banc d'essai": 1,

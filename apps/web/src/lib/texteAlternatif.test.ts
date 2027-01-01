@@ -32,11 +32,13 @@ describe("texte alternatif d'une photo de galerie", () => {
 
 describe("la page publiée", () => {
   // + le carrousel, primitive partagée depuis le rendu unique (lot 4).
-  const src = ["PublicPageClient.tsx", "blocsPublics.tsx", "../dashboard/builder/shared-renderer/primitives/Carrousel.tsx"].map(f => readFileSync(join(__dirname, "../app/[slug]/" + f), "utf8")).join("\n")
+  const src = ["PublicPageClient.tsx", "../dashboard/builder/shared-renderer/primitives/Carrousel.tsx", "../dashboard/builder/shared-renderer/blocks/gallery/index.tsx"].map(f => readFileSync(join(__dirname, "../app/[slug]/" + f), "utf8")).join("\n")
   const defs = readFileSync(join(__dirname, "../app/dashboard/builder/blockDefs.ts"), "utf8")
 
-  it("les quatre rendus de galerie décrivent leurs photos", () => {
-    expect(src.match(/alt=\{altGalerie\(/g) ?? []).toHaveLength(4)
+  it("la galerie et le carrousel décrivent leurs photos", () => {
+    // Le rendu unique a remplacé les copies mortes : un seul appel par rendu.
+    expect(src.match(/alt=\{altGalerie\(/g) ?? []).toHaveLength(1)
+    expect(src).toContain("altGalerie(g.photos[i].legende, g.titre, i, total)")
   })
   it("les légendes suivent le même filtre que les photos", () => {
     // Retirer la photo 2 décalait sinon toutes les descriptions d'un cran.

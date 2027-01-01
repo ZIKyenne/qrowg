@@ -267,7 +267,7 @@ export function champsFaitsMain() {
  */
 const PLAFONDS: Record<Zone, number> = {
   "site public": 25,   // 27 → 25 : menus de l'outil de taille en .ui-select (v1333) ; 28 → 27 : « Nom complet » retiré de l'inscription (2 champs, 23 nov.)
-  "page publiée": 10,
+  "page publiée": 9,   // 10 → 9 : la recherche de l'ancienne FAQ, que plus rien n'appelait, retirée (1er janv. 2027)
   dashboard: 118,   // 118 : menus des statistiques, domaines, redirections, objectifs et compositeur en .ui-select (v1362) ; 123 : menu « QR code à placer » de l'atelier en .ui-select (v1333) ; 124 : invitation et rôles d'Équipe en .ui-input/.ui-select (30 déc.) ; 137 → 127 : l'ancien studio QR, supprimé le 18 nov., en portait dix ; 126 : champs groupés de l'assistant passés à .ui-input (28 déc.)
   composants: 1,
   "banc d'essai": 1,

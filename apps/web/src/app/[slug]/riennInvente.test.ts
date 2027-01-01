@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { readFileSync } from "node:fs"
+import { readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 
 // Le 6 septembre : la page publiée écrivait « 1 240 » quand personne n'avait saisi
@@ -16,6 +16,10 @@ const ICI = __dirname
 const publique = ["PublicPageClient.tsx", "blocsPublics.tsx",
   "../dashboard/builder/shared-renderer/forms/FormulairesEnLigne.tsx", "../dashboard/builder/shared-renderer/forms/adaptateursFormulaires.tsx"]
   .map(f => readFileSync(join(ICI, f), "utf8")).join("\n")
+  // Les blocs du rendu unique : c'est eux que la page publiée affiche.
+  + "\n" + (readdirSync(join(ICI, "../dashboard/builder/shared-renderer/blocks"), { recursive: true }) as string[]).sort()
+    .filter(f => /\.tsx$/.test(f))
+    .map(f => readFileSync(join(ICI, "../dashboard/builder/shared-renderer/blocks", f), "utf8")).join("\n")
 
 /**
  * Les replis « champ vide → texte en dur » du rendu public.
@@ -36,7 +40,7 @@ function replisAffiches(): { champ: string; texte: string }[] {
 const IDENTITE = /^(mon|ma|mes|nouveau|nouvelle)\b|^monpseudo$/i
 
 describe("la page publiée n'écrit rien que le commerçant n'ait saisi", () => {
-  it("le balayage voit bien les deux fichiers du rendu public", () => {
+  it("le balayage voit bien le rendu public et ses blocs", () => {
     // ~81 000 au lot 4 du rendu unique : l'ancien rendu ne tient plus que 14 blocs.
     // ~71 000 au lot 5 ; ~75 000 au lot 6 ; l'ancien rendu supprimé ensuite.
     expect(publique.length).toBeGreaterThan(60_000)
