@@ -1,5 +1,6 @@
 // La vue du pilotage — sans état, rendue côté serveur.
 import { PageHeader } from "@/components/ui/PageHeader"
+import OffrePilote from "./OffrePilote"
 import { PLANS } from "@/lib/plans"
 import { SCANS_POUR_ETRE_ACTIF, type Pilotage } from "@/lib/pilotage"
 
@@ -65,7 +66,7 @@ function ParSemaine({ semaines }: { semaines: SemaineDuParcours[] }) {
   )
 }
 
-export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pilotage | null; erreur?: string; studio?: (MesuresStudio & { tronque?: boolean; parcours?: MesuresParcours; semaines?: SemaineDuParcours[] }) | "absente" | "erreur" | null }) {
+export default function PilotageVue({ pilotage, erreur, studio, pilotes }: { pilotage: Pilotage | null; erreur?: string; pilotes?: { slug: string | null; fin: string }[]; studio?: (MesuresStudio & { tronque?: boolean; parcours?: MesuresParcours; semaines?: SemaineDuParcours[] }) | "absente" | "erreur" | null }) {
   const virgule = (n: number) => String(n).replace(".", ",")
   return (
     <div style={{ maxWidth: largeurAvecGouttiere("liste"), marginRight: "auto", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 48px" }}>
@@ -86,6 +87,8 @@ export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pi
               {typoFr(`Actif : au moins ${SCANS_POUR_ETRE_ACTIF} scans hors robots sur les 30 derniers jours (une page en ligne et un QR posé en salle). Revenu mensuel : ${euros(pilotage.revenu.mensuelEuros)}${pilotage.etablissementsActifs.objectif ? `, ${pilotage.revenu.payants} payant${pilotage.revenu.payants > 1 ? "s" : ""} sur ${pilotage.etablissementsActifs.objectif.payants} visés` : ""}.`)}
             </p>
           </section>
+
+          {pilotes && <OffrePilote pilotes={pilotes} />}
 
           <section className="qd-carte" aria-labelledby="t-activation" style={{ overflowX: "auto" }}>
             <h2 id="t-activation" style={{ fontSize: 16, margin: "16px 16px 4px", color: "var(--ink)" }}>Activation · comptes créés sur {pilotage.fenetreJours} jours</h2>

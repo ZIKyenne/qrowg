@@ -16,5 +16,5 @@ export default function E2EPilotage() {
     { user_id: "u0", status: "active", plan: "pro", cancel_at_period_end: false },
     { user_id: "u1", status: "active", plan: "starter", cancel_at_period_end: true },
   ]
-  return <PilotageVue pilotage={calculerPilotage({ comptes, pages, scans, abonnements })} />
+  return <PilotageVue pilotage={calculerPilotage({ comptes, pages, scans, abonnements })} pilotes={[{ slug: "le-comptoir", fin: "2027-04-02T10:00:00Z" }, { slug: "pizzeria-napoli", fin: "2027-04-09T10:00:00Z" }]} />
 }

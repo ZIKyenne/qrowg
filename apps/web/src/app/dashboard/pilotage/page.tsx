@@ -3,6 +3,7 @@ import { redirect, notFound } from "next/navigation"
 import { estAdministrateur } from "@/lib/admin"
 import { APPAREILS_HUMAINS } from "@/lib/robots"
 import { calculerPilotage } from "@/lib/pilotage"
+import { estPilote } from "@/lib/offrePilote"
 import { mesuresDuParcours, mesuresDuStudio, type MesuresParcours, type MesuresStudio } from "@/lib/studio/mesures"
 import { entonnoirParSemaine, type SemaineDuParcours } from "@/lib/studio/entonnoir"
 import PilotageVue from "./PilotageVue"
@@ -16,7 +17,8 @@ export const dynamic = "force-dynamic"
 // Même doctrine que /dashboard/croissance : `notFound()` pour qui n'est pas
 // administrateur, `ADMIN_EMAILS` vide ⇒ personne. La lecture passe par le
 // client service-role (tous les comptes), mais seuls des AGRÉGATS sortent de ce
-// fichier : aucune adresse, aucun nom n'est transmis au navigateur.
+// fichier : aucune adresse e-mail, aucun nom n'est transmis au navigateur (l'offre
+// pilote ne montre que l'adresse publique des pages, déjà visible de tous).
 
 const FENETRE_JOURS = 90
 const PLAFOND = 50_000
@@ -30,8 +32,8 @@ export default async function PilotagePage() {
   const admin = createAdminClient()
   const depuis = new Date(Date.now() - FENETRE_JOURS * 864e5).toISOString()
   const [comptes, pages, scans, abonnements] = await Promise.all([
-    admin.from("profiles").select("id, created_at, referred_by").order("created_at", { ascending: true }).limit(PLAFOND),
-    admin.from("pages").select("id, user_id, created_at, published_at").order("created_at", { ascending: true }).limit(PLAFOND),
+    admin.from("profiles").select("id, created_at, referred_by, pro_bonus_until").order("created_at", { ascending: true }).limit(PLAFOND),
+    admin.from("pages").select("id, user_id, created_at, published_at, slug").order("created_at", { ascending: true }).limit(PLAFOND),
     admin.from("scans").select("page_id, scanned_at").gte("scanned_at", depuis).in("device", APPAREILS_HUMAINS).order("scanned_at", { ascending: true }).limit(PLAFOND),
     admin.from("subscriptions").select("user_id, status, plan, cancel_at_period_end").order("created_at", { ascending: true }).limit(PLAFOND),
   ])
@@ -51,5 +53,13 @@ export default async function PilotagePage() {
     scans: (scans.data ?? []) as any,
     abonnements: (abonnements.data ?? []) as any,
   }, Date.now(), FENETRE_JOURS, user.id)
-  return <PilotageVue pilotage={pilotage} studio={studio} />
+  // Offre pilote : les comptes dont le bonus dépasse un mois, désignés par
+  // l'adresse PUBLIQUE de leur première page (rien de personnel ne sort).
+  const slugDe = new Map<string, string>()
+  for (const p of (pages.data ?? []) as any[]) if (p.slug && !slugDe.has(p.user_id)) slugDe.set(p.user_id, p.slug)
+  const pilotes = ((comptes.data ?? []) as any[])
+    .filter(c => estPilote(c))
+    .map(c => ({ slug: slugDe.get(c.id) ?? null, fin: c.pro_bonus_until as string }))
+    .sort((a, b) => a.fin.localeCompare(b.fin))
+  return <PilotageVue pilotage={pilotage} studio={studio} pilotes={pilotes} />
 }
