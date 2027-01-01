@@ -12,6 +12,7 @@
 // « 67 % ». Module PUR : la page serveur lit, ce module calcule.
 
 import { PLANS } from "./plans"
+import { aujourdHuiDuCommerce } from "./jourDuCommerce"
 
 const PRIX_MENSUEL: Record<string, number> = Object.fromEntries(Object.entries(PLANS).map(([id, p]) => [id, p.priceMonthly]))
 
@@ -129,7 +130,7 @@ export function calculerPilotage(
     if (u) scans30.set(u, (scans30.get(u) ?? 0) + 1)
   }
   const nombreActifs = [...scans30.values()].filter(n => n >= SCANS_POUR_ETRE_ACTIF).length
-  const aujourdhui = new Date(maintenant).toISOString().slice(0, 10)
+  const aujourdhui = aujourdHuiDuCommerce(null, maintenant)
   const objectif = OBJECTIFS_2027.find(o => o.avant >= aujourdhui) ?? null
 
   const enCours = e.abonnements.filter(a => PAYANT.has(a.status ?? ""))

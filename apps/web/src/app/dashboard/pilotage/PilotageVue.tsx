@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/ui/PageHeader"
 import { PLANS } from "@/lib/plans"
 import { SCANS_POUR_ETRE_ACTIF, type Pilotage } from "@/lib/pilotage"
 
-const euros = (n: number) => `${n.toFixed(2).replace(".", ",")}\u00A0€`
+const euros = (n: number) => typoFr(`${n.toFixed(2).replace(".", ",")} €`)
 import { dureeLisible, type Mediane, type MesuresParcours, type MesuresStudio, type Part } from "@/lib/studio/mesures"
 import { LIBELLE_USAGE } from "@/lib/studio/preferences"
 import type { SemaineDuParcours } from "@/lib/studio/entonnoir"
