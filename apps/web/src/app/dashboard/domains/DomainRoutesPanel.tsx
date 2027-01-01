@@ -217,7 +217,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
           <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
             {/* Domaine racine */}
             <div>
-              <Reglage nom="Domaine racine" style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:5 }}>{id => <select id={id} aria-label="Domaine" value={fDomain} onChange={e => setFDomain(e.target.value)}
+              <Reglage nom="Domaine racine" style={{ color: MUTED, fontSize: 12, fontWeight:600, display:"block", marginBottom:5 }}>{id => <select id={id} aria-label="Domaine" value={fDomain} onChange={e => setFDomain(e.target.value)}
                 className="ui-select ui-select--compact" style={{ width:"100%" }}>
                 {verifiedDomains.map(d => (
                   <option key={d.id} value={d.domain}>{d.domain}</option>
@@ -227,7 +227,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
 
             {/* Sous-domaine */}
             <div>
-              <Reglage nom="Sous-domaine" style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:5 }}>{id => <select id={id} aria-label="Sous-domaine" value={fSub} onChange={e => setFSub(e.target.value)}
+              <Reglage nom="Sous-domaine" style={{ color: MUTED, fontSize: 12, fontWeight:600, display:"block", marginBottom:5 }}>{id => <select id={id} aria-label="Sous-domaine" value={fSub} onChange={e => setFSub(e.target.value)}
                 className="ui-select ui-select--compact" style={{ width:"100%", marginBottom:6 }}>
                 <option value="">Domaine racine ({fDomain})</option>
                 <option value="www">www.{fDomain}</option>
@@ -245,7 +245,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
                   <input value={fCustomSub} onChange={e => setFCustomSub(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,""))}
                     placeholder="mon-sous-domaine"
                     style={{ flex:1, background:"transparent", border:"none", color:"var(--ink)", padding:"9px 10px", fontSize:12, outline:"none" }}/>
-                  <span style={{ color:MUTED, fontSize:11, padding:"0 10px", whiteSpace:"nowrap" }}>.{fDomain}</span>
+                  <span style={{ color: MUTED, fontSize: 12, padding:"0 10px", whiteSpace:"nowrap" }}>.{fDomain}</span>
                 </div>
               )}
               {/* Aperçu URL */}
@@ -258,7 +258,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
 
             {/* Page cible */}
             <div>
-              <Reglage nom="Page cible" style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:5 }}>{id => <select id={id} aria-label="Page de destination" value={fPageId} onChange={e => setFPageId(e.target.value)}
+              <Reglage nom="Page cible" style={{ color: MUTED, fontSize: 12, fontWeight:600, display:"block", marginBottom:5 }}>{id => <select id={id} aria-label="Page de destination" value={fPageId} onChange={e => setFPageId(e.target.value)}
                 className="ui-select ui-select--compact" style={{ width:"100%" }}>
                 {pages.map(p => (
                   <option key={p.id} value={p.id}>
@@ -316,7 +316,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
 
                 {/* Tableau routes */}
                 {domRoutes.length === 0 ? (
-                  <p style={{ color:MUTED, fontSize:11, padding:"8px 12px" }}>Aucun sous-domaine : ajoutez-en un ci-dessus</p>
+                  <p style={{ color: MUTED, fontSize: 12, padding:"8px 12px" }}>Aucun sous-domaine : ajoutez-en un ci-dessus</p>
                 ) : (
                   <div style={{ display:"flex", flexDirection:"column", gap:5 }}>
                     {domRoutes.map((route, i) => (

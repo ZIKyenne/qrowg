@@ -176,7 +176,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
                   <p style={{ color:"var(--ink)", fontSize:14, fontWeight:700, margin:"0 0 2px" }}>
                     {principale.affichee}
                   </p>
-                  <p style={{ color:MUTED, fontSize:11, margin:0 }}>Adresse active</p>
+                  <p style={{ color: MUTED, fontSize: 12, margin:0 }}>Adresse active</p>
                 </div>
               </div>
               <div style={{ display:"flex", gap:6, alignItems:"center" }}>
@@ -213,7 +213,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
           {/* Les autres formes qui répondent. Il n'y en a qu'une aujourd'hui :
               cette liste n'apparaît que le jour où le joker DNS existe. */}
           {adresses.slice(1).map(a => (
-            <p key={a.forme} style={{ color:MUTED, fontSize:11, margin:"8px 0 0" }}>
+            <p key={a.forme} style={{ color: MUTED, fontSize: 12, margin:"8px 0 0" }}>
               Aussi joignable à <code style={{ color:"var(--ink)" }}>{a.url}</code>
             </p>
           ))}
@@ -224,7 +224,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
         <div>
           {/* Champ de saisie */}
           <div style={{ marginBottom:12 }}>
-            <label style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:6 }}>
+            <label style={{ color: MUTED, fontSize: 12, fontWeight:600, display:"block", marginBottom:6 }}>
               Choisissez votre adresse
             </label>
             <div style={{ display:"flex", alignItems:"center", gap:0, background:"var(--surface)", border:`1px solid ${status==="available"?"color-mix(in srgb, var(--success) 40%, transparent)":status==="taken"||status==="invalid"?"color-mix(in srgb, var(--danger) 30%, transparent)":"color-mix(in srgb, var(--accent) 20%, transparent)"}`, borderRadius:10, overflow:"hidden", transition:"border-color 0.15s" }}>
@@ -266,7 +266,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
           {/* Suggestions */}
           {status === "taken" && suggestions.length > 0 && (
             <div style={{ marginBottom:12 }}>
-              <p style={{ color:MUTED, fontSize:11, fontWeight:600, margin:"0 0 6px" }}>Suggestions disponibles :</p>
+              <p style={{ color: MUTED, fontSize: 12, fontWeight:600, margin:"0 0 6px" }}>Suggestions disponibles :</p>
               <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
                 {suggestions.map(s => (
                   <Button key={s} type="button" onClick={() => setInput(s)} size="sm">{adresseAffichee(FORME, s)}</Button>
@@ -321,7 +321,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
               répondait pas, et une redirection n'est de toute façon pas
               indexée — c'est la page d'arrivée qui l'est. On ne garde que ce
               qui se vérifie. */}
-          <p style={{ color:MUTED, fontSize:11, margin:"12px 0 0", lineHeight:1.5 }}>
+          <p style={{ color: MUTED, fontSize: 12, margin:"12px 0 0", lineHeight:1.5 }}>
             Une adresse courte à partager, qui mène toujours à votre page la plus visitée.
           </p>
         </div>
