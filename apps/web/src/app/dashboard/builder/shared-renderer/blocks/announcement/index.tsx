@@ -17,6 +17,7 @@ import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockE
 import { sz, editorCtx, publicCtx, type RenduTexte, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { ecrire, lire } from "@/lib/memoireDuNavigateur"
 import { IconeTrait } from "../../views/IconeTrait"
+import { zoneDeTouche } from "@/lib/cibleTactile"
 
 function Vue({ u, c, Texte, blockId }: { u: UnifiedCtx; c: Record<string, any>; Texte: RenduTexte; blockId: string }) {
   const brute = annonce(c)!
@@ -46,7 +47,7 @@ function Vue({ u, c, Texte, blockId }: { u: UnifiedCtx; c: Record<string, any>; 
           {a.icone && <span aria-hidden style={{ fontSize: a.compact ? sz(u, 18) : sz(u, 23), flexShrink: 0, lineHeight: 1.2 }}><IconeTrait emoji={a.icone} taille={a.compact ? sz(u, 18) : sz(u, 23)} style={{ verticalAlign: "middle" }} /></span>}
           <div style={{ flex: 1, minWidth: 0 }}>
             {a.titre && <Texte valeur={a.titre} cle="title" balise="h2" placeholder="Titre de l’annonce"
-              style={{ color: a.couleur, fontSize: a.compact ? sz(u, 13) : sz(u, 14), fontWeight: 700, margin: a.message || a.cta ? `0 0 ${sz(u, 4)}px` : 0, fontFamily: u.FONT_B, paddingRight: a.fermable ? sz(u, 20) : 0 }} />}
+              style={{ color: a.couleur, fontSize: a.compact ? sz(u, 13) : sz(u, 14), fontWeight: 700, margin: a.message || a.cta ? `0 0 ${sz(u, 4)}px` : 0, fontFamily: u.FONT_B, paddingRight: a.fermable ? sz(u, 30) : 0 }} />}
             {a.message && <Texte valeur={a.message} cle="message" balise="p" multiligne placeholder="Votre message…"
               style={{ color: u.TEXT, fontSize: sz(u, 13), margin: 0, lineHeight: 1.5, whiteSpace: "pre-wrap", fontFamily: u.FONT_B }} />}
             {a.cta && (u.mode === "public"
@@ -56,7 +57,7 @@ function Vue({ u, c, Texte, blockId }: { u: UnifiedCtx; c: Record<string, any>; 
           </div>
           {a.fermable && (u.mode === "public"
             ? <button onClick={() => { setFerme(true); ecrire("qf-ann-" + blockId, "1") }} aria-label="Fermer l'annonce"
-                style={{ position: "absolute", top: sz(u, 8), right: sz(u, 10), width: sz(u, 22), height: sz(u, 22), display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", color: a.couleur, opacity: 0.7, fontSize: sz(u, 18), lineHeight: 1, cursor: "pointer" }}><X aria-hidden size={sz(u, 16)} /></button>
+                style={{ ...zoneDeTouche(), position: "absolute", top: 0, right: 0, background: "none", border: "none", color: a.couleur, opacity: 0.7, fontSize: sz(u, 18), lineHeight: 1, cursor: "pointer" }}><X aria-hidden size={sz(u, 16)} /></button>
             : <span aria-hidden style={{ position: "absolute", top: sz(u, 8), right: sz(u, 10), color: a.couleur, opacity: 0.6, fontSize: sz(u, 18), lineHeight: 1 }}><X size={sz(u, 16)} /></span>)}
         </div>
       </div>

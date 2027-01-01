@@ -166,11 +166,15 @@ describe("garde de classe : plus aucune cible trop petite", () => {
 
   it("les deux commandes de la page du visiteur sont réparées", () => {
     // Le carrousel est une primitive partagée depuis le rendu unique (lot 4).
+    // v1547 : la croix de l'annonce avait été réparée dans AnnouncementPublic,
+    // que plus rien n'appelait — le bloc publié gardait ses 22 px. On lit
+    // désormais le bloc qui s'affiche vraiment.
     const src = lire("app/[slug]/blocsPublics.tsx") + lire("app/dashboard/builder/shared-renderer/primitives/Carrousel.tsx")
+      + lire("app/dashboard/builder/shared-renderer/blocks/announcement/index.tsx")
     expect(src, "les pastilles du carrousel").toContain("aria-label={`Photo ${i + 1}`} aria-current={i === idx ? \"true\" : undefined} style={zoneDeTouche()}")
     expect(src, "et leur dessin n'a pas changé").toContain('width: i === idx ? 18 : 7, height: 7, borderRadius: 4')
     expect(src, "l'écart tombe à zéro : ce sont les centres qui comptent").toContain('display: "flex", gap: 0 }}>')
-    expect(src, "« Fermer l'annonce »").toContain("{ ...zoneDeTouche(), position: \"absolute\", top: 6, right: 8")
+    expect(src, "« Fermer l'annonce »").toContain("{ ...zoneDeTouche(), position: \"absolute\", top: 0, right: 0")
   })
 
   it("et les deux de l'atelier d'impression aussi", () => {

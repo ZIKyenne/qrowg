@@ -13,11 +13,10 @@ import SmartImage from "@/components/SmartImage"
 import { altGalerie } from "@/lib/texteAlternatif"
 import { sizesGrille } from "../dashboard/builder/shared-renderer/models/horairesGalerieReseaux"
 import { trackLinkClick } from "@/lib/trackLinkClick"
-import { openStatus, DAY_KEYS, announcementMeta, SOCIAL_NETWORKS_MAP, destinationUtile } from "../dashboard/builder/types"
+import { openStatus, DAY_KEYS, SOCIAL_NETWORKS_MAP, destinationUtile } from "../dashboard/builder/types"
 import { chezLeCommerce, dateChezLeCommerce, fuseauDuBloc, fuseauDuVisiteur, memeHeureQue, mentionFuseau } from "@/lib/heureDuCommerce"
 import { etatDesConges } from "@/lib/congesDates"
 import { correspondAuxChamps } from "@/lib/rechercheSouple"
-import { ecrire, lire } from "@/lib/memoireDuNavigateur"
 import { initialeDuNom } from "@/lib/initiale"
 import { CalendarDays } from "lucide-react"
 
@@ -315,57 +314,3 @@ export function ProfileAvatar({ src, name, shapeStyle, decoStyle, bgStyle, fontD
   return <SmartImage src={src} alt={name || ""} width={96} height={96} eager onError={() => setFailed(true)} style={{ width: 96, height: 96, ...shapeStyle, ...decoStyle, objectFit: "cover", margin: "0 auto 14px", display: "block" }} />
 }
 
-// Annonce / alerte : icône + couleur auto (ou personnalisée), fenêtre de dates optionnelle,
-// bouton optionnel, fermeture par le visiteur (mémorisée en localStorage). Couleurs douces.
-export function AnnouncementPublic({ c, theme, pageId, blockId }: { c: any; theme: any; pageId: string; blockId: string }) {
-  const [dismissed, setDismissed] = useState(false)
-  const [now, setNow] = useState<number | null>(null)
-  useEffect(() => {
-    const tick = () => setNow(Date.now())
-    tick()
-    try { if (c.dismissible === "Oui" && lire("qf-ann-" + blockId) === "1") setDismissed(true) } catch {}
-    // Ré-évalue la fenêtre de dates sans rechargement (apparition/expiration en direct).
-    if (c.start_date || c.end_date) { const t = setInterval(tick, 60000); return () => clearInterval(t) }
-  }, [c.dismissible, c.start_date, c.end_date, blockId])
-  const TEXT = theme.text || "#F5F0E8"
-  const FONT_B = theme.fontBody || "DM Sans, sans-serif"
-  if (!c.title && !c.message) return null
-  // Fenêtre d'affichage : appliquée seulement après le montage (évite tout décalage SSR).
-  // Une date invalide (NaN) est ignorée plutôt que de masquer/afficher par erreur.
-  if (now !== null) {
-    const s = c.start_date ? Date.parse(c.start_date) : NaN
-    const e = c.end_date ? Date.parse(c.end_date) : NaN
-    if (!isNaN(s) && now < s) return null
-    if (!isNaN(e) && now > e) return null
-  }
-  if (dismissed) return null
-  const meta = announcementMeta(c.type)
-  const color = (typeof c.color === "string" && /^#[0-9a-fA-F]{6}$/.test(c.color.trim())) ? c.color.trim() : meta.color
-  // Seule l'icône choisie par le commerçant ; plus d'émoji ajouté d'office selon le type (refonte sobre).
-  const icon = (c.emoji || "").trim()
-  const compact = c.style === "Compact"
-  const dismiss = () => { setDismissed(true); ecrire("qf-ann-" + blockId, "1") }
-  return (
-    <div style={{ padding: compact ? "6px 24px" : "8px 24px" }}>
-      <div role="status" style={{ background: `${color}14`, border: `1.5px solid ${color}44`, borderRadius: 13, padding: compact ? "10px 13px" : "15px 17px", position: "relative" }}>
-        <div style={{ display: "flex", alignItems: "flex-start", gap: 11 }}>
-          {icon && <span style={{ fontSize: compact ? 18 : 23, flexShrink: 0, lineHeight: 1.2 }} aria-hidden>{icon}</span>}
-          <div style={{ flex: 1, minWidth: 0 }}>
-            {c.title && <p style={{ color, fontSize: compact ? 13 : 14, fontWeight: 700, margin: c.message || (c.cta_label && c.cta_url) ? "0 0 4px" : "0", fontFamily: FONT_B, paddingRight: c.dismissible === "Oui" ? 20 : 0 }}>{c.title}</p>}
-            {c.message && <p style={{ color: TEXT, fontSize: 13, margin: 0, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{c.message}</p>}
-            {c.cta_label && destinationUtile(c.cta_url) && (
-              <a href={destinationUtile(c.cta_url)!} target="_blank" rel="noopener noreferrer" onClick={() => trackLinkClick(pageId, blockId, destinationUtile(c.cta_url)!)}
-                style={{ display: "inline-flex", alignItems: "center", gap: 5, marginTop: 9, color, fontSize: 12.5, fontWeight: 700, textDecoration: "none" }}>
-                {c.cta_label} <span aria-hidden>→</span>
-              </a>
-            )}
-          </div>
-          {c.dismissible === "Oui" && (
-            <button onClick={dismiss} aria-label="Fermer l'annonce"
-              style={{ ...zoneDeTouche(), position: "absolute", top: 6, right: 8, color, opacity: 0.7, fontSize: 18, lineHeight: 1 }}>×</button>
-          )}
-        </div>
-      </div>
-    </div>
-  )
-}
