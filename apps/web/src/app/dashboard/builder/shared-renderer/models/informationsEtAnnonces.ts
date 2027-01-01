@@ -72,7 +72,7 @@ export function disponibilite(c: Record<string, any> | null | undefined): Dispon
 
 export type Annonce = {
   icone: string; couleur: string; titre: string; message: string
-  /** v899 : une simple « Information » sans couleur choisie prend la couleur de la page
+  /** v899 : une simple « Information » (et depuis le 1er janv. 2027 une « Promo ») sans couleur choisie prend la couleur de la page
    *  (le bleu ciel fixe jurait sur un thème rouge ou violet). */
   couleurDuTheme: boolean
   cta: { label: string; href: string } | null
@@ -91,7 +91,10 @@ export function annonce(c: Record<string, any> | null | undefined): Annonce | nu
     // v981 : plus d'émoji ajouté d'office par type (🎉 sur une promo) ; seule l'icône choisie s'affiche.
     icone: txt(src.emoji),
     couleur: /^#[0-9a-fA-F]{6}$/.test(perso) ? perso : meta.color,
-    couleurDuTheme: !/^#[0-9a-fA-F]{6}$/.test(perso) && meta.label === "Information",
+    // 1er janv. 2027 : la Promo aussi. Son or fixe était celui de QRowg, posé sur la
+    // page du commerçant — il jurait sur un thème violet ou rouge. Attention, Urgent
+    // et Succès gardent leur couleur : elle porte un sens.
+    couleurDuTheme: !/^#[0-9a-fA-F]{6}$/.test(perso) && (meta.label === "Information" || meta.label === "Promo"),
     titre, message,
     cta: ctaLabel && href ? { label: ctaLabel, href } : null,
     fermable: txt(src.dismissible) === "Oui",

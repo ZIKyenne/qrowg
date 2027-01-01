@@ -120,7 +120,9 @@ describe("vague 17 - announcement : la fenetre de dates est enfin visible de l'a
     // v899 : une Information sans couleur choisie suit la page ; une couleur choisie reste.
     expect(annonce({ title: "T", type: "Information" })!.couleurDuTheme).toBe(true)
     expect(annonce({ title: "T", type: "Information", color: "#123456" })!.couleurDuTheme).toBe(false)
-    expect(annonce({ title: "T", type: "Promo" })!.couleurDuTheme).toBe(false)
+    // La Promo suit la page elle aussi ; Urgent garde son rouge, qui porte un sens.
+    expect(annonce({ title: "T", type: "Promo" })!.couleurDuTheme).toBe(true)
+    expect(annonce({ title: "T", type: "Urgent" })!.couleurDuTheme).toBe(false)
   })
 })
 
