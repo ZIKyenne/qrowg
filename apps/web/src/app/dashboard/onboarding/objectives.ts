@@ -75,7 +75,7 @@ export const OBJECTIVES: Objective[] = [
     blocks: [
       profile("Vous êtes invité !"),
       { type: "event_info", content: { title: "L'événement", date: "", location: "" } },
-      { type: "countdown", content: { title: "J-", target: "" } },
+      { type: "countdown", content: { title: "Avant le jour J", target: "" } },
       { type: "event_program", content: { title: "Programme" } },
       { type: "event_register", content: { label: "Je m'inscris" } },
       { type: "add_to_calendar", content: { label: "Ajouter à mon agenda" } },
