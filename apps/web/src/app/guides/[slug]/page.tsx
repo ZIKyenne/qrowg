@@ -14,7 +14,7 @@ import { FilDAriane } from "@/components/FilDAriane"
 import { Icone } from "@/components/ui/Icone"
 
 const APP = process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com"
-const G = "#C9A84C", INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "var(--line-strong)"
+const INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "var(--line-strong)"
 
 export function generateStaticParams() {
   return GUIDE_SLUGS.map(slug => ({ slug }))
@@ -119,7 +119,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                     const texte = oui || non ? b.slice(1).trimStart() : b
                     return (
                       <li key={j} style={{ color: "#D8D2C6", fontSize: 15, lineHeight: 1.5, paddingLeft: 26, position: "relative" }}>
-                        <span style={{ position: "absolute", left: 0, top: 3, color: oui ? "var(--success)" : non ? "var(--danger)" : G, display: "inline-flex" }}>
+                        <span style={{ position: "absolute", left: 0, top: 3, color: oui ? "var(--success)" : non ? "var(--danger)" : MUT, display: "inline-flex" }}>
                           {oui ? <Icone nom="actif" taille={16} /> : non ? <Icone nom="refus" taille={16} /> : "•"}
                         </span>
                         {typoFr(texte)}
@@ -170,7 +170,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <h2 style={{ color: "var(--ink)", fontSize: 16, fontWeight: 650, margin: "0 0 12px" }}>Guides liés</h2>
             <div style={{ display: "grid", gap: 8, marginBottom: 22 }}>
               {g.related.map(s => { const r = GUIDES[s]; return r ? (
-                <Link key={s} href={`/guides/${s}`} style={{ color: INK, textDecoration: "none", fontSize: 15, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 8, minHeight: "var(--cible-pouce)" }}><Icone nom={r.emoji} taille={16} couleur="var(--accent)" /> {r.h1}</Link>
+                <Link key={s} href={`/guides/${s}`} style={{ color: INK, textDecoration: "none", fontSize: 15, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 8, minHeight: "var(--cible-pouce)" }}><Icone nom={r.emoji} taille={16} couleur="var(--muted)" /> {r.h1}</Link>
               ) : null })}
             </div>
           </>)}
