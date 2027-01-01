@@ -35,7 +35,7 @@ export function LigneAllergenes({ plat, onEnregistrer }: { plat: PlatDeLaCarte; 
         <span style={{ display: "block", fontSize: 15, fontWeight: 600, overflowWrap: "anywhere" }}>{plat.nom}</span>
         <span style={{ display: "block", fontSize: 13, marginTop: 2, color: plat.allergenes === null ? "var(--warning)" : MUTED }}>{etatAllergenes(plat.allergenes)}</span>
       </span>
-      <span aria-hidden="true" style={{ flexShrink: 0, fontSize: 13, fontWeight: 600, color: "var(--accent)" }}>{plat.allergenes === null ? "Renseigner" : "Modifier"}</span>
+      <span aria-hidden="true" style={{ flexShrink: 0, fontSize: 13, fontWeight: 600, color: plat.allergenes === null ? "var(--ink)" : MUTED }}>{plat.allergenes === null ? "Renseigner" : "Modifier"}</span>
     </button>
   )
 

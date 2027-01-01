@@ -283,7 +283,7 @@ export default function DashboardClient({
           <section className="qd-carte" style={{ padding: "20px 20px 16px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
               <div>
-                <p style={{ color: "var(--qd-gold)", fontSize: 13, fontWeight: 600, margin: "0 0 4px" }}>Premiers pas</p>
+                {/* 1er janv. 2027 : plus de surtitre doré « Premiers pas » au-dessus du titre. */}
                 <h2 style={{ color: "var(--qd-ink)", fontSize: 17, fontWeight: 600, margin: 0, letterSpacing: "-.01em" }}>Lancez votre QRowg en 3 étapes</h2>
               </div>
               <div style={{ textAlign: "right" as const, minWidth: 120 }}>

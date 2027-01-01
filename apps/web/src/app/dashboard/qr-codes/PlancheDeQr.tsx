@@ -79,7 +79,7 @@ export function BoutonPlanche({ verrou, onOuvrir }: { verrou: Verrou | null; onO
         <span style={{ fontSize: 13.5, fontWeight: 700 }}>Plusieurs QR d&apos;un coup</span>
         <span style={{ fontSize: 11.5, color: MUTED }}>Une feuille à imprimer et à découper</span>
       </span>
-      {verrou && <span style={{ marginLeft: "auto", fontSize: 11.5, fontWeight: 700, color: "var(--accent)", whiteSpace: "nowrap" }}>Dès {verrou.nomDuPlan}</span>}
+      {verrou && <span style={{ marginLeft: "auto", fontSize: 12, fontWeight: 600, color: "var(--muted)", whiteSpace: "nowrap" }}>Dès {verrou.nomDuPlan}</span>}
     </button>
   )
 }
