@@ -1097,7 +1097,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
 
   // ── Nouveaux blocs Mise en page ───────────────────────────────────────────
   qr_code_block: {
-    label: "Bloc QR Code", description: "Affiche le QR code de la page",
+    label: "Bloc QR code", description: "Affiche le QR code de la page",
     icon: "🔳", color: "#C9A84C", category: "layout",
     defaultContent: { size: "md", label: "Scannez-moi", show_url: "yes" },
     fields: [

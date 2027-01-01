@@ -52,7 +52,7 @@ function parseUserAgent(ua: string): { os: string | null; browser: string | null
 // ── Le mur au bout du QR imprimé ───────────────────────────────────────────
 //
 // Quatre écrans d'échec (introuvable, expiré, en pause, pas encore publiée)
-// n'offraient au client qu'un seul lien : « Créer votre propre QR Code → » vers
+// n'offraient au client qu'un seul lien : « Créer votre propre QR code → » vers
 // qrowg.com. Une personne devant la vitrine, le flyer à la main, recevait une
 // publicité pour l'outil de son commerçant (relevé du 13 septembre, voir
 // ./joindreLeCommerce.ts). Le mur rend maintenant ce que le flyer promettait :
@@ -123,7 +123,7 @@ p{font-size:15px;line-height:1.7;color:#BDB6A8;margin-bottom:24px}
   <h1>${escapeHtml(titre)}</h1>
   <p>${escapeHtml(phrase)}</p>
 ${boutons}
-  <div class="pied"><a class="link" href="${o.appUrl}">QR Code créé avec QRowg</a>${signaler}</div>
+  <div class="pied"><a class="link" href="${o.appUrl}">QR code créé avec QRowg</a>${signaler}</div>
 </div>
 </body></html>`
 }
@@ -241,7 +241,7 @@ a.btn{display:block;height:50px;line-height:50px;border-radius:12px;background:#
 // Le QR encode /q/<code> → cette page affiche le contenu (ne fonctionne donc plus hors ligne, mais
 // devient expirable). Contenu échappé (anti-XSS).
 function instantContentHtml(kind: string, content: string, appUrl: string): string {
-  let title = "QR Code", inner = ""
+  let title = "QR code", inner = ""
   if (kind === "text") {
     title = "Note"
     inner = `<p class="txt">${escapeHtml(content)}</p>`

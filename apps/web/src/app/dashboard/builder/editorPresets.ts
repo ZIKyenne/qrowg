@@ -1994,7 +1994,7 @@ export const BLOCK_HINTS: Record<string, { hint: string; preview: string }> = {
   event_program:  { hint: "Planning détaillé de l'événement", preview: "18h Accueil · 20h Concert" },
   hero_banner:    { hint: "Grande bannière d'ouverture", preview: "TITRE · Sous-titre · [CTA]" },
   section_banner: { hint: "Séparateur visuel de section", preview: "━━━ MES SERVICES ━━━" },
-  qr_code_block:  { hint: "Affiche le QR code de la page", preview: "⬛⬛ QR Code ⬛⬛" },
+  qr_code_block:  { hint: "Affiche le QR code de la page", preview: "QR code" },
   tabs_block:     { hint: "Contenu organisé par onglets", preview: "| Tab 1 | Tab 2 | Tab 3 |" },
   accordion_block:{ hint: "Sections repliables (FAQ, infos)", preview: "▸ Section 1  ▸ Section 2" },
   embed_block:    { hint: "Intégrer Google Forms, Typeform…", preview: "🔗 iframe externe" },

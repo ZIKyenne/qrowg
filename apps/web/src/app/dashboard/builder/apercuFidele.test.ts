@@ -181,7 +181,7 @@ describe("un bloc proposé dans la bibliothèque arrive sur la page publiée", (
   it("qr_code_block est bien retiré du choix, mais sa définition est conservée", () => {
     // Les pages qui en contiennent déjà un continuent de fonctionner.
     expect(masques.has("qr_code_block")).toBe(true)
-    expect(defs).toContain('label: "Bloc QR Code"')
+    expect(defs).toContain('label: "Bloc QR code"')
   })
 
   it("rien d'autre n'a été masqué au passage", () => {

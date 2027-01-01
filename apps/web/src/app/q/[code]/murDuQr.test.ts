@@ -2,7 +2,7 @@
 //
 // Relevé du 13 septembre, en scannant pour de vrai un code inconnu sur le
 // serveur compilé : l'écran d'échec ne contenait qu'un seul lien, et ce lien
-// menait à qrowg.com (« Créer votre propre QR Code → »). Une personne debout
+// menait à qrowg.com (« Créer votre propre QR code → »). Une personne debout
 // devant la vitrine, le flyer à la main, recevait une publicité pour l'outil de
 // son commerçant, et rien pour joindre le commerce.
 //
@@ -146,7 +146,7 @@ describe("l'écran rendu par la redirection", () => {
   })
 
   it("le lien QRowg reste, mais n'est plus la seule sortie", () => {
-    expect(ROUTE).toContain("QR Code créé avec QRowg")
+    expect(ROUTE).toContain("QR code créé avec QRowg")
     expect(ROUTE).toContain('class="joindre"')
   })
 

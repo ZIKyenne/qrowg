@@ -2,15 +2,15 @@
 // nulle part.
 //
 // Relevé du 13 septembre, en scannant. Trois écrans d'échec existent dans
-// `/q/<code>` : « QR Code introuvable » (404), « Ce QR Code a expiré » (410),
-// « QR Code temporairement indisponible » (503), plus « Page en préparation »
+// `/q/<code>` : « QR code introuvable » (404), « Ce QR code a expiré » (410),
+// « QR code temporairement indisponible » (503), plus « Page en préparation »
 // (404). Sur les trois, le seul lien de la page est :
 //
-//     <a href="https://qrowg.com">Créer votre propre QR Code →</a>
+//     <a href="https://qrowg.com">Créer votre propre QR code →</a>
 //
 // Mesuré en vrai sur le serveur de production compilé :
 //     GET /q/code-qui-nexiste-pas → 404
-//     liens de la page : https://qrowg.com | Créer votre propre QR Code →
+//     liens de la page : https://qrowg.com | Créer votre propre QR code →
 //
 // Autrement dit : une personne debout devant la vitrine, le flyer à la main,
 // reçoit une publicité pour l'outil de son commerçant. C'est l'inverse de ce que
@@ -91,15 +91,15 @@ export function moyensDeJoindre(blocs: BlocConnu[] | null | undefined): MoyenDeJ
  * point de vue de la base de données — et ne promet rien qu'on ne sache.
  *
  * `nom` est le titre de la page quand on le connaît : « Le Comptoir n'est pas
- * joignable par ce QR » se lit ; « Ce QR Code n'existe pas ou n'est plus actif »
+ * joignable par ce QR » se lit ; « Ce QR code n'existe pas ou n'est plus actif »
  * énonce deux choses contradictoires et n'aide personne.
  */
 export type RaisonDuMur = "introuvable" | "expire" | "en_pause" | "brouillon" | "erreur" | "suspendu"
 
 /** Ce qui s'est passé, en une phrase courte et neutre. */
 const SITUATION: Record<RaisonDuMur, string> = {
-  introuvable: "Ce QR Code ne correspond à aucune page.",
-  expire: "Ce QR Code n'est plus valable.",
+  introuvable: "Ce QR code ne correspond à aucune page.",
+  expire: "Ce QR code n'est plus valable.",
   en_pause: "Cette page est momentanément fermée.",
   brouillon: "Cette page n'est pas encore en ligne.",
   erreur: "Cette page ne s'ouvre pas en ce moment.",
@@ -140,11 +140,11 @@ export function titreDuMur(raison: RaisonDuMur, nom?: string | null): string {
   // Suspendu : on ne reprend pas le nom que le contenu se donne (il peut usurper).
   if (commerce && raison !== "introuvable" && raison !== "suspendu") return commerce
   switch (raison) {
-    case "expire": return "Ce QR Code a expiré"
+    case "expire": return "Ce QR code a expiré"
     case "en_pause": return "Page momentanément fermée"
     case "brouillon": return "Page pas encore en ligne"
     case "erreur": return "Page momentanément inaccessible"
     case "suspendu": return "Contenu suspendu"
-    default: return "QR Code introuvable"
+    default: return "QR code introuvable"
   }
 }

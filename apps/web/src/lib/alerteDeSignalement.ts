@@ -13,7 +13,7 @@ export function corpsDuSignalement(s: Signalement, appUrl: string): string {
     preheader: sujetDuSignalement(s),
     content: [
       emailH1(estUrgent(s.motif) ? "Un contenu est signalé comme dangereux" : "Un contenu est signalé"),
-      emailP(`<b>${escapeHtml(MOTIFS[s.motif])}</b> — ${s.cible === "page" ? "page" : "QR Code"} <a href="${escapeHtml(adresse)}" style="color:#C9A84C">${escapeHtml(adresse)}</a>`),
+      emailP(`<b>${escapeHtml(MOTIFS[s.motif])}</b> — ${s.cible === "page" ? "page" : "QR code"} <a href="${escapeHtml(adresse)}" style="color:#C9A84C">${escapeHtml(adresse)}</a>`),
       s.details ? emailP(`« ${escapeHtml(s.details)} »`) : "",
       s.contact ? emailP(`Contact laissé : ${escapeHtml(s.contact)}`) : emailP("Aucun contact laissé."),
       emailP("Ouvrez l'adresse avec prudence. La modération suspend ou classe le signalement en un clic : le contenu suspendu ne s'affiche plus et ne redirige plus."),
