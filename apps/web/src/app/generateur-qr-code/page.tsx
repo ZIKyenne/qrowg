@@ -97,7 +97,7 @@ export default async function GeneratorPage() {
           <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 12, maxWidth: 640, marginInline: "auto" }}>
             {STEPS.map((s, i) => (
               <li key={i} style={{ display: "flex", gap: 14, alignItems: "center", ...cardCss, padding: "14px 18px" }}>
-                <span style={{ flexShrink: 0, width: 30, height: 30, borderRadius: 9, background: "var(--surface-2)", border: `1px solid ${BOR}`, color: INK, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
+                <span aria-hidden style={{ flexShrink: 0, width: 18, color: "var(--muted)", fontSize: 15, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
                 <span style={{ color: INK, fontSize: 15 }}>{s}</span>
               </li>
             ))}

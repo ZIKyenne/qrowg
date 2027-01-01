@@ -11,7 +11,6 @@ import { VERTICALS, VERTICAL_SLUGS, getVertical } from "../verticals"
 import { GUIDES } from "../../guides/guides"
 import { ogFor } from "@/lib/seoMeta"
 import { FilDAriane } from "@/components/FilDAriane"
-import { Icone } from "@/components/ui/Icone"
 
 // Guides fondamentaux montrés sur chaque page d'usage (maillage vers le cluster GEO,
 // réciproque du lien guides -> verticales). Pertinents pour tout usage imprimé.
@@ -130,7 +129,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
           <ol style={{ listStyle: "none", counterReset: "s", margin: 0, padding: 0, display: "grid", gap: 12, maxWidth: 620, marginInline: "auto" }}>
             {v.steps.map((s, i) => (
               <li key={i} style={{ counterIncrement: "s", display: "flex", gap: 14, alignItems: "center", ...card, padding: "14px 18px" }}>
-                <span style={{ flexShrink: 0, width: 30, height: 30, borderRadius: 9, background: "var(--surface-2)", border: `1px solid ${BOR}`, color: INK, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
+                <span aria-hidden style={{ flexShrink: 0, width: 18, color: "var(--muted)", fontSize: 15, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
                 <span style={{ color: INK, fontSize: 15 }}>{typoFr(s)}</span>
               </li>
             ))}
@@ -185,7 +184,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
           <p style={{ ...eyebrowCss, textAlign: "center", marginBottom: 14 }}>Autres usages</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
             {v.related.map(slug => { const r = VERTICALS[slug]; return r ? (
-              <ButtonLink key={slug} href={`/qr-code/${slug}`} variant="ghost" size="sm"><Icone nom={r.emoji} taille={16} couleur="var(--muted)" /> {r.eyebrow}</ButtonLink>
+              <ButtonLink key={slug} href={`/qr-code/${slug}`} variant="ghost" size="sm">{r.eyebrow}</ButtonLink>
             ) : null })}
             <ButtonLink href="/qr-code" variant="secondary" size="sm">Tous les usages</ButtonLink>
           </div>
@@ -196,7 +195,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
           <p style={{ ...eyebrowCss, textAlign: "center", marginBottom: 14 }}>Pour aller plus loin</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
             {RELATED_GUIDES.map(slug => { const g = GUIDES[slug]; return g ? (
-              <ButtonLink key={slug} href={`/guides/${slug}`} variant="ghost" size="sm" style={{ maxWidth: "100%", whiteSpace: "normal", lineHeight: 1.3, textAlign: "left" }}><Icone nom={g.emoji} taille={16} couleur="var(--muted)" /> {typoFr(g.h1)}</ButtonLink>
+              <ButtonLink key={slug} href={`/guides/${slug}`} variant="ghost" size="sm" style={{ maxWidth: "100%", whiteSpace: "normal", lineHeight: 1.3, textAlign: "left" }}>{typoFr(g.h1)}</ButtonLink>
             ) : null })}
             <ButtonLink href="/guides" variant="secondary" size="sm">Tous les guides</ButtonLink>
           </div>

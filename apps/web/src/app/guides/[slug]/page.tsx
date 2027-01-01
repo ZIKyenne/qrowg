@@ -177,7 +177,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <h2 style={{ color: "var(--ink)", fontSize: 16, fontWeight: 650, margin: "0 0 12px" }}>QR codes par usage</h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 9 }}>
             {g.relatedUsages.map(s => { const v = VERTICALS[s]; return v ? (
-              <ButtonLink key={s} href={`/qr-code/${s}`} variant="ghost" size="sm"><Icone nom={v.emoji} taille={16} couleur="var(--muted)" /> {v.eyebrow}</ButtonLink>
+              <ButtonLink key={s} href={`/qr-code/${s}`} variant="ghost" size="sm">{v.eyebrow}</ButtonLink>
             ) : null })}
             <ButtonLink href="/qr-code" variant="secondary" size="sm">Tous les usages</ButtonLink>
           </div>
