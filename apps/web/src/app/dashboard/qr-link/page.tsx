@@ -758,7 +758,7 @@ export default function QrLinkPage() {
                     <p style={{ color: "var(--ink)", fontSize: 13.5, fontWeight: 700, margin: "0 0 2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.label || (s.dest_url || "").replace(/^https?:\/\//, "")}</p>
                     <p style={{ color: MUTED, fontSize: 11, margin: "0 0 5px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Vers {(s.dest_url ?? "").replace(/^https?:\/\//, "")}</p>
                     <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: st.couleur, fontSize: 11.5, fontWeight: 700, background: `color-mix(in srgb, ${st.couleur} 9%, transparent)`, borderRadius: 999, padding: "3px 8px" }}><span style={{ width: 6, height: 6, borderRadius: "50%", background: st.couleur }} />{st.badge}</span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: st.couleur, fontSize: 12, fontWeight: 600 }}><span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 999, background: "currentColor" }} />{st.badge}</span>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "var(--faint)", fontSize: 11.5, fontWeight: 600 }}><BarChart3 size={11} />{s.total_scans ?? 0} scan{(s.total_scans ?? 0) > 1 ? "s" : ""}</span>
                     </div>
                   </div>

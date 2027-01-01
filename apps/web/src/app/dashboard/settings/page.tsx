@@ -272,7 +272,7 @@ export default function SettingsPage() {
               <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5 }}>E-mail</label>
               <div style={{ ...inputStyle, opacity: 0.6, cursor: "not-allowed", display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={{ color: "var(--ink)" }}>{profile?.email}</span>
-                <span style={{ marginLeft: "auto", color: "var(--success)", fontSize:11.5, background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 20%, transparent)", borderRadius: 6, padding: "2px 7px" }}>Vérifié</span>
+                <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 5, color: "var(--success)", fontSize: 12, fontWeight: 600 }}><span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 999, background: "currentColor" }} />Vérifié</span>
               </div>
               <p style={{ color: MUTED, fontSize: 12, margin: "4px 0 0" }}>L'e-mail ne peut pas être modifié pour des raisons de sécurité.</p>
             </div>

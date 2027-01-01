@@ -30,7 +30,7 @@ describe("Domaines : un domaine n'apparaît qu'une fois", () => {
   })
   it("un domaine vérifié se dit « Vérifié », jamais « verified »", () => {
     expect(d).toContain("const statusCfg = rec.verified ? STATUS_CFG.verified : (STATUS_CFG[rec.vercel_status] ?? STATUS_CFG.pending)")
-    expect(m).toContain('if (status === "verified") return (')
+    expect(m).toContain('status === "verified"  ? ["Vérifié", "var(--success)"]')
   })
   it("routes en français", () => {
     const r = lire("domains/DomainRoutesPanel.tsx")

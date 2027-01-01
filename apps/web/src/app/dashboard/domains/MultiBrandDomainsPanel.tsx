@@ -6,7 +6,7 @@ import { useState, useEffect } from "react"
 import { dateLisible } from "@/lib/jourDuCommerce"
 import {
   Globe, Star, StarOff, Plus, Trash2,
-  CheckCircle, AlertCircle, Clock, ExternalLink,
+  ExternalLink,
   ArrowUpRight, Loader, Shield
 } from "lucide-react"
 
@@ -47,30 +47,18 @@ const PLAN_LIMITS: Record<string, { max: number; label: string }> = {
 const G     = "var(--accent)"
 const MUTED = "var(--muted)"
 
+// 1er janv. 2027 : l'état se dit en point + mot, comme dans Mes pages et la
+// liste des domaines — plus de pastille colorée.
 function StatusBadge({ status, verified }: { status: string; verified: boolean }) {
-  if (!verified) return (
-    <span style={{ display:"inline-flex", alignItems:"center", gap:4, background:"color-mix(in srgb, var(--warning) 10%, transparent)", border:"1px solid color-mix(in srgb, var(--warning) 25%, transparent)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:"var(--warning)", fontWeight:600 }}>
-      <Clock size={10}/> En attente
-    </span>
-  )
-  if (status === "active") return (
-    <span style={{ display:"inline-flex", alignItems:"center", gap:4, background:"color-mix(in srgb, var(--success) 10%, transparent)", border:"1px solid color-mix(in srgb, var(--success) 25%, transparent)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:"var(--success)", fontWeight:600 }}>
-      <CheckCircle size={10}/> Actif
-    </span>
-  )
-  if (status === "error") return (
-    <span style={{ display:"inline-flex", alignItems:"center", gap:4, background:"color-mix(in srgb, var(--danger) 10%, transparent)", border:"1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:"var(--danger)", fontWeight:600 }}>
-      <AlertCircle size={10}/> Erreur
-    </span>
-  )
-  if (status === "verified") return (
-    <span style={{ display:"inline-flex", alignItems:"center", gap:4, background:"color-mix(in srgb, var(--success) 10%, transparent)", border:"1px solid color-mix(in srgb, var(--success) 25%, transparent)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:"var(--success)" }}>
-      <CheckCircle size={10}/> Vérifié
-    </span>
-  )
+  const [mot, couleur] =
+    !verified              ? ["En attente", "var(--warning)"] :
+    status === "active"    ? ["Actif", "var(--success)"] :
+    status === "error"     ? ["Erreur", "var(--danger)"] :
+    status === "verified"  ? ["Vérifié", "var(--success)"] :
+                             [status, MUTED]
   return (
-    <span style={{ display:"inline-flex", alignItems:"center", gap:4, background:"rgba(255,255,255,0.05)", border:"1px solid rgba(255,255,255,0.1)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:MUTED, fontWeight:600 }}>
-      <Clock size={10}/> {status}
+    <span style={{ display:"inline-flex", alignItems:"center", gap:5, fontSize:12, fontWeight:600, color:couleur }}>
+      <span aria-hidden="true" style={{ width:6, height:6, borderRadius:999, background:"currentColor" }} />{mot}
     </span>
   )
 }
