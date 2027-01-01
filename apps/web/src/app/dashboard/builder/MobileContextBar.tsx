@@ -20,7 +20,7 @@ export function MobileContextBar({ block, index, total, handlers, onMore }: Mobi
   return (
     <div data-testid="mobile-context-bar"
       style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", background: "rgba(12,12,12,0.96)", borderTop: "1px solid var(--line-strong)" }}>
-      <span style={{ fontSize: 12, fontWeight: 700, color: "var(--accent)", flexShrink: 0 }}>Bloc {index + 1}</span>
+      <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ink)", flexShrink: 0 }}>Bloc {index + 1}</span>
       <div style={{ flex: 1, minWidth: 0, overflowX: "auto" }}>
         <BlockContextToolbar block={block} index={index} total={total} mobile handlers={handlers} only={MOBILE_PRIMARY_ACTIONS} />
       </div>
