@@ -317,7 +317,7 @@ export default function FeaturesPage() {
               <div>
                 <SectionHeader
                   title="Comprenez ce qui se passe après chaque scan"
-                  sub={`Vues, scans, sources et pages les plus consultées, par jour, appareil et pays, avec toutes les formules. Les statistiques des QR vers un lien et les exports viennent avec ${PLANS.pro.label}.`}
+                  sub={`Vues, scans, sources et pages les plus consultées, par jour, appareil et pays, avec toutes les formules. Les statistiques des QR vers un lien et les exports viennent avec la formule ${PLANS.pro.label}.`}
                 />
                 <div style={{display:"flex",flexDirection:"column",gap:12}}>
                   <Check text="Suivi des scans et vues par jour, semaine, mois" />

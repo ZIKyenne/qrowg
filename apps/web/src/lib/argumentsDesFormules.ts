@@ -54,7 +54,7 @@ export const ARGUMENTS_DES_FORMULES: Record<string, { text: string; ok: boolean;
     // que TOUTES les formules ont pour les pages ; ce qui s'ajoute ici, ce sont les
     // statistiques des QR vers un lien (caps.dynStatsDetaillees) et les exports.
     { text: "Statistiques des QR vers un lien et exports", ok: true, preuve: "caps.dynStatsDetaillees" },
-    { text: "Fichiers prêts pour l’imprimeur : PDF, SVG, PNG transparent", ok: true, preuve: "caps.exportFormats" },
+    { text: "Fichiers prêts pour l’imprimeur : PDF et SVG", ok: true, preuve: "caps.exportFormats" },
     { text: "Votre propre nom de domaine", ok: true, preuve: "caps.dynDomaineMarque" },
     { text: "Tout ce que comprend Essentiel", ok: true, preuve: "caps.removeBranding" },
   ],

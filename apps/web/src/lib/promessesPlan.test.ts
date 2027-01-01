@@ -231,7 +231,7 @@ describe("ce que Fonctionnalités et Exemples promettent existe", () => {
     expect(fonctionnalites).not.toContain("inclus dans tous les plans")
     expect(PLANS.free.caps.dynStatsDetaillees).toBe(false)
     // v980 : le détail par appareil des PAGES est inclus partout ; ce qui attend Établissement, ce sont les QR vers un lien (caps.dynStatsDetaillees).
-    expect(fonctionnalites).toContain("Les statistiques des QR vers un lien et les exports viennent avec ${PLANS.pro.label}")
+    expect(fonctionnalites).toContain("Les statistiques des QR vers un lien et les exports viennent avec la formule ${PLANS.pro.label}")
     expect(fonctionnalites).not.toContain("détail par appareil dès")
   })
 
