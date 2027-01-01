@@ -384,9 +384,9 @@ export default function FeaturesPage() {
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:20}} className="other-grid">
               <style>{`@media(max-width:700px){.other-grid{grid-template-columns:1fr !important;}}`}</style>
               {[
-                { icon:"domaine", title:"Domaine personnalisé",   desc:"Votre page à votre adresse, par exemple carte.votresite.fr.", tag:PLANS.pro.label },
-                { icon:"profil", title:"Sans la mention QRowg",   desc:"La mention QRowg disparaît de votre page.", tag:PLANS[minPlanFor("removeBranding")].label },
-                { icon:"equipe", title:"Travail en équipe",     desc:"Gérez vos pages à plusieurs, avec des rôles et des permissions.", tag:PLANS.business.label },
+                { title:"Domaine personnalisé",   desc:"Votre page à votre adresse, par exemple carte.votresite.fr.", tag:PLANS.pro.label },
+                { title:"Sans la mention QRowg",   desc:"La mention QRowg disparaît de votre page.", tag:PLANS[minPlanFor("removeBranding")].label },
+                { title:"Travail en équipe",     desc:"Gérez vos pages à plusieurs, avec des rôles et des permissions.", tag:PLANS.business.label },
               ].map(f => (
                 <div key={f.title} style={{
                   background:"rgba(255,255,255,0.02)",
@@ -395,7 +395,6 @@ export default function FeaturesPage() {
                   display:"flex",flexDirection:"column",gap:14,
                   position:"relative",overflow:"hidden",
                 }}>
-                  <Icone nom={f.icon} taille={22} couleur="var(--muted)" />
                   <div>
                     <h3 style={{color:INK,fontSize:16,fontWeight:650,margin:"0 0 6px"}}>{f.title}</h3>
                     <p style={{color:MUT,fontSize:14,lineHeight:1.6,margin:"0 0 10px"}}>{f.desc}</p>

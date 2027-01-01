@@ -1,11 +1,11 @@
 import {
   Ambulance, Apple, BarChart3, BedDouble, Briefcase, Building2, CalendarDays,
   Camera, Car, CheckCircle2, ClipboardList, Clock, CreditCard, Croissant, Database, Eye,
-  FileText, Flower2, Gift, Globe, Handshake, Home, Image as ImageIcon, KeyRound,
+  FileText, Flower2, Gift, Handshake, Home, Image as ImageIcon, KeyRound,
   Layers, Link2, Mail, MapPin, Martini, Megaphone, MessageCircle, Music,
   Package, Palette, PartyPopper, Phone, Pill, RefreshCw, Ruler, Scale, Scissors, Search,
   QrCode, Shield, ShoppingBag, Smartphone, Star, Tag, Target, Tent, Ticket, Timer,
-  Truck, User, Users, UtensilsCrossed, Video, Wifi, Wrench,
+  Truck, User, UtensilsCrossed, Video, Wifi, Wrench,
   Coffee, Dumbbell, Gem, GraduationCap, Hammer, HeartHandshake, Mic, Palmtree, Rocket, Sandwich, Stethoscope,
   AlertTriangle,
   XCircle,
@@ -107,7 +107,6 @@ export const ICONES = {
   promotion: Tag,
   catalogue: Package,
   profil: User,
-  equipe: Users,
   livraison: Truck,
   cadeau: Gift,
 
@@ -119,7 +118,6 @@ export const ICONES = {
   dynamique: RefreshCw,
   wifi: Wifi,
   qr: QrCode,
-  domaine: Globe,
   mesure: Ruler,
   recherche: Search,
 
