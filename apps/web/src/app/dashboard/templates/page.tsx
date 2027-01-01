@@ -72,9 +72,8 @@ const PLAN_CLEAN_LABEL: Record<string, string> = { all: "Toutes les formules", f
 
 const TEMPLATES = MODELES_DE_GALERIE
 
-const PLAN_COULEUR: Record<string, string> = { free: "var(--muted)", starter: "var(--accent)", pro: "var(--accent)", business: "var(--success)" }
-/** Étiquette et couleur d'un plan, quel que soit l'identifiant écrit dans les données (`starter` → Établissement). */
-const planConfig = (plan: string) => { const p = getPlan(plan); return { label: p.label, color: PLAN_COULEUR[p.id] } }
+/** Étiquette d'un plan, quel que soit l'identifiant écrit dans les données (`starter` → Établissement). */
+const planConfig = (plan: string) => ({ label: getPlan(plan).label })
 // Titre, recherche, filtres et grille tenaient dans trois largeurs différentes
 // (1080 pour l'en-tête, 1280 pour la grille) avec deux paddings : les chips
 // commençaient 4 px à droite de la première carte, et la barre de recherche était
@@ -427,7 +426,7 @@ export default function TemplatesPage() {
           </div>
           {(activeMetier !== "Tous" || activePlan !== "all" || search) && (
             <button type="button" onClick={() => { setActiveMetier("Tous"); setActivePlan("all"); setSearch("") }}
-              style={{ background: "none", border: "none", color: MUTED, fontSize: 11, cursor: "pointer", display: "flex", alignItems: "center", gap: 4 }}>
+              style={{ background: "none", border: "none", color: MUTED, fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", gap: 4 }}>
               <X size={10} /> Effacer les filtres
             </button>
           )}
@@ -490,8 +489,8 @@ export default function TemplatesPage() {
                       {/* Voile si verrouillé (l'aperçu reste ouvrable : c'est « Utiliser » qui mène à l'offre) */}
                       {locked && (
                         <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "rgba(8,8,8,0.65)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, zIndex: 3 }}>
-                          <Lock size={20} color={planCfg.color} />
-                          <span style={{ color: planCfg.color, fontSize: 11, fontWeight: 700 }}>Formule {planCfg.label}</span>
+                          <Lock size={20} color="var(--ink)" />
+                          <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700 }}>Formule {planCfg.label}</span>
                         </span>
                       )}
                     </button>
@@ -519,9 +518,9 @@ export default function TemplatesPage() {
                       <h2 id={`tpl-nom-${template.id}`} style={{ color: "var(--ink)", fontSize: isMobile ? 14 : 15, fontWeight: 700, margin: 0, letterSpacing: "-0.2px", minWidth: 0, overflow: "hidden",
                         // Téléphone : deux lignes plutôt qu'un nom coupé (« Fast-food & Bu… »).
                         ...(isMobile ? { lineHeight: 1.25, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" as const } : { whiteSpace: "nowrap", textOverflow: "ellipsis" }) }}>{template.name}</h2>
-                      {template.variante && !isMobile && homonyme && <span style={{ flexShrink: 0, background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 6, padding: "1px 7px", fontSize: 11, color: "var(--muted)", fontWeight: 500 }}>{varianteAffichee(template.variante)}</span>}
+                      {template.variante && !isMobile && homonyme && <span style={{ flexShrink: 0, fontSize: 13, color: "var(--muted)", fontWeight: 500 }}>· {varianteAffichee(template.variante)}</span>}
                     </div>
-                    {isMobile && homonyme && template.variante && <p style={{ color: MUTED, fontSize: 11, margin: "0 0 6px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{varianteAffichee(template.variante)}</p>}
+                    {isMobile && homonyme && template.variante && <p style={{ color: MUTED, fontSize: 12, margin: "0 0 6px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{varianteAffichee(template.variante)}</p>}
                     {!isMobile && <p style={{ color: MUTED, fontSize: 13, margin: "0 0 12px", lineHeight: 1.5 }}>{template.description}</p>}
 
                     {/* Actions */}

@@ -98,11 +98,11 @@ export function ReglagesDuBloc({
           {/* Copier / coller le style entre blocs */}
           <div style={{ display: "flex", gap: 6, marginBottom: 12 }}>
             <button onClick={() => setStyleClipboard(Object.fromEntries(STYLE_COPY_KEYS.map(k => [k, bc[k] || ""])))} title="Copier l'apparence de ce bloc"
-              className="da-btn-neutral da-btn-neutral--sm" style={{ flex: 1, padding: "8px", fontSize: 11 }}>
+              className="da-btn-neutral da-btn-neutral--sm" style={{ flex: 1, padding: "8px", fontSize: 12 }}>
               <Copy size={11} /> Copier le style
             </button>
             <button onClick={() => { if (styleClipboard) applyPreset(styleClipboard) }} disabled={!styleClipboard} title={styleClipboard ? "Appliquer l'apparence copiée" : "Copiez d'abord le style d'un bloc"}
-              className="da-btn-neutral da-btn-neutral--sm" style={{ flex: 1, padding: "8px", fontSize: 11, borderColor: styleClipboard ? "color-mix(in srgb, var(--accent) 45%, transparent)" : undefined, color: styleClipboard ? G : "var(--faint)", cursor: styleClipboard ? "pointer" : "not-allowed" }}>
+              className="da-btn-neutral da-btn-neutral--sm" style={{ flex: 1, padding: "8px", fontSize: 12, borderColor: styleClipboard ? "color-mix(in srgb, var(--accent) 45%, transparent)" : undefined, color: styleClipboard ? G : "var(--faint)", cursor: styleClipboard ? "pointer" : "not-allowed" }}>
               Coller le style
             </button>
           </div>
@@ -147,7 +147,7 @@ export function ReglagesDuBloc({
               <div>
                 <label style={labelStyle}>Intensité du fond</label>
                 <Segmented value={bc.__intensity || "Plein"} options={BLOCK_INTENSITY_OPTIONS} onChange={v => set("__intensity", v)} active={G} muted={MUTED} />
-                <p style={{ color: MUTED, fontSize: 11.5, margin: "4px 0 0" }}>« Léger » laisse transparaître le fond de la page : plus doux, texte toujours lisible.</p>
+                <p style={{ color: MUTED, fontSize: 12, margin: "4px 0 0" }}>« Léger » laisse transparaître le fond de la page : plus doux, texte toujours lisible.</p>
               </div>
             )}
             {toggle("__border", "Bordure", <Square size={12} />)}

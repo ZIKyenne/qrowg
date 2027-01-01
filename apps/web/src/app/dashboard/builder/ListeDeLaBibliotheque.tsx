@@ -74,7 +74,7 @@ export function ListeDeLaBibliotheque({
                 <div style={{ display: "flex", alignItems: "center", gap: 5, padding: "5px 6px 3px" }}>
                   <IconeDeBloc glyphe={cat.icon} taille={13} />
                   <span style={{ color: cat.color, fontSize: 13, fontWeight: 700 }}>{cat.label}</span>
-                  <span style={{ color: MUTED, fontSize: 11 }}>·{catBlocks.length}</span>
+                  <span style={{ color: MUTED, fontSize: 12 }}>·{catBlocks.length}</span>
                 </div>
                 {catBlocks.map(([type, def]) => (
                   <button key={type} onClick={() => addBlock(type)}
@@ -203,7 +203,7 @@ export function ListeDeLaBibliotheque({
                         style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "7px 9px 6px", background: "transparent", border: "none", borderBottom: `1px solid rgba(255,255,255,0.05)`, cursor: "pointer", marginBottom: collapsed ? 0 : 4 }}>
                         <IconeDeBloc glyphe={cat.icon} taille={13} />
                         <span style={{ color: cat.color, fontSize: 13, fontWeight: 700, flex: 1, textAlign: "left" as const }}>{cat.label}</span>
-                        <span style={{ color: MUTED, fontSize: 11, marginRight: 4 }}>{catBlocks.length}</span>
+                        <span style={{ color: MUTED, fontSize: 12, marginRight: 4 }}>{catBlocks.length}</span>
                         <ChevronDown size={14} aria-hidden style={{ color: MUTED, flexShrink: 0, transform: collapsed ? "rotate(-90deg)" : "rotate(0deg)", transition: "transform 0.2s" }} />
                       </button>
                       {!collapsed && (activeCategory === "identity"

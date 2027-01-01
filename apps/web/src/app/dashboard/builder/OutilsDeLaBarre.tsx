@@ -83,7 +83,7 @@ export function PanneauQrDeLaPage({ qrTarget, pageStatus, qrShortCode, onPng }: 
             <div onClick={() => setShowQrPanel(false)} style={{ position: "fixed", inset: 0, zIndex: 199 }} />
             <div style={{ position: "absolute", top: "calc(100% + 8px)", right: 0, background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 16, padding: "18px", zIndex: 200, boxShadow: "0 8px 40px rgba(0,0,0,0.6)", width: 200 }}>
               <p style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 10px", textAlign: "center" }}>Mon QR code</p>
-              {pageStatus !== "published" && <p style={{ color: "var(--warning)", fontSize: 11, fontWeight: 700, textAlign: "center", margin: "0 0 8px", lineHeight: 1.35 }}>Publiez votre page pour activer ce QR (sinon il mène à une page vide).</p>}
+              {pageStatus !== "published" && <p style={{ color: "var(--warning)", fontSize: 12, fontWeight: 700, textAlign: "center", margin: "0 0 8px", lineHeight: 1.35 }}>Publiez votre page pour activer ce QR (sinon il mène à une page vide).</p>}
               <div style={{ background: "#FFFFFF", borderRadius: 10, padding: 8, marginBottom: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <QRCanvas value={qrTarget} size={120} />
               </div>
@@ -105,8 +105,8 @@ export function EtatDeSauvegarde({ isMobile, saving, saved, hasUnsaved, saveErro
   return (
     <>
       {/* Sur téléphone, un signe de largeur fixe : les mots chassaient le nom de la page à chaque frappe. */}
-      {saving && <span role="status" aria-label="Enregistrement…" style={{ color: MUTED, fontSize: 11, ...(isMobile ? { width: 14, flexShrink: 0, textAlign: "center" } : {}) }}>{isMobile ? "…" : "Enregistrement…"}</span>}
-      {saved && !saveError && !saving && <span style={{ color: "var(--muted)", fontSize: 11, display: "flex", alignItems: "center", gap: 3 }}><Check size={isMobile ? 14 : 10} aria-label={isMobile ? "Enregistré" : undefined} />{!isMobile && " Enregistré"}</span>}
+      {saving && <span role="status" aria-label="Enregistrement…" style={{ color: MUTED, fontSize: 12, ...(isMobile ? { width: 14, flexShrink: 0, textAlign: "center" } : {}) }}>{isMobile ? "…" : "Enregistrement…"}</span>}
+      {saved && !saveError && !saving && <span style={{ color: "var(--muted)", fontSize: 12, display: "flex", alignItems: "center", gap: 3 }}><Check size={isMobile ? 14 : 10} aria-label={isMobile ? "Enregistré" : undefined} />{!isMobile && " Enregistré"}</span>}
       {hasUnsaved && !saving && !saved && !saveError && (
         isMobile
           // L'enregistrement part seul dans la seconde ; un échec, lui, garde son bouton « Réessayer ».

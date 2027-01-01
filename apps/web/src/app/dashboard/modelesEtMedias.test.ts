@@ -29,7 +29,8 @@ describe("cartes de modèles", () => {
     expect(src).not.toContain("background: planCfg.color + \"18\"")
     expect(src).not.toContain('background: template.color + "12"')
     expect(src).not.toContain("tier.color")
-    expect(src).toContain('background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 6, padding: "1px 7px", fontSize: 11, color: "var(--muted)", fontWeight: 500 }}>{varianteAffichee(template.variante)}</span>')
+    // 1er janv. : la variante n'est plus une pastille, mais un texte discret après le nom.
+    expect(src).toContain('<span style={{ flexShrink: 0, fontSize: 13, color: "var(--muted)", fontWeight: 500 }}>· {varianteAffichee(template.variante)}</span>')
   })
   it("un seul bouton or par carte : Utiliser ; Aperçu est neutre", () => {
     expect(src).toContain('className="da-btn-neutral da-btn-neutral--sm" aria-label={`Aperçu de ${template.name}`}')

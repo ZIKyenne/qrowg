@@ -211,7 +211,7 @@ export default function TemplateWizardModal({
             {/* Le titre se coupe plutôt que de passer sur deux lignes : la ligne
                 d'en-tête doit garder une hauteur stable d'une question à l'autre. */}
             <p style={{ color: INK, fontSize: 14, fontWeight: 700, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Personnaliser « {templateName} »</p>
-            <p style={{ color: MUTED, fontSize: 11, margin: "2px 0 0" }}>
+            <p style={{ color: MUTED, fontSize: 12, margin: "2px 0 0" }}>
               {phase === "questions" ? `Question ${idx + 1} sur ${steps.length}`
                 : phase === "review" ? `${kept} bloc${kept > 1 ? "s" : ""} gardé${kept > 1 ? "s" : ""} · ${hidden} masqué${hidden > 1 ? "s" : ""} · ${removed} retiré${removed > 1 ? "s" : ""}`
                 : "Dernière étape"}
@@ -431,7 +431,7 @@ function QuestionCard({ step, value, answers, placeholder, exemples, onChange, o
                 className="ui-input" />
             </label>
           ))}
-          <p style={{ color: MUTED, fontSize: 11, margin: "0 0 6px" }}>
+          <p style={{ color: MUTED, fontSize: 12, margin: "0 0 6px" }}>
             Une ligne par élément · colonnes séparées par un point-virgule, au format <b style={{ color: INK }}>{step.listFormat}</b>
           </p>
           <textarea
@@ -513,7 +513,7 @@ function ReviewList({ review, decisions, onChange }: {
                 <p style={{ color: INK, fontSize: 13, fontWeight: 600, margin: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", textDecoration: d === "remove" ? "line-through" : "none" }}>
                   {r.preview || BLOCK_DEFS[r.type]?.label || r.type}
                 </p>
-                <p style={{ color: MUTED, fontSize: 11.5, margin: "1px 0 0" }}>{BLOCK_DEFS[r.type]?.label || r.type} · {meta.label}</p>
+                <p style={{ color: MUTED, fontSize: 12, margin: "1px 0 0" }}>{BLOCK_DEFS[r.type]?.label || r.type} · {meta.label}</p>
               </div>
               <div style={{ display: "flex", gap: 3, flexShrink: 0 }}>
                 <DecisionButton active={d === "keep"} onClick={() => onChange(r.index, "keep")} title="Garder"><Eye size={13} /></DecisionButton>
@@ -562,11 +562,11 @@ function NamingCard({ name, slug, error, onName, onSlug, counts }: {
         {counts.removed > 0 ? `, ${counts.removed} retiré${counts.removed > 1 ? "s" : ""}` : ""}. Vous pourrez tout modifier ensuite.
       </p>
       <label style={{ display: "block", marginBottom: 14 }}>
-        <span style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 5 }}>Nom de la page (visible par vous seul)</span>
+        <span style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5 }}>Nom de la page (visible par vous seul)</span>
         <input value={name} onChange={e => onName(e.target.value)} style={common} autoFocus />
       </label>
       <label style={{ display: "block" }}>
-        <span style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 5 }}>Son adresse</span>
+        <span style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5 }}>Son adresse</span>
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
           <span style={{ color: MUTED, fontSize: 13, whiteSpace: "nowrap" }}>qrowg.com/</span>
           <input value={slug} onChange={e => onSlug(e.target.value)} style={{ ...common, fontSize: 15 }} />

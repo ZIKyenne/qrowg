@@ -75,7 +75,7 @@ describe("les écrans lisent les noms dans lib/plans.ts", () => {
     const s = lire("dashboard/templates/page.tsx")
     // 17 nov. : l'offre vend « Tous les modèles » dès Starter ; le filtre sépare gratuit et payant.
     expect(s).toContain('["free", PLANS.free.label], ["payant", "Formules payantes"]')
-    expect(s).toContain("const planConfig = (plan: string) => { const p = getPlan(plan); return { label: p.label")
+    expect(s).toContain("const planConfig = (plan: string) => ({ label: getPlan(plan).label")
     expect(s).toContain('const PLAN_DES_MODELES_PAYANTS = "starter"')
     expect(s).not.toContain('["starter", "Starter')
   })

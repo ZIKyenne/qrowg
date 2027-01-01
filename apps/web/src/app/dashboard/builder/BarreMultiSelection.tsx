@@ -32,7 +32,7 @@ export function BarreMultiSelection({ multiSelection, blocks, setBlocks, toggleV
     }}>
       {/* Badge sélection */}
       <div style={{ display: "flex", alignItems: "center", gap: 6, paddingRight: 8, borderRight: "1px solid rgba(255,255,255,0.08)" }}>
-        <span style={{ color: "var(--ink)", fontSize: 11, fontWeight: 700 }}>
+        <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700 }}>
           {multiSelection.length} bloc{multiSelection.length>1?"s":""} sélectionné{multiSelection.length>1?"s":""}
         </span>
       </div>

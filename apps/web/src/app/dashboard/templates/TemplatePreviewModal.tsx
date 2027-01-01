@@ -318,7 +318,7 @@ export default function TemplatePreviewModal({
           </div>
 
           {/* Label sous l'iPhone */}
-          <div aria-hidden="true" style={{ display: "flex", alignItems: "center", gap: 6, color: MUTED, fontSize: 11 }}>
+          <div aria-hidden="true" style={{ display: "flex", alignItems: "center", gap: 6, color: MUTED, fontSize: 12 }}>
             <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--success)", animation: "mo-pulse 2s ease-in-out infinite" }} />
             Aperçu en temps réel
           </div>
@@ -346,8 +346,8 @@ export default function TemplatePreviewModal({
             </div>
             <div style={{ flex: 1 }}>
               <h2 style={{ color: "#F5F0E8", fontSize: 18, fontWeight: 700, margin: "0 0 4px" }}>{template.name}</h2>
-              <span style={{ background: `color-mix(in srgb, ${template.color} 8%, transparent)`, border: "1px solid " + `color-mix(in srgb, ${template.color} 15%, transparent)`, borderRadius: 8, padding: "2px 8px", fontSize: 11, color: template.color, fontWeight: 600 }}>{categorieLue(template.category)}</span>
-              {template.variante && <span style={{ marginLeft: 6, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "2px 8px", fontSize: 11, color: MUTED, fontWeight: 500 }}>{varianteAffichee(template.variante)}</span>}
+              {/* 1er janv. : catégorie et variante en texte discret, plus en pastilles teintées. */}
+              <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>{categorieLue(template.category)}{template.variante ? ` · ${varianteAffichee(template.variante)}` : ""}</p>
             </div>
             <button type="button" onClick={onClose} aria-label="Fermer l'aperçu" style={{ width: 40, height: 40, borderRadius: 9, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}>
               <X size={14} color={MUTED} />
@@ -367,7 +367,7 @@ export default function TemplatePreviewModal({
               <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid var(--line)", borderRadius: 10, padding: "12px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
                   {stat.icon}
-                  <span style={{ color: MUTED, fontSize: 11 }}>{stat.label}</span>
+                  <span style={{ color: MUTED, fontSize: 12 }}>{stat.label}</span>
                 </div>
                 <span style={{ color: "#F5F0E8", fontSize: 15, fontWeight: 700 }}>{stat.value}</span>
               </div>
@@ -384,8 +384,8 @@ export default function TemplatePreviewModal({
                   <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 10px", background: "rgba(255,255,255,0.02)", border: "1px solid var(--line)", borderRadius: 8 }}>
                     <Check size={10} color={template.color} />
                     <span style={{ display: "inline-flex" }}><IconeDeBloc glyphe={def?.icon || "📦"} taille={14} /></span>
-                    <span style={{ color: "#F5F0E8", fontSize: 11, fontWeight: 500, flex: 1 }}>{def?.label || block.type}</span>
-                    <span style={{ color: MUTED, fontSize: 11, opacity: 0.6 }}>{i + 1}</span>
+                    <span style={{ color: "#F5F0E8", fontSize: 12, fontWeight: 500, flex: 1 }}>{def?.label || block.type}</span>
+                    <span style={{ color: MUTED, fontSize: 12, opacity: 0.6 }}>{i + 1}</span>
                   </div>
                 )
               })}
@@ -393,17 +393,13 @@ export default function TemplatePreviewModal({
             {!canUse && blocks.length > 3 && (
               <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", marginTop: 5, background: "var(--surface-2)", border: "1px dashed color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius: 8 }}>
                 <Lock size={11} color={template.color} />
-                <span style={{ color: MUTED, fontSize: 11, fontWeight: 500, flex: 1 }}>+{blocks.length - 3} blocs réservés à une formule supérieure</span>
+                <span style={{ color: MUTED, fontSize: 12, fontWeight: 500, flex: 1 }}>+{blocks.length - 3} blocs réservés à une formule supérieure</span>
               </div>
             )}
           </div>
 
           {/* Tags */}
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-            {template.tags.map((tag, i) => (
-              <span key={i} style={{ background: `color-mix(in srgb, ${template.color} 6%, transparent)`, border: "1px solid " + `color-mix(in srgb, ${template.color} 13%, transparent)`, borderRadius: 6, padding: "3px 9px", fontSize: 11, color: template.color, fontWeight: 500 }}>{tag}</span>
-            ))}
-          </div>
+          {template.tags.length > 0 && <p style={{ color: MUTED, fontSize: 13, margin: 0, lineHeight: 1.5 }}>{template.tags.join(" · ")}</p>}
 
           {/* Aperçu couleurs thème */}
           <div>
@@ -420,7 +416,7 @@ export default function TemplatePreviewModal({
               ].map((col, i) => (
                 <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
                   <div style={{ width: 32, height: 32, borderRadius: 8, background: col.c, border: "1px solid rgba(255,255,255,0.1)", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }} />
-                  <span style={{ color: MUTED, fontSize: 11, textAlign: "center" }}>{col.label}</span>
+                  <span style={{ color: MUTED, fontSize: 12, textAlign: "center" }}>{col.label}</span>
                 </div>
               ))}
             </div>
