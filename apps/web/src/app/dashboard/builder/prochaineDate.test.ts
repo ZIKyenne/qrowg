@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { prochaineDate } from "./page-templates"
+import { prochaineDate } from "./prochaineDate"
 
 describe("prochaineDate — les comptes à rebours d'exemple ne sont jamais échus", () => {
   it("garde l'année en cours tant que le jour n'est pas passé", () => {

@@ -2,6 +2,7 @@
 // Appliqué depuis le builder : pose un thème cohérent + un jeu de blocs prêts à personnaliser.
 // N'utilise QUE des types de blocs existants et des clés de contenu réelles (mêmes clés que le rendu).
 import { avecBarreDActions } from "./barreDActions"
+import { prochaineDate } from "./prochaineDate"
 import type { PageTheme } from "./types"
 import { avecMoyenDeJoindre } from "./blocJoindre"
 import { STUDIO_TEMPLATES, STUDIO_THEMES } from "./templatesStudio"
@@ -18,14 +19,6 @@ export type PageTemplate = {
 }
 
 // Thèmes réutilisés (cohérence visuelle par ambiance) — version PREMIUM : dégradés, glow, mesh, vignette.
-// 1er janv. 2027 : un compte à rebours d'exemple ne vise jamais une date passée :
-// la prochaine occurrence du jour donné (cette année, sinon l'an prochain).
-export function prochaineDate(moisJour: string, heure: string, maintenant = new Date()): string {
-  const annee = maintenant.getFullYear()
-  const cetteAnnee = new Date(`${annee}-${moisJour}T${heure}`)
-  return `${cetteAnnee.getTime() > maintenant.getTime() ? annee : annee + 1}-${moisJour}T${heure}`
-}
-
 const T = {
   velvet:   { name: "Velours rouge",  bg: "#0D0505", surface: "#1A0A0A", primary: "#EF4444", accent: "#F97316", text: "#FFF5F5", muted: "#B8837A", fontDisplay: "Playfair Display", fontBody: "DM Sans", bgMode: "gradient", bgGradient: "linear-gradient(160deg,#0D0505,#1C0704)", effect_vignette: true, vignette_intensity: 55 } as PageTheme,
   gold:     { name: "Noir et or",     bg: "#080808", surface: "#111009", primary: "#C9A84C", accent: "#39FF8F", text: "#F5F0E8", muted: "#A8A190", fontDisplay: "Fraunces", fontBody: "DM Sans", bgMode: "solid", effect_glow: false, glow_color: "#C9A84C", glow_intensity: 18, glow_size: 360 } as PageTheme,
