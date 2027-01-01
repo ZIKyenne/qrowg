@@ -7,7 +7,6 @@ import QrowgLogo from "@/components/QrowgLogo"
 import { serializeJsonLd } from "@/lib/jsonLd"
 import { GUIDES, GUIDE_ORDER } from "./guides"
 import { ogFor } from "@/lib/seoMeta"
-import { Icone } from "@/components/ui/Icone"
 import { ArrowRight } from "lucide-react"
 import { FilDAriane } from "@/components/FilDAriane"
 
@@ -53,7 +52,7 @@ export default function GuidesHub() {
         <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 14 }}>
           {items.map(g => (
             <Link key={g.slug} href={`/guides/${g.slug}`} style={{ textDecoration: "none", display: "flex", flexDirection: "column", background: "rgba(255,255,255,0.025)", border: `1px solid ${BOR}`, borderRadius: 18, padding: 22 }}>
-              <p style={{ color: "var(--muted)", fontSize: 13, fontWeight: 600, margin: "0 0 10px", display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: 6 }}><Icone nom={g.emoji} taille={13} couleur="var(--muted)" />{g.category}</p>
+              <p style={{ color: "var(--muted)", fontSize: 13, fontWeight: 600, margin: "0 0 8px" }}>{g.category}</p>
               <p style={{ color: INK, fontSize: 17, fontWeight: 700, margin: "0 0 8px", lineHeight: 1.25 }}>{typoFr(g.h1)}</p>
               <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.55 }}>{typoFr(resume(g.tldr))}</p>
               <p style={{ color: INK, fontSize: 14, fontWeight: 700, margin: "auto 0 0", paddingTop: 12, display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: 5 }}>Lire le guide <ArrowRight size={15} aria-hidden /></p>
