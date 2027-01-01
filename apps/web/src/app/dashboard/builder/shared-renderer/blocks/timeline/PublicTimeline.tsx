@@ -29,7 +29,7 @@ export function PublicTimeline({ content, ctx }: PublicAdapterProps) {
           {items.map((e, i) => (
             <li key={i} style={{ scrollSnapAlign: "start", flex: "1 0 140px", /* v922 : deux étapes remplissent la largeur ; au-delà, un tiers de la suivante dépasse et dit « ça défile » */ background: SURF.FILL, border: `1px solid ${i === items.length - 1 ? `${G}30` : SURF.LINE}`, borderRadius: 13, padding: "14px 14px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                {e.icon && <div style={{ width: 30, height: 30, borderRadius: 8, background: `${G}12`, border: `1px solid ${G}25`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, flexShrink: 0 }}>{e.icon}</div>}
+                {e.icon && <div style={{ width: 30, height: 30, borderRadius: 8, background: `${G}12`, border: `1px solid ${G}25`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, flexShrink: 0 }}><IconeTrait emoji={e.icon} taille={15} /></div>}
                 <p style={{ color: G, fontSize: 12, fontWeight: 700, margin: 0 }}>{e.date}</p>
               </div>
               <p style={{ color: TEXT, fontSize: 13.5, fontWeight: 600, margin: "0 0 3px", fontFamily: FONT_B }}>{e.title}</p>
