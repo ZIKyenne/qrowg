@@ -33,3 +33,13 @@ describe("dateCourte / jourCourt", () => {
     expect(jourCourt("2026-12-02T09:00:00Z", maintenant)).toBe("2 déc. 2026")
   })
 })
+
+import { leJour } from "./dateDuMessage"
+
+describe("leJour", () => {
+  it("« aujourd'hui », « hier », sinon « le … »", () => {
+    expect(leJour("2027-01-01T09:00:00Z", maintenant)).toBe("aujourd'hui")
+    expect(leJour("2026-12-31T09:00:00Z", maintenant)).toBe("hier")
+    expect(leJour("2026-12-02T09:00:00Z", maintenant)).toBe("le 2 déc. 2026")
+  })
+})

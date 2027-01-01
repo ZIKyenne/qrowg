@@ -38,6 +38,7 @@ import { SectionCard, StatPill, CountUp, SqueletteProfil, inputStyle, labelStyle
 import { ConsommationDuPlan } from "./ConsommationDuPlan"
 import { ACTIVITY_CFG, ACTIVITY_FILTER_OPTS, DEFAULT_PREFS, PLAN_CFG, type Profile, type ApiKey, type RecentPage, type RecentScan, type UserPreferences, type DomainRecord, type QRStat } from "./typesProfil"
 import { dateLisible, champsDuCommerce, aujourdHuiDuCommerce } from "@/lib/jourDuCommerce"
+import { dateCourte, leJour } from "@/lib/dateDuMessage"
 import { ecrire } from "@/lib/memoireDuNavigateur"
 import { lienPartageEmail, lienPartageWhatsApp } from "@/lib/lienDeContact"
 import { lireDe, listeDe } from "@/lib/lectureQuiSeSait"
@@ -260,7 +261,7 @@ export default function ProfilePage() {
     if (m < 60) return `il y a ${m} min`
     if (h < 24) return `il y a ${h} h`
     if (d < 7)  return `il y a ${d} j`
-    return dateLisible(iso, { day:"numeric", month:"short" })
+    return dateCourte(iso)
   }
 
   function groupLabel(iso: string): string {
@@ -1549,17 +1550,17 @@ export default function ProfilePage() {
                         </div>
                         {/* Meta cle */}
                         <div style={{ display:"flex", gap:12, padding:"7px 13px", background:"rgba(0,0,0,0.15)", borderTop:"1px solid rgba(255,255,255,0.04)" }}>
-                          <span style={{ color:MUTED, fontSize:11 }}>Créé le {dateLisible(key.created_at, {day:"numeric",month:"short",year:"numeric"})}</span>
+                          <span style={{ color:MUTED, fontSize:11 }}>Créée le {dateLisible(key.created_at, {day:"numeric",month:"short",year:"numeric"})}</span>
                           {key.last_used_at ? (
                             <span style={{ color:MUTED, fontSize:11 }}>
-                              {" . "}Dernière util. {dateLisible(key.last_used_at, {day:"numeric",month:"short"})}
+                              Utilisée {leJour(key.last_used_at)}
                             </span>
                           ) : (
-                            <span style={{ color:MUTED, fontSize:11 }}>{" . "}Jamais utilisee</span>
+                            <span style={{ color:MUTED, fontSize:11 }}>Jamais utilisée</span>
                           )}
                           {key.expires_at && (
-                            <span style={{ color:new Date(key.expires_at)<new Date()?"var(--danger)":"var(--accent)", fontSize:11 }}>
-                              {" . "}Expire le {dateLisible(key.expires_at, {day:"numeric",month:"short",year:"numeric"})}
+                            <span style={{ color:new Date(key.expires_at)<new Date()?"var(--danger)":MUTED, fontSize:11 }}>
+                              {new Date(key.expires_at)<new Date() ? "Expirée le" : "Expire le"} {dateLisible(key.expires_at, {day:"numeric",month:"short",year:"numeric"})}
                             </span>
                           )}
                         </div>

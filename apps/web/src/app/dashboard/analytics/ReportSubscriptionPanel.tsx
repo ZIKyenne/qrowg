@@ -5,7 +5,7 @@ import { propsInterrupteur } from "@/components/ui/interrupteur"
 
 import { useState, useEffect } from "react"
 import { Mail, Calendar, Bell, BellOff, CheckCircle, Clock, Loader, ChevronRight, BarChart2 } from "lucide-react"
-import { dateLisible } from "@/lib/jourDuCommerce"
+import { jourCourt } from "@/lib/dateDuMessage"
 import { effetDe, serveurAFait, refusDuServeur } from "@/lib/effetConfirme"
 import { lireDe, listeDe } from "@/lib/lectureQuiSeSait"
 import { LectureRatee } from "@/components/ui/LectureRatee"
@@ -100,7 +100,7 @@ export default function ReportSubscriptionPanel({ userEmail, plan }: Props) {
 
   function formatLastSent(iso: string | null): string {
     if (!iso) return "Jamais envoyé"
-    return "Dernier envoi : " + dateLisible(iso, { day: "numeric", month: "long" })
+    return "Dernier envoi : " + jourCourt(iso)
   }
 
   return (

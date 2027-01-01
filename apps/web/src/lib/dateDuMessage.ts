@@ -39,3 +39,9 @@ export function jourCourt(iso: string, maintenant = new Date()): string {
   if (jour === dateLisible(new Date(maintenant.getTime() - 86_400_000), JOUR)) return "hier"
   return dateCourte(iso, maintenant)
 }
+
+/** Pour une phrase : « Utilisée aujourd'hui », « Utilisée hier », « Utilisée le 2 nov. ». */
+export function leJour(iso: string, maintenant = new Date()): string {
+  const j = jourCourt(iso, maintenant)
+  return j === "aujourd'hui" || j === "hier" ? j : `le ${j}`
+}
