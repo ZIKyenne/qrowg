@@ -120,7 +120,7 @@ export default function SecurityPage() {
         <section style={{ ...cardCss, marginTop: 14 }}>
           <h2 style={h2}><Icone nom="annonce" taille={20} couleur="var(--muted)" /> Signaler une vulnérabilité</h2>
           <p style={{ color: "#D8D2C6", fontSize: 15, lineHeight: 1.6, margin: "12px 0 0" }}>
-            {typoFr("Vous avez identifié un problème de sécurité ? Écrivez-nous à ")}<a href={LIEN_DE_CONTACT} style={{ color: G, textDecoration: "none", fontWeight: 700 }}>{ADRESSE_DE_CONTACT}</a>. Merci de nous laisser un délai raisonnable pour corriger avant toute divulgation publique. Nous étudions chaque signalement.
+            {typoFr("Vous avez identifié un problème de sécurité ? Écrivez-nous à ")}<a href={LIEN_DE_CONTACT} style={{ color: INK, textDecoration: "none", fontWeight: 700 }}>{ADRESSE_DE_CONTACT}</a>. Merci de nous laisser un délai raisonnable pour corriger avant toute divulgation publique. Nous étudions chaque signalement.
           </p>
         </section>
 

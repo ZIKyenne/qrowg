@@ -394,7 +394,7 @@ export default function UpgradePage() {
           {/* Footer */}
           <div style={{ textAlign: "center" }}>
             <p style={{ color: MUTED, fontSize: 13, margin: "0 0 6px" }}>
-              {typoFr("Des questions ? ")}<a href={LIEN_DE_CONTACT} style={{ color: G, textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 40, margin: "-12px 0" }}>Contactez-nous</a>
+              {typoFr("Des questions ? ")}<a href={LIEN_DE_CONTACT} style={{ color: "var(--ink)", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 40, margin: "-12px 0" }}>Contactez-nous</a>
             </p>
             {/* « Remboursement 14 jours » a été retiré : les CGU disent l'inverse
                 (« Aucun remboursement prorata ») et aucune logique de remboursement
