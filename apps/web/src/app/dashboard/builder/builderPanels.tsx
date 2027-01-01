@@ -136,14 +136,14 @@ Tiramisu;6,50€;Fait maison`
         return
       }
       const items = parseMenuPaste(text, MAX)
-      if (items.length === 0) { setMsgOk(false); setMsg("Aucune ligne détectée. Collez un plat par ligne (Nom, Prix, Description).") ; return }
+      if (items.length === 0) { setMsgOk(false); setMsg("Aucune ligne détectée. Collez un produit par ligne (Nom, Prix, Description).") ; return }
       items.forEach((it, k) => {
         const i = k + 1
         onChange(`item${i}_name`, it.name)
         onChange(`item${i}_price`, it.price)
         onChange(`item${i}_desc`, it.desc)
       })
-      // Nettoie les plats existants au-delà de l'import (évite les résidus).
+      // Nettoie les produits existants au-delà de l'import (évite les résidus).
       for (let i = items.length + 1; i <= MAX; i++) {
         if (block.content[`item${i}_name`] || block.content[`item${i}_price`] || block.content[`item${i}_desc`]) {
           onChange(`item${i}_name`, ""); onChange(`item${i}_price`, ""); onChange(`item${i}_desc`, "")
@@ -151,7 +151,7 @@ Tiramisu;6,50€;Fait maison`
       }
       const cat = items.find(it => it.category)?.category
       if (cat && !block.content.category) onChange("category", cat)
-      setMsgOk(true); setMsg(`${items.length} plat${items.length > 1 ? "s" : ""} importé${items.length > 1 ? "s" : ""}`)
+      setMsgOk(true); setMsg(`${items.length} produit${items.length > 1 ? "s" : ""} importé${items.length > 1 ? "s" : ""}`)
       setText("")
     }
     const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "10px 11px", minHeight: 44, color: "var(--ink)", fontSize: 14, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif" }
@@ -174,7 +174,7 @@ Tiramisu;6,50€;Fait maison`
               style={{ ...inputStyle, fontFamily: "monospace", whiteSpace: "pre", resize: "vertical" }} />
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <button type="button" onClick={doImport} disabled={!text.trim()} className="da-btn-primary da-btn-primary--sm">
-                <Plus size={15} /> <span>{carte ? "Ajouter les produits" : "Importer les plats"}</span>
+                <Plus size={15} /> <span>{carte ? "Ajouter les produits" : "Importer les produits"}</span>
               </button>
               {msg && <span {...propsAnnonce("info")} style={{ color: msgOk ? "var(--success)" : "var(--warning)", fontSize: 11.5, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>{msgOk && <Check size={13} strokeWidth={2.4} aria-hidden />}{msg}</span>}
             </div>
@@ -548,9 +548,10 @@ Tiramisu;6,50€;Fait maison`
       return (
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <MenuImport block={block} onChange={onChange} />
-          <RepeaterEditor block={block} onChange={onChange} prefix="item" noun="Plat" addLabel="Ajouter un plat"
+          {/* « Produit », comme Ma carte et la carte illustrée : un cocktail n'est pas un plat. */}
+          <RepeaterEditor block={block} onChange={onChange} prefix="item" noun="Produit" addLabel="Ajouter un produit"
             topFields={[{ key: "category", label: "Nom de la section", placeholder: "Entrées, Plats, Desserts…" }, { key: "menu_display", label: "Affichage", options: ["Liste", "Grande carte dépliable"] }, { key: "item_columns", label: "Colonnes", options: ["1 colonne", "2 colonnes"] }]}
-            fields={[{ suffix: "name", placeholder: "Nom du plat" }, { suffix: "price", placeholder: "Prix, ex. 12,50 €" }, { suffix: "desc", placeholder: "Description (facultatif)" }]} />
+            fields={[{ suffix: "name", placeholder: "Nom du produit" }, { suffix: "price", placeholder: "Prix, ex. 12,50 €" }, { suffix: "desc", placeholder: "Description (facultatif)" }]} />
         </div>
       )
     }
