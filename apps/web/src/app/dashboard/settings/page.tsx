@@ -374,7 +374,7 @@ export default function SettingsPage() {
                         <div key={cle} style={{ display: "flex", alignItems: "center", gap: 9 }}>
                           <span style={{ width: 7, height: 7, borderRadius: "50%", background: couleur, flexShrink: 0 }} />
                           <span style={{ color: "#D8D2C6", fontSize: 13, flex: 1, minWidth: 0 }}>{nom}</span>
-                          <span style={{ color: couleur, fontSize: 11.5, fontWeight: 600, flexShrink: 0 }}>{v.texte}</span>
+                          <span style={{ color: couleur, fontSize: 12, fontWeight: 600, flexShrink: 0 }}>{v.texte}</span>
                         </div>
                       )
                     })}
@@ -415,7 +415,7 @@ export default function SettingsPage() {
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--success)", animation: "mo-pulse 2s infinite" }} />
               <div style={{ flex: 1 }}>
                 <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600, margin: 0 }}>Session active</p>
-                <p style={{ color: MUTED, fontSize: 11, margin: 0 }}>{profile?.email}</p>
+                <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>{profile?.email}</p>
               </div>
             </div>
             {/* Deconnexion = action reversible -> neutre (le rouge reste reserve au destructif, #05) */}

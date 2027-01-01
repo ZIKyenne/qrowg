@@ -397,7 +397,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>@</span>
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>3600</span>
                                     <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-                                      <code style={{ color:"var(--success)", fontSize:11, background:"color-mix(in srgb, var(--success) 8%, transparent)", padding:"3px 7px", borderRadius:5, wordBreak:"break-all" }}>
+                                      <code style={{ color:"var(--success)", fontSize:12, background:"color-mix(in srgb, var(--success) 8%, transparent)", padding:"3px 7px", borderRadius:5, wordBreak:"break-all" }}>
                                         qrowg-verify={rec.txt_record}
                                       </code>
                                       <button type="button" onClick={() => copyText(`qrowg-verify=${rec.txt_record}`, `txt-${rec.id}`)}
@@ -425,7 +425,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>www</span>
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>3600</span>
                                     <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-                                      <code style={{ color: "var(--ink)", fontSize:11, background: "var(--surface-2)", padding:"3px 7px", borderRadius:5 }}>
+                                      <code style={{ color: "var(--ink)", fontSize:12, background: "var(--surface-2)", padding:"3px 7px", borderRadius:5 }}>
                                         {VERCEL_CNAME}
                                       </code>
                                       <button type="button" onClick={() => copyText(VERCEL_CNAME, `cname-${rec.id}`)}

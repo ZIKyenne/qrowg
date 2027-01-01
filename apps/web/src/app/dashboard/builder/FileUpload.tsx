@@ -85,12 +85,12 @@ export default function FileUpload({ value, onChange, hint }: Props) {
       )}
 
       <button type="button" onClick={openLibrary}
-        style={{ display: "inline-flex", alignItems: "center", gap: 5, marginTop: 7, background: "none", border: "none", color: MUTED, fontSize: 11, cursor: "pointer", padding: 0 }}
+        style={{ display: "inline-flex", alignItems: "center", gap: 5, marginTop: 7, background: "none", border: "none", color: MUTED, fontSize: 12, cursor: "pointer", padding: 0 }}
         onMouseEnter={e => e.currentTarget.style.color = "var(--ink)"} onMouseLeave={e => e.currentTarget.style.color = MUTED}>
         <FolderOpen size={12} /> Choisir dans ma bibliothèque
       </button>
-      {hint && <p style={{ color: MUTED, fontSize: 11, margin: "4px 0 0", lineHeight: 1.4 }}>{hint}</p>}
-      {error && <p {...propsAnnonce("erreur")} style={{ color: "var(--danger)", fontSize: 11, margin: "6px 0 0" }}>{error}</p>}
+      {hint && <p style={{ color: MUTED, fontSize: 12, margin: "4px 0 0", lineHeight: 1.4 }}>{hint}</p>}
+      {error && <p {...propsAnnonce("erreur")} style={{ color: "var(--danger)", fontSize: 12, margin: "6px 0 0" }}>{error}</p>}
       <input ref={inputRef} type="file" aria-label="Choisir un fichier" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,application/pdf" style={{ display: "none" }}
         onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f); e.target.value = "" }} />
 

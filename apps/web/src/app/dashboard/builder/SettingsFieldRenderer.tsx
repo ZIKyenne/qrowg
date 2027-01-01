@@ -34,7 +34,7 @@ export function SettingsFieldRenderer({ blockId, fields, content, onChange, mobi
         const val = content[f.key] ?? ""
         return (
           <div key={f.key}>
-            <label htmlFor={id} style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 500 }}>
+            <label htmlFor={id} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5, fontWeight: 500 }}>
               {f.label}
             </label>
             {f.type === "textarea" ? (
@@ -55,7 +55,7 @@ export function SettingsFieldRenderer({ blockId, fields, content, onChange, mobi
                 inputMode={mobile ? "text" : undefined}
                 onChange={e => onChange(f.key, e.target.value)} style={{ ...inputStyle(mobile), minHeight: mobile ? 46 : undefined }} />
             )}
-            {f.hint && <p style={{ color: MUTED, fontSize: 11.5, margin: "4px 0 0", lineHeight: 1.4 }}>{f.hint}</p>}
+            {f.hint && <p style={{ color: MUTED, fontSize: 12, margin: "4px 0 0", lineHeight: 1.4 }}>{f.hint}</p>}
           </div>
         )
       })}

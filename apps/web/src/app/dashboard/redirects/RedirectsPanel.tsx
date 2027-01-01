@@ -240,7 +240,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                     placeholder="/chemin"
                     style={{ flex:1, background:"var(--field)", border:"1px solid var(--line-strong)", borderRadius:9, color:"var(--ink)", padding:"9px 12px", fontSize:12, outline:"none" }}/>
                 </div>
-                <p style={{ color:MUTED, fontSize:11.5, margin:"5px 0 0" }}>
+                <p style={{ color:MUTED, fontSize:12, margin:"5px 0 0" }}>
                   Adresse redirigée : <span style={{ color:"var(--ink)" }}>{fDomain}{fPath}</span>
                 </p>
               </div>
@@ -252,7 +252,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                 placeholder="https://nouveau-site.fr ou /nouvelle-page"
                 style={{ width:"100%", background:"var(--surface)", border:`1px solid ${fTo ? "color-mix(in srgb, var(--accent) 30%, transparent)" : "rgba(255,255,255,0.1)"}`, borderRadius:9, color:"var(--ink)", padding:"9px 12px", fontSize:12, outline:"none", boxSizing:"border-box" as const, transition:"border-color 0.15s" }}/>}</Reglage>
               {fTo && (
-                <p style={{ color:MUTED, fontSize:11.5, margin:"5px 0 0" }}>
+                <p style={{ color:MUTED, fontSize:12, margin:"5px 0 0" }}>
                   Destination : <code style={{ color:"var(--ink)" }}>{fTo}</code>
                 </p>
               )}

@@ -65,7 +65,7 @@ export function FenetrePublier({
         <div style={{ display: "flex", alignItems: "center", gap: 8, background: pageStatus==="published" ? "color-mix(in srgb, var(--success) 8%, transparent)" : "rgba(255,255,255,0.04)", border: `1px solid ${pageStatus==="published" ? "color-mix(in srgb, var(--success) 20%, transparent)" : "rgba(255,255,255,0.08)"}`, borderRadius: 10, padding: "10px 12px", marginBottom: 14 }}>
           <div style={{ width: 8, height: 8, borderRadius: "50%", background: pageStatus==="published" ? "var(--success)" : MUTED }} />
           <span style={{ color: pageStatus==="published" ? "var(--success)" : MUTED, fontSize: 12, fontWeight: 600 }}>{guest ? "Brouillon local" : pageStatus==="published" ? "En ligne" : "Brouillon"}</span>
-          <span style={{ color: MUTED, fontSize: 11, marginLeft: "auto" }}>{blocks.length} bloc{blocks.length!==1?"s":""}</span>
+          <span style={{ color: MUTED, fontSize: 12, marginLeft: "auto" }}>{blocks.length} bloc{blocks.length!==1?"s":""}</span>
         </div>
 
         {/* URL — rien à montrer tant que la page n'a pas d'adresse. */}
@@ -163,7 +163,7 @@ export function FenetrePublier({
                 le studio déjà pré-rempli (métier, usage, nom, message, appel à l'action). */}
             <div style={{ marginTop: 12, paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.07)" }}>
               <p style={{ color: MUTED, fontSize: 13, margin: "0 0 3px", textAlign: "center" }}>L'imprimer sur un support</p>
-              <p style={{ color: "rgba(245,240,232,0.45)", fontSize: 11.5, margin: "0 0 9px", textAlign: "center", lineHeight: 1.35 }}>
+              <p style={{ color: "rgba(245,240,232,0.45)", fontSize: 12, margin: "0 0 9px", textAlign: "center", lineHeight: 1.35 }}>
                 {handoff.metier !== "Tout" ? `Conseillé pour « ${handoff.metier} »` : "Prêt à imprimer, textes déjà remplis"}
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>

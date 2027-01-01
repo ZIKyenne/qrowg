@@ -77,7 +77,7 @@ export function BoutonPlanche({ verrou, onOuvrir }: { verrou: Verrou | null; onO
       <Printer size={16} color={MUTED} />
       <span style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
         <span style={{ fontSize: 13.5, fontWeight: 700 }}>Plusieurs QR d&apos;un coup</span>
-        <span style={{ fontSize: 11.5, color: MUTED }}>Une feuille à imprimer et à découper</span>
+        <span style={{ fontSize: 12, color: MUTED }}>Une feuille à imprimer et à découper</span>
       </span>
       {verrou && <span style={{ marginLeft: "auto", fontSize: 12, fontWeight: 600, color: "var(--muted)", whiteSpace: "nowrap" }}>Dès {verrou.nomDuPlan}</span>}
     </button>
@@ -191,7 +191,7 @@ export default function PlancheDeQr({ open, onClose, genererQr, verrou, surVerro
           <input type="file" accept=".csv,.txt,text/csv,text/plain" style={{ display: "none" }}
             onChange={async e => { const f = e.target.files?.[0]; if (f) { try { setTexte(await f.text()) } catch {} } e.target.value = "" }} />
         </label>
-        <span style={{ color: MUTED, fontSize: 11 }}>ou collez votre liste ci-dessous</span>
+        <span style={{ color: MUTED, fontSize: 12 }}>ou collez votre liste ci-dessous</span>
       </div>
 
       <textarea

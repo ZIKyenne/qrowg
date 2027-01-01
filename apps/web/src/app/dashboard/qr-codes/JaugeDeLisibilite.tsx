@@ -58,7 +58,7 @@ export default function JaugeDeLisibilite({ scan, ouvert, onBasculer, gestes, on
         )}
       </div>
       {ouvert && (
-        <div id="qz-lisibilite" className="mo-fade-up" style={{ marginTop: 8, padding: "10px 13px", background: surface, border: `1px solid ${line}`, borderRadius: 11, fontSize: 11.5, color: muted, lineHeight: 1.5 }}>
+        <div id="qz-lisibilite" className="mo-fade-up" style={{ marginTop: 8, padding: "10px 13px", background: surface, border: `1px solid ${line}`, borderRadius: 11, fontSize: 12, color: muted, lineHeight: 1.5 }}>
           {/* Ce qui se MESURE d'abord (audit C7) : le score sur 100 reste interne. */}
           <p style={{ margin: "0 0 6px", color: ink, fontWeight: 700 }}>
             {scan.mesures || "Mesures indisponibles"} · correction {correction}{logo ? " (auto pour logo)" : ""}

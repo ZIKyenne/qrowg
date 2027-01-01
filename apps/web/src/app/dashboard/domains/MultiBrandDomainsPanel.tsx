@@ -130,7 +130,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
             {/* Définir comme principal (Business uniquement, si pas déjà principal) */}
             {isBusiness && !isPrimary && rec.verified && (
               <button type="button" onClick={() => handleSetPrimary(rec.domain)} disabled={settingPrimary === rec.domain}
-                style={{ display:"flex", alignItems:"center", gap:5, padding:"5px 10px", background: "var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:8, color: "var(--ink)", fontSize:11, fontWeight:600, cursor:settingPrimary===rec.domain?"wait":"pointer", opacity:settingPrimary===rec.domain?0.6:1 }}>
+                style={{ display:"flex", alignItems:"center", gap:5, padding:"5px 10px", background: "var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:8, color: "var(--ink)", fontSize:12, fontWeight:600, cursor:settingPrimary===rec.domain?"wait":"pointer", opacity:settingPrimary===rec.domain?0.6:1 }}>
                 {settingPrimary === rec.domain ? <Loader size={11} style={{ animation:"mo-spin 0.8s linear infinite" }}/> : <Star size={11}/>}
                 Définir principal
               </button>
@@ -220,7 +220,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
               Domaines secondaires ({secondary.length})
             </p>
             {primary && (
-              <span style={{ color:"var(--muted)", fontSize:11.5 }}>Renvoient vers {primary.domain}</span>
+              <span style={{ color:"var(--muted)", fontSize:12 }}>Renvoient vers {primary.domain}</span>
             )}
           </div>
           <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
