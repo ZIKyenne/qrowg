@@ -354,10 +354,20 @@ const UNIVERSAL_CORE: string[] = [
 export const ESSENTIELS_DU_METIER: Partial<Record<RecoContext, string[]>> = {
   restaurant: [
     "menu_section", "carte_illustree", "menu_tabs", "carte_boissons", "plat_du_jour", "happy_hour",
+    // 1er janv. 2027 : « vos soirées » est dans la promesse de l'accueil — le bloc qui les
+    // porte doit être sous la main, pas au fond de l'onglet « Tout ».
+    "timeline",
     "opening_hours", "google_maps", "call_button", "table_booking", "commande_retrait", "appel_serveur",
-    "wifi", "google_review", "social_links", "profile", "gallery", "announcement", "faq", "testimonials",
+    "wifi", "google_review", "social_links", "profile", "gallery", "announcement", "cta_button", "faq", "testimonials",
   ],
 }
+
+// 1er janv. 2027 (plan d'affaires) : six mois pour les bars et les restaurants seulement.
+// Une page encore vide ne dit rien de son métier ; on parie sur le secteur visé plutôt
+// que sur une liste générale (portfolio, tarifs, compte à rebours…). Les 143 blocs
+// restent dans « Tout », les catégories et la recherche.
+ESSENTIELS_DU_METIER.default = ESSENTIELS_DU_METIER.restaurant
+const PLAFOND_ESSENTIELS = 24
 
 export function essentialsForContext(context: RecoContext = "default"): string[] {
   const known = new Set(blocsProposables().map(([t]) => t))
@@ -366,7 +376,7 @@ export function essentialsForContext(context: RecoContext = "default"): string[]
   const liste = ESSENTIELS_DU_METIER[context] ?? [...(RECO_MAP[context] ?? RECO_MAP.default), ...UNIVERSAL_CORE]
   for (const t of liste) {
     if (known.has(t) && !seen.has(t)) { seen.add(t); out.push(t) }
-    if (out.length >= 20) break
+    if (out.length >= PLAFOND_ESSENTIELS) break
   }
   return out
 }

@@ -221,8 +221,8 @@ describe("le métier de la page, lu dans ses blocs", () => {
 
 describe("un resto voit ses ~20 blocs, pas les génériques (vague 1, 23 nov.)", () => {
   const resto = essentialsForContext("restaurant")
-  it("vingt blocs, tous réels et proposables", () => {
-    expect(resto).toHaveLength(20)
+  it("vingt-deux blocs, tous réels et proposables", () => {
+    expect(resto).toHaveLength(22)
     expect(resto.every(t => !!BLOCK_DEFS[t] && !BLOCS_MASQUES.has(t))).toBe(true)
   })
   it("le quotidien d'un resto y est", () => {
@@ -233,8 +233,13 @@ describe("un resto voit ses ~20 blocs, pas les génériques (vague 1, 23 nov.)",
     for (const t of ["services_list", "pricing", "portfolio_work", "countdown", "product", "video", "bio"])
       expect(resto, t).not.toContain(t)
   })
-  it("les autres métiers gardent leur liste d'avant", () => {
-    expect(essentialsForContext("default")).toContain("bio")
+  it("les soirées d'un bar sont sous la main", () => {
+    expect(resto).toContain("timeline")
+    expect(BLOCK_DEFS.timeline.label).toBe("Soirées et dates")
+  })
+  it("une page vide voit la liste bars et restaurants (cible 2027), les autres métiers gardent la leur", () => {
+    expect(essentialsForContext("default")).toEqual(resto)
     expect(essentialsForContext("pro")).toHaveLength(20)
+    expect(essentialsForContext("pro")).toContain("services_list")
   })
 })
