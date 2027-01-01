@@ -97,7 +97,7 @@ describe("les écrans lisent les noms dans lib/plans.ts", () => {
     // d'abord POURQUOI elle apparaît, et sa liste d'avantages est calculée sur
     // plans.ts au lieu d'être écrite à la main (elle promettait « vues illimitées »,
     // que le plan gratuit a déjà).
-    expect(s).toContain('{getPlan("pro").label}, {fmtPrice(getPlan("pro").priceMonthly)}€/mois')
+    expect(s).toContain('{getPlan("pro").label}, {fmtPrice(getPlan("pro").priceMonthly)} € / mois')
     expect(s).toContain('avantagesEnPlus("free", "pro")')
     expect(s).not.toContain('limits.views!.toLocaleString')
     // hors commentaire : le code ne l'écrit plus nulle part

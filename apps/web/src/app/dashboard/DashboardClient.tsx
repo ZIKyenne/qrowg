@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/ui/PageHeader"
 import { useEffect, useState } from "react"
 import { createClient } from "@/lib/supabase/client"
 import Link from "next/link"
-import { Plus, QrCode, BarChart2, Eye, Zap, ArrowRight, Globe, Trash2, ExternalLink, Pencil, Check, MoreHorizontal, Printer, Settings, FileText, UtensilsCrossed } from "lucide-react"
+import { Plus, QrCode, BarChart2, Eye, ArrowRight, Globe, Trash2, ExternalLink, Pencil, Check, MoreHorizontal, FileText, UtensilsCrossed } from "lucide-react"
 import { getPlan, fmtPrice } from "@/lib/plans"
 import { useIsMobile } from "@/lib/useIsMobile"
 import NextStepCard from "@/components/NextStepCard"
@@ -438,9 +438,6 @@ export default function DashboardClient({
 
       {/* 4 · IMPRESSION — sous les pages, et plus discret qu'elles. */}
       <section className="qd-carte" style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", padding: "18px 20px" }}>
-        <span aria-hidden="true" style={{ width: 36, height: 36, flexShrink: 0, borderRadius: 9, background: "var(--qd-hover)", border: "1px solid var(--qd-line)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--qd-muted, var(--muted))" }}>
-          <Printer size={18} strokeWidth={1.6} />
-        </span>
         <div style={{ flex: 1, minWidth: 180 }}>
           <p style={{ color: "var(--qd-ink)", fontSize: 15, fontWeight: 600, margin: 0 }}>Imprimer vos QR codes</p>
           <p style={{ color: MUTED, fontSize: 13, margin: "2px 0 0" }}>Chevalet de table, affiche ou autocollant, au bon format.</p>
@@ -456,10 +453,9 @@ export default function DashboardClient({
           ne reste qu'au téléphone, où le menu la range sous « Plus ». */}
       {isMobile && <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: 16 }}>
         {[
-          { icon: <Settings size={16} strokeWidth={1.6} />, label: "Compte", sub: SOUS_TITRE_PARAMETRES, href: "/dashboard/settings" },
+          { label: "Compte", sub: SOUS_TITRE_PARAMETRES, href: "/dashboard/settings" },
         ].map(a => (
           <Link key={a.href} href={a.href} className="qd-carte qd-raccourci">
-            <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 9, background: "var(--qd-hover)", border: "1px solid var(--qd-line)", display: "flex", alignItems: "center", justifyContent: "center", color: MUTED }}>{a.icon}</span>
             <span style={{ flex: 1, minWidth: 0 }}>
               <span style={{ display: "block", color: "var(--qd-ink)", fontSize: 14, fontWeight: 600 }}>{a.label}</span>
               <span style={{ display: "block", color: MUTED, fontSize: 12, marginTop: 2 }}>{a.sub}</span>
@@ -477,11 +473,10 @@ export default function DashboardClient({
         const plus = avantagesEnPlus("free", "pro").slice(0, 4)
         return (
           <section className="qd-carte" style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", padding: "18px 20px" }}>
-            <span aria-hidden="true" style={{ flexShrink: 0, color: "var(--qd-gold)", display: "flex" }}><Zap size={18} strokeWidth={1.6} /></span>
             <div style={{ flex: 1, minWidth: 200 }}>
               <p style={{ color: "var(--qd-ink)", fontSize: 14, fontWeight: 600, margin: 0, lineHeight: 1.4 }}>{accrocheOffre(raison)}</p>
               <p style={{ color: MUTED, fontSize: 12, margin: "2px 0 0", lineHeight: 1.5 }}>
-                {getPlan("pro").label}, {fmtPrice(getPlan("pro").priceMonthly)}€/mois, {plus.join(", ")}
+                {getPlan("pro").label}, {fmtPrice(getPlan("pro").priceMonthly)} € / mois, {plus.join(", ")}
               </p>
             </div>
             <Link href="/upgrade" className="da-btn-neutral da-btn-neutral--sm qd-btn" style={{ flexShrink: 0, width: isMobile ? "100%" : "auto", justifyContent: "center" }}>
