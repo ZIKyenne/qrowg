@@ -4,7 +4,6 @@ import { PLANS } from "@/lib/plans"
 import { typoFr } from "@/lib/typographieFr"
 import { promesseMesure, detailMesure, limiteMesure } from "@/lib/ceQueMesureLeProduit"
 import { useInView } from "../homeUi"
-import { Icone } from "@/components/ui/Icone"
 
 // Revue interne du 9 septembre : « Comment ça marche » (6 étapes) et « Tout ce
 // qu'il faut pour convertir » (6 cartes) se recouvraient. 28 décembre : le
@@ -14,19 +13,16 @@ import { Icone } from "@/components/ui/Icone"
 
 const FEATURES = [
   {
-    icon: "rapide",
     tag: "Éditeur simple",
     title: "Une page sans rien coder",
     desc: "Assemblez des blocs prêts à l'emploi (carte, horaires, photos, liens) depuis votre téléphone ou votre ordinateur.",
   },
   {
-    icon: "dynamique",
     tag: "QR dynamique",
     title: "Un QR code qu'on ne réimprime pas",
     desc: "Le QR imprimé mène à votre page. Vous changez la page, le QR reste le même.",
   },
   {
-    icon: "statistiques",
     tag: "Statistiques",
     // Q20 — « Sachez exactement qui scanne » promettait une identité que le
     // produit ne connaît pas : il mesure des tendances agrégées. Le titre et le
@@ -35,13 +31,11 @@ const FEATURES = [
     desc: `${detailMesure()}. ${limiteMesure()}`,
   },
   {
-    icon: "cible",
     tag: "Conversion",
     title: "Appeler, réserver, écrire",
     desc: "Boutons d'appel, WhatsApp, réservation et formulaire de contact, au même endroit.",
   },
   {
-    icon: "creatif",
     tag: "Modèles",
     title: "Des modèles par métier",
     desc: "Restaurant, bar, café, commerce, beauté, santé : partez d'une page déjà construite.",
@@ -49,7 +43,6 @@ const FEATURES = [
   {
     // 30 déc. 2026 : la promesse du héros parle des écrans et des réseaux — la grille le prouve.
     // Le nom de domaine, argument de tarif, reste dans la grille des prix.
-    icon: "annonce",
     tag: "Réseaux et écran TV",
     title: "Vos visuels et votre écran TV",
     desc: "Une soirée ajoutée à la page devient story, post, affiche, et passe sur l'écran du bar.",
@@ -74,11 +67,10 @@ export function FeaturesSection() {
            lignes, ses deux voisines sur une : le paragraphe commençait donc
            plus bas dans cette carte que dans les autres. Le lien du bas était
            déjà rattrapé par margin-top:auto ; le milieu de la carte, non.
-           La règle subgrid fait partager les quatre rangées (icône · titre ·
-           texte · lien) à toutes les cartes d'une même ligne. Repli en colonne
+           La règle subgrid fait partager les quatre rangées (titre · texte) à toutes les cartes d'une même ligne. Repli en colonne
            flex pour les navigateurs qui ne la connaissent pas : on retrouve
            alors l'ancien comportement, jamais une carte cassée. */
-        .feat-card { display:grid; grid-template-rows:subgrid; grid-row:span 3; gap:10px; }
+        .feat-card { display:grid; grid-template-rows:subgrid; grid-row:span 2; gap:10px; }
         @supports not (grid-template-rows: subgrid) {
           .feat-card { display:flex; flex-direction:column; gap:12px; }
         }
@@ -121,19 +113,9 @@ export function FeaturesSection() {
               }}
             >
               
-              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <div style={{
-                  width: 36, height: 36, borderRadius: 12, flexShrink: 0,
-                  background: "rgba(255,255,255,0.04)", border: "1px solid var(--line)",
-                  display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20,
-                }} aria-hidden><Icone nom={f.icon} taille={18} couleur="rgba(245,240,232,0.72)" /></div>
-                {/* L'étiquette « ÉDITEUR SIMPLE » a été retirée au lot v189 : elle
-                    répétait le titre juste en dessous (« Créez votre page sans rien
-                    coder »). Deux titres par carte, six fois de suite, c'est ce qui
-                    fait lire une grille comme un gabarit. L'icône et le titre
-                    suffisent. Le champ `tag` reste : la fenêtre explicative s'en sert
-                    comme surtitre, là où il n'y a pas de doublon. */}
-              </div>
+              {/* 1er janv. 2027 : le carré d'icône au-dessus de chaque titre est retiré
+                  (six fois le même cadre, c'est ce qui fait lire la grille comme un gabarit) ;
+                  le titre et le texte suffisent. Le champ `tag` reste pour les gardes. */}
               <h3 style={{ color: "#F5F0E8", fontSize: 16, fontWeight: 700, margin: 0, lineHeight: 1.3, textWrap: "balance" as const }}>{typoFr(f.title)}</h3>
               <p style={{ color: "var(--muted)", fontSize: 14, margin: 0, lineHeight: 1.6 }}>{typoFr(f.desc)}{"formule" in f && <> <span style={{ whiteSpace: "nowrap" }}>Formule {f.formule}.</span></>}</p>
             </div>
