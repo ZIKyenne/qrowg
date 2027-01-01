@@ -1533,7 +1533,7 @@ Tiramisu;6,50€;Fait maison`
                 <div style={{ display: "flex", flexDirection: "column", gap: 4, maxHeight: 200, overflowY: "auto" }} className="iphone-scroll">
                   {GOOGLE_FONTS.map(f => (
                     <button key={f} onClick={() => onThemeChange({...theme, [key]: f})}
-                      style={{ padding: "9px 12px", background: (theme as any)[key]===f ? `color-mix(in srgb, ${G} 7%, transparent)` : "rgba(255,255,255,0.03)", border: `1px solid ${(theme as any)[key]===f ? `color-mix(in srgb, ${G} 19%, transparent)` : "rgba(255,255,255,0.06)"}`, borderRadius: 8, color: (theme as any)[key]===f ? G : "var(--ink)", fontSize: 14, cursor: "pointer", textAlign: "left", fontFamily: f, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                      style={{ padding: "9px 12px", background: (theme as any)[key]===f ? "var(--surface-2)" : "rgba(255,255,255,0.03)", border: `1px solid ${(theme as any)[key]===f ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "rgba(255,255,255,0.06)"}`, borderRadius: 8, color: "var(--ink)", fontSize: 14, cursor: "pointer", textAlign: "left", fontFamily: f, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                       {f}
                       {(theme as any)[key]===f && <Check size={11} color="var(--ink)" />}
                     </button>
@@ -1996,7 +1996,7 @@ Tiramisu;6,50€;Fait maison`
                   { id: "aurora", label: "Aurore", desc: "Lueurs colorées lentes" },
                 ].map(({ id, label, desc }) => (
                   <button key={id} onClick={() => { setAnimation(id); onThemeChange({...theme, bgAnimation: id} as any) }}
-                    style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", background: animation===id ? `color-mix(in srgb, ${G} 6%, transparent)` : "rgba(255,255,255,0.03)", border: `1.5px solid ${animation===id ? `color-mix(in srgb, ${G} 25%, transparent)` : "rgba(255,255,255,0.07)"}`, borderRadius: 11, cursor: "pointer" }}>
+                    style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", background: animation===id ? "var(--surface-2)" : "rgba(255,255,255,0.03)", border: `1.5px solid ${animation===id ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "rgba(255,255,255,0.07)"}`, borderRadius: 11, cursor: "pointer" }}>
                     <div style={{ flex: 1, textAlign: "left" }}>
                       <p style={{ color: animation===id ? G : "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 2px" }}>{label}</p>
                       <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>{desc}</p>
