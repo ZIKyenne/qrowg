@@ -42,9 +42,11 @@ export function DemoModele({ modeleKey, renduA }: { modeleKey: string; renduA?: 
         .demo-utiliser { padding:0 16px; border-radius:9px; background:var(--accent);
           color:var(--ink-on-accent); font-size:13px; font-weight:700; }
         .demo-utiliser:hover { opacity:.92; }
+        .demo-nom { display:inline-flex; align-items:center; gap:6px; }
         /* Sur téléphone c'est le nom du modèle qui s'efface, jamais la mention :
            elle est ce qui empêche de prendre la démonstration pour un vrai établissement. */
-        @media(max-width:600px){ .demo-bandeau { padding:8px 14px; gap:8px; } .demo-nom { display:none; } }
+        @media(max-width:600px){ .demo-bandeau { padding:8px 14px; gap:8px; } .demo-nom { display:none; }
+          .demo-utiliser { order:2; } .demo-mention { order:3; flex-basis:100%; font-size:12px !important; line-height:1.4; } }
       `}</style>
 
       <div className="demo-bandeau" role="region" aria-label="Page de démonstration">
