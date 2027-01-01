@@ -160,3 +160,14 @@ describe("v870 — ordinateur : quatre gestes, le reste sous « Plus »", () => 
     expect(separerActionsOrdinateur(actionsDePage({ ...page, status: "draft" })).autres).toEqual([])
   })
 })
+
+// 1er janv. 2027 : une page à carte (bar, restaurant) se modifie par « Mon établissement ».
+describe("une page à carte ouvre ses fiches, les autres l'éditeur", () => {
+  it("Modifier et Reprendre mènent aux fiches d'une page à carte", () => {
+    expect(actionsDePage({ ...enLigne, carte: true })[0]).toMatchObject({ cle: "modifier", href: "/dashboard/pages/p1" })
+    expect(actionsDePage({ ...brouillon, carte: true })[0]).toMatchObject({ libelle: "Reprendre", href: "/dashboard/pages/p2" })
+  })
+  it("une page sans carte garde l'éditeur", () => {
+    expect(actionsDePage(enLigne)[0]).toMatchObject({ href: "/dashboard/builder/p1" })
+  })
+})

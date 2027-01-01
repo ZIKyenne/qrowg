@@ -68,7 +68,7 @@ describe("la carte vue du comptoir", () => {
 describe("on y arrive depuis Mes pages", () => {
   it("« Ma carte » juste après Modifier, seulement sur une page en ligne qui a une carte", () => {
     const p = { id: "p1", slug: "red-fish", status: "published", carte: true }
-    expect(actionsDePage(p).slice(0, 2).map(a => [a.cle, (a as any).href])).toEqual([["modifier", "/dashboard/builder/p1"], ["carte", "/dashboard/pages/p1/carte"]])
+    expect(actionsDePage(p).slice(0, 2).map(a => [a.cle, (a as any).href])).toEqual([["modifier", "/dashboard/pages/p1"], ["carte", "/dashboard/pages/p1/carte"]])
     expect(actionsDePage({ ...p, carte: false }).map(a => a.cle)).not.toContain("carte")
   })
 })

@@ -81,8 +81,13 @@ export const lienMaCarte = (pageId: string) => `/dashboard/pages/${encodeURIComp
 export const lienStatsDeLaPage = (pageId: string) =>
   `/dashboard/analytics?page=${encodeURIComponent(pageId)}`
 
+/** « Mon établissement » (1er janv. 2027) : la page d'un bar ou d'un restaurant en cinq fiches. */
+export const lienMonEtablissement = (pageId: string) => `/dashboard/pages/${encodeURIComponent(pageId)}`
+
 export function actionsDePage(p: PageListee): ActionDePage[] {
-  const modifier = `/dashboard/builder/${encodeURIComponent(p.id)}`
+  // Une page à carte (bar, restaurant) se modifie par ses fiches ; l'éditeur de blocs
+  // y reste, sous « Mise en page avancée ». Les autres pages ouvrent l'éditeur.
+  const modifier = p.carte ? lienMonEtablissement(p.id) : `/dashboard/builder/${encodeURIComponent(p.id)}`
   if (!estEnLigne(p)) {
     // Brouillon : on le reprend. Rien d'autre n'aboutit tant qu'il n'est pas publié.
     return [{ cle: "modifier", libelle: "Reprendre", href: modifier }]

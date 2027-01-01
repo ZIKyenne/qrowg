@@ -70,7 +70,9 @@ describe("inspecteur", () => {
 
 describe("premier clic guidé", () => {
   it("à l'ouverture sur grand écran, le premier bloc est sélectionné d'office (une fois par page)", () => {
-    expect(src).toContain("if (isMobile || !pagePrete || selectedId || blocks.length === 0) return")
+    // 1er janv. 2027 : la cible demandée (?bloc= / ?ajouter=, « Mon établissement ») passe avant.
+    expect(src).toContain("if (!pagePrete) return")
+    expect(src).toContain("if (isMobile || selectedId || blocks.length === 0) return")
     expect(src).toContain("premierBlocChoisiRef.current = liveId ?? pageId")
     expect(src).toContain('setSelectedId(blocks[0].id); setRightTab("edit")')
   })

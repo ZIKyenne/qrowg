@@ -97,7 +97,7 @@ export default function PublishedScreen({
                 style={{ display: "flex", alignItems: "center", gap: 10, background: "rgba(255,255,255,0.035)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "10px 12px", textDecoration: "none" }}>
                 <span style={{ minWidth: 0, flex: 1 }}>
                   <span style={{ display: "block", color: INK, fontSize: 12.5, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.label}</span>
-                  <span style={{ display: "block", color: MUT, fontSize: 11.5, lineHeight: 1.35 }}>{s.why}</span>
+                  <span style={{ display: "block", color: MUT, fontSize: 12, lineHeight: 1.4 }}>{s.why}</span>
                 </span>
                 <ChevronRight size={15} aria-hidden color={MUT} style={{ flexShrink: 0 }} />
               </a>

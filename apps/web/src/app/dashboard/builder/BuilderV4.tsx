@@ -126,6 +126,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
     const selectedIdKbRef = useRef(selectedId)
     // Sélection d'ouverture (premier bloc) déjà faite pour cette page ? (revue du 9 septembre)
     const premierBlocChoisiRef = useRef<string | undefined>(undefined)
+    const cibleRef = useRef<{ bloc: string | null; ajouter: string | null }>({ bloc: null, ajouter: null })
     useEffect(() => { blocksKbRef.current = blocks }, [blocks])
     useEffect(() => { selectedIdKbRef.current = selectedId }, [selectedId])
     // multiSelection était lu depuis le state figé au montage dans le handler
@@ -502,6 +503,9 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
         const q = new URLSearchParams(window.location.search)
         if (q.get("claim") === "1") claimRef.current = loadDraft(browserStorage())
         if (q.get("publier") === "1") wantPublishRef.current = true
+        // « Mon établissement » (1er janv. 2027) : chaque fiche ouvre l'éditeur sur le
+        // bloc à compléter (?bloc=) ou sur un bloc à ajouter (?ajouter=).
+        cibleRef.current = { bloc: q.get("bloc"), ajouter: q.get("ajouter") }
       } catch {}
     }, [])
 
@@ -1121,8 +1125,23 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
     // (le brouillon restauré remet le compteur à zéro, voir applyDraft).
     const pagePrete = IS_UUID(liveId) ? loadState === "loaded" : authState !== "unknown"
     useEffect(() => {
-      if (isMobile || !pagePrete || selectedId || blocks.length === 0) return
+      if (!pagePrete) return
       if (premierBlocChoisiRef.current === (liveId ?? pageId)) return
+      // La cible demandée par « Mon établissement » passe avant le premier bloc, et vaut
+      // aussi sur téléphone. Un bloc « à ajouter » qui existe déjà est ouvert, pas doublé.
+      const { bloc, ajouter } = cibleRef.current
+      const existant = (bloc && blocks.find(b => b.id === bloc)) || (ajouter && blocks.find(b => b.type === ajouter)) || null
+      if (existant || (ajouter && BLOCK_DEFS[ajouter])) {
+        premierBlocChoisiRef.current = liveId ?? pageId
+        cibleRef.current = { bloc: null, ajouter: null }
+        if (existant) {
+          setSelectedId(existant.id); setRightTab("edit")
+          if (isMobile) setMobileTab("panel")
+          setTimeout(() => { try { document.querySelector(`[data-block-id="${existant.id}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" }) } catch {} }, 120)
+        } else addBlock(ajouter!)
+        return
+      }
+      if (isMobile || selectedId || blocks.length === 0) return
       premierBlocChoisiRef.current = liveId ?? pageId
       setSelectedId(blocks[0].id); setRightTab("edit")
     }, [isMobile, pagePrete, selectedId, blocks, liveId, pageId])
