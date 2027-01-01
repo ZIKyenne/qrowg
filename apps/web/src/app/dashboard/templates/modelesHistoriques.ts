@@ -81,7 +81,7 @@ export const MODELES_HISTORIQUES: Record<string, { type: string; content: Record
   "restaurant": [
     {"type":"profile","content":{"name":"Le Bistrot Parisien","tagline":"Cuisine française depuis 1985","badge":""}},
     {"type":"cta_button","content":{"label":"Réserver une table","url":"#","style":"gold","icon":"","full_width":"yes"}},
-    {"type":"menu_section","content":{"category":"Entrees","item1_name":"Foie gras poêlé","item1_price":"18 €","item1_desc":"Chutney de figues","item2_name":"Soupe à l'oignon","item2_price":"12 €","item2_desc":"Gratinée au comté","item3_name":"Tartare de saumon","item3_price":"16 €","item3_desc":"Avocat, citron vert"}},
+    {"type":"menu_section","content":{"category":"Entrées","item1_name":"Foie gras poêlé","item1_price":"18 €","item1_desc":"Chutney de figues","item2_name":"Soupe à l'oignon","item2_price":"12 €","item2_desc":"Gratinée au comté","item3_name":"Tartare de saumon","item3_price":"16 €","item3_desc":"Avocat, citron vert"}},
     {"type":"menu_section","content":{"category":"Plats","item1_name":"Entrecôte 300g","item1_price":"32 €","item1_desc":"Sauce béarnaise, frites maison","item2_name":"Filet de sole","item2_price":"28 €","item2_desc":"Beurre blanc, légumes","item3_name":"Risotto aux truffes","item3_price":"24 €","item3_desc":"Parmesan, truffe noire"}},
     {"type":"opening_hours","content":{"title":"Nos horaires","mon_fri":"12h-14h30 / 19h-23h","saturday":"19h-23h30","sunday":"12h-15h","note":"Réservation recommandée"}},
     {"type":"google_maps","content":{"label":"","address":"","transport":""}},

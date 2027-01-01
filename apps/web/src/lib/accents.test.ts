@@ -30,6 +30,21 @@ describe("le français lu par les clients est écrit correctement", () => {
   }
 })
 
+// 1er janv. 2027 : « Entrees » a passé la garde — un mot seul n'est pas de la
+// prose. Dans le contenu JSON d'un modèle (`"category":"Entrees"`), une valeur
+// d'un seul mot est pourtant un titre lu par les clients.
+describe("un mot seul dans le contenu d'un modèle est écrit correctement", () => {
+  it("aucune valeur JSON d'un mot n'est une forme fautive du dictionnaire", () => {
+    const fautes: string[] = []
+    for (const f of SURFACES) {
+      for (const m of lire(f).matchAll(/"[a-z0-9_]+":\s*"([A-Za-z]+)"/g)) {
+        if (Object.prototype.hasOwnProperty.call(SANS_ACCENT, m[1])) fautes.push(`${f.split("/").pop()} : ${m[1]}`)
+      }
+    }
+    expect(fautes).toEqual([])
+  })
+})
+
 describe("la règle ne s'applique qu'à la prose", () => {
   it("laisse tranquilles les identifiants, clés et couleurs", () => {
     for (const t of ["event_info", "reservation", "#C9A84C", "evenement", "Bien-etre"]) {
