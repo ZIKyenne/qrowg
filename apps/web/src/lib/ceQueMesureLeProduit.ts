@@ -51,13 +51,13 @@ export const DIMENSIONS_MESUREES: readonly Dimension[] = [
   { cle: "source", nom: "Source", desc: "scan du QR, lien direct, réseau social ou moteur de recherche", quand: "toute vue" },
   { cle: "device", nom: "Appareil", desc: "la famille : mobile, tablette ou ordinateur", quand: "toute vue" },
   { cle: "country", nom: "Pays", desc: "le code à deux lettres donné par le réseau de diffusion", quand: "toute vue" },
-  { cle: "referrer", nom: "Page d’origine", desc: "l’adresse depuis laquelle on est arrivé, quand le navigateur la transmet", quand: "toute vue" },
-  { cle: "session_id", nom: "Session", desc: "un identifiant de passage, le temps d’une visite", quand: "toute vue" },
+  { cle: "referrer", nom: "Page d'origine", desc: "l'adresse depuis laquelle on est arrivé, quand le navigateur la transmet", quand: "toute vue" },
+  { cle: "session_id", nom: "Session", desc: "un identifiant de passage, le temps d'une visite", quand: "toute vue" },
   { cle: "city", nom: "Ville", desc: "la ville estimée par le réseau de diffusion", quand: "scan seulement" },
   { cle: "os", nom: "Système", desc: "iOS, Android, Windows…", quand: "scan seulement" },
   { cle: "browser", nom: "Navigateur", desc: "Safari, Chrome, Firefox…", quand: "scan seulement" },
   { cle: "utm", nom: "Campagne", desc: "les paramètres de campagne présents dans le lien scanné", quand: "scan seulement" },
-  { cle: "ip_hash", nom: "Empreinte d’appareil", desc: "une empreinte salée de l’adresse et du navigateur, pour estimer les visiteurs uniques. Elle ne redonne pas l’adresse, mais elle distingue un appareil", quand: "scan seulement" },
+  { cle: "ip_hash", nom: "Empreinte d'appareil", desc: "une empreinte salée de l'adresse et du navigateur, pour estimer les visiteurs uniques. Elle ne redonne pas l'adresse, mais elle distingue un appareil", quand: "scan seulement" },
 ] as const
 
 /**
@@ -65,15 +65,15 @@ export const DIMENSIONS_MESUREES: readonly Dimension[] = [
  * qui scanne ? », et c'est celle qu'on oublie d'écrire.
  */
 export const NON_MESURE: readonly string[] = [
-  "le nom, l’adresse e-mail ou le numéro de la personne qui scanne",
-  "son adresse exacte : la localisation s’arrête à la ville estimée par le réseau",
-  "son activité sur d’autres sites",
-  "de quoi la reconnaître d’un support à l’autre sans qu’elle scanne",
+  "le nom, l'adresse e-mail ou le numéro de la personne qui scanne",
+  "son adresse exacte : la localisation s'arrête à la ville estimée par le réseau",
+  "son activité sur d'autres sites",
+  "de quoi la reconnaître d'un support à l'autre sans qu'elle scanne",
 ] as const
 
 /** La phrase de vitrine, bornée à ce que les listes ci-dessus autorisent. */
 export function promesseMesure(): string {
-  return "Voyez d’où viennent vos scans"
+  return "Voyez d'où viennent vos scans"
 }
 
 /** Le détail, pour une carte d'offre : les dimensions, nommées. */
@@ -83,7 +83,7 @@ export function detailMesure(): string {
 
 /** La phrase qui borne la promesse — à afficher partout où l'on vante la mesure. */
 export function limiteMesure(): string {
-  return "Des statistiques agrégées : vous voyez des tendances, jamais l’identité de qui scanne."
+  return "Des statistiques agrégées : vous voyez des tendances, jamais l'identité de qui scanne."
 }
 
 // ── Les compteurs, et ce que chacun compte exactement (Q30) ────────────────
@@ -101,21 +101,21 @@ export const COMPTEURS: Record<"scans" | "vues" | "clics" | "sessions", Compteur
   scans: {
     nom: "Scans",
     definition: "Une ouverture de votre page passée par la redirection du QR code.",
-    limite: "Nous comptons une requête, pas une caméra. Un code photographié sans être ouvert n’apparaît pas ; une page rouverte depuis l’historique peut apparaître.",
+    limite: "Nous comptons une requête, pas une caméra. Un code photographié sans être ouvert n'apparaît pas ; une page rouverte depuis l'historique peut apparaître.",
   },
   vues: {
     nom: "Vues",
-    definition: "Un affichage de votre page publiée, quelle que soit la façon d’y arriver : QR code, lien partagé, moteur de recherche.",
+    definition: "Un affichage de votre page publiée, quelle que soit la façon d'y arriver : QR code, lien partagé, moteur de recherche.",
     limite: "Un rechargement compte pour une vue de plus. Les robots reconnus sont écartés, jamais tous.",
   },
   clics: {
     nom: "Clics",
     definition: "Un appui sur un lien, un bouton ou un moyen de contact de votre page.",
-    limite: "Un clic dit qu’on est parti vers une destination, pas qu’on y est arrivé.",
+    limite: "Un clic dit qu'on est parti vers une destination, pas qu'on y est arrivé.",
   },
   sessions: {
     nom: "Sessions",
-    definition: "Un passage sur votre page, estimé à partir d’un identifiant gardé le temps de la visite.",
+    definition: "Un passage sur votre page, estimé à partir d'un identifiant gardé le temps de la visite.",
     limite: "Une même personne revenue plus tard, ou depuis un autre appareil, compte pour une session de plus.",
   },
 }

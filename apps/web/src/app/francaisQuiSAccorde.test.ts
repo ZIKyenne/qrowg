@@ -38,7 +38,7 @@ describe("Q19 — le bandeau d'arrivée s'accorde", () => {
 
   it("chaque forme commence par un vrai complément du nom", () => {
     for (const [secteur, forme] of Object.entries(SECTEUR_DE)) {
-      expect(forme, `${secteur} : « ${forme} »`).toMatch(/^(de la |des |de l’|du )/)
+      expect(forme, `${secteur} : « ${forme} »`).toMatch(/^(de la |des |de l'|du )/)
     }
     expect(SECTEUR_DE_DEFAUT).toMatch(/^de /)
   })
@@ -50,7 +50,7 @@ describe("Q19 — le bandeau d'arrivée s'accorde", () => {
       expect(phrase, `${secteur}`).not.toMatch(/Ceux de la (bars|cafés|freelances|consultants|coachs|agences|créateurs|musiciens|photographes|commerces|artisans|associations|immobilier|événementiel|SaaS|sport)/)
     }
     expect(`Ceux ${SECTEUR_DE.Bar} d'abord`).toBe("Ceux des bars d'abord")
-    expect(`Ceux ${SECTEUR_DE.Immobilier} d'abord`).toBe("Ceux de l’immobilier d'abord")
+    expect(`Ceux ${SECTEUR_DE.Immobilier} d'abord`).toBe("Ceux de l'immobilier d'abord")
     expect(`Ceux ${SECTEUR_DE.SaaS} d'abord`).toBe("Ceux du SaaS d'abord")
     expect(`Ceux ${SECTEUR_DE.Restaurant} d'abord`).toBe("Ceux de la restauration d'abord")
   })

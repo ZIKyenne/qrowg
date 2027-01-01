@@ -45,10 +45,10 @@ describe("Q20 — la vitrine ne promet plus une identité", () => {
   })
 
   it("et ce qu'elles disent est vérifiable", () => {
-    expect(promesseMesure()).toBe("Voyez d’où viennent vos scans")
+    expect(promesseMesure()).toBe("Voyez d'où viennent vos scans")
     expect(promesseMesure(), "elle ne doit pas parler d'identité").not.toMatch(/qui\b|identit|personne/i)
     expect(limiteMesure()).toMatch(/agrégées/)
-    expect(limiteMesure()).toMatch(/jamais l’identité/)
+    expect(limiteMesure()).toMatch(/jamais l'identité/)
   })
 
   it("le détail ne nomme que des dimensions réellement enregistrées", () => {
@@ -75,7 +75,7 @@ describe("Q20 — la vitrine ne promet plus une identité", () => {
           .not.toMatch(new RegExp(`\\b${champ}\\s*:`))
       }
     }
-    expect(NON_MESURE.join(" ")).toMatch(/nom, l’adresse e-mail/)
+    expect(NON_MESURE.join(" ")).toMatch(/nom, l'adresse e-mail/)
   })
 })
 

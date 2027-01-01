@@ -42,7 +42,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   skills: {
-    label: "Compétences", description: "Mots-clés : compétences ou centres d’intérêt",
+    label: "Compétences", description: "Mots-clés : compétences ou centres d'intérêt",
     icon: "🏷️", color: "#C9A84C", category: "identity",
     defaultContent: { title: "", tags: "" },
     fields: [
@@ -105,7 +105,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     icon: "📸", color: "#E1306C", category: "social",
     defaultContent: { cta_label: "Me suivre" },
     fields: [
-      { key: "username", label: "Nom d’utilisateur Instagram", type: "text", placeholder: "@moncompte" },
+      { key: "username", label: "Nom d'utilisateur Instagram", type: "text", placeholder: "@moncompte" },
       { key: "cta_label", label: "Texte du bouton", type: "text", placeholder: "Me suivre" },
       { key: "cta_url", label: "Lien profil", type: "url", placeholder: "https://instagram.com/moncompte" },
     ],
@@ -127,7 +127,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   pricing: {
-    label: "Tarifs", description: "Grille de prix ou d’abonnements",
+    label: "Tarifs", description: "Grille de prix ou d'abonnements",
     icon: "💰", color: "#F97316", category: "commerce",
     defaultContent: { title: "Mes tarifs" },
     fields: [
@@ -907,7 +907,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   business_stats: {
-    label: "Chiffres de l’activité", description: "Quelques chiffres clés, que vous saisissez",
+    label: "Chiffres de l'activité", description: "Quelques chiffres clés, que vous saisissez",
     icon: "📈", color: "#F97316", category: "commerce",
     defaultContent: {},
     fields: [
@@ -1060,7 +1060,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
       { key: "count", label: "Nombre", type: "text", placeholder: "127" },
       { key: "label", label: "Libellé", type: "text", placeholder: "ventes" },
       { key: "period", label: "Période", type: "text", placeholder: "ce mois-ci" },
-      { key: "subtext", label: "Sous-texte", type: "text", placeholder: "Ex. : jusqu’à dimanche" },
+      { key: "subtext", label: "Sous-texte", type: "text", placeholder: "Ex. : jusqu'à dimanche" },
     ],
   },
   popular_products: {
@@ -1185,7 +1185,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   embed_block: {
-    label: "Contenu intégré", description: "Un formulaire ou un document d’un autre site (Typeform, Notion…)",
+    label: "Contenu intégré", description: "Un formulaire ou un document d'un autre site (Typeform, Notion…)",
     icon: "🔗", color: "#C9A84C", category: "layout",
     defaultContent: { height: "400", title: "Formulaire" },
     fields: [
@@ -1297,7 +1297,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   lineup: {
-    label: "Programmation", description: "Les artistes d’un festival ou d’un concert",
+    label: "Programmation", description: "Les artistes d'un festival ou d'un concert",
     icon: "🎸", color: "#EC4899", category: "event",
     defaultContent: { title: "Line-up" },
     fields: [
@@ -1448,7 +1448,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   album_block: {
-    label: "Album", description: "Mise en avant d’un album complet",
+    label: "Album", description: "Mise en avant d'un album complet",
     icon: "🎵", color: "#1DB954", category: "music",
     defaultContent: { cta_label: "Écouter l'album" },
     fields: [
@@ -1530,7 +1530,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   booking_request: {
-    label: "Demande de réservation", description: "Formulaire pour réserver l’artiste",
+    label: "Demande de réservation", description: "Formulaire pour réserver l'artiste",
     icon: "🎤", color: "#9146FF", category: "music",
     defaultContent: { title: "Réserver pour un événement", button_label: "Envoyer ma demande" },
     fields: [
@@ -1736,7 +1736,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   timeline: {
-    label: "Frise chronologique", description: "Étapes dans l’ordre du temps",
+    label: "Frise chronologique", description: "Étapes dans l'ordre du temps",
     icon: "📅", color: "#38BDF8", category: "info",
     defaultContent: { title: "Notre histoire", layout: "Verticale", e1_icon: "" },
     fields: [
@@ -2173,7 +2173,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
 
   // ── Nouveaux blocs Actions ────────────────────────────────────────────────
   call_button: {
-    label: "Appeler", description: "Un bouton qui lance l’appel",
+    label: "Appeler", description: "Un bouton qui lance l'appel",
     icon: "📞", color: "#39FF8F", category: "actions",
     defaultContent: { label: "Appeler maintenant", phone: "" },
     fields: [
