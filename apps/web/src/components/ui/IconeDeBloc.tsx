@@ -104,6 +104,7 @@ import {
   Save,
   Scale,
   Settings,
+  Share2,
   Shield,
   Shirt,
   ShoppingBag,
@@ -162,7 +163,7 @@ const ICONE_DU_GLYPHE: Record<string, LucideIcon> = {
   "✅": CircleCheck,
   "✉": Mail,
   "👤": User,
-  "📲": Smartphone,
+  "📲": Share2, // 📲 dit « réseaux » partout où il sert (bloc Réseaux sociaux, objectif Réseaux) : pas un téléphone
   "📸": Camera,
   "📶": Wifi,
   "🛍": ShoppingBag,
