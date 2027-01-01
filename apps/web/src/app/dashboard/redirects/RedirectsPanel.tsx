@@ -11,7 +11,7 @@ import { lireDe, listeDe } from "@/lib/lectureQuiSeSait"
 import { LectureRatee } from "@/components/ui/LectureRatee"
 import { useConfirm } from "@/components/ui/Confirm"
 import { Button } from "@/components/ui/Button"
-import { dateCourte, jourCourt } from "@/lib/dateDuMessage"
+import { dateCourte, leJour } from "@/lib/dateDuMessage"
 import {
   ArrowRight, Plus, Trash2, Pencil,
   Loader, AlertCircle, CheckCircle,
@@ -303,15 +303,19 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
           <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
             {redirects.map(r => {
               const typeCfg = TYPE_CFG[r.redirect_type]
+              // 1er janv. 2027 : une seule ligne de faits, séparés par des points,
+              // au lieu d'une pastille au-dessus de l'adresse et de trois fragments
+              // qui passaient chacun à la ligne au téléphone.
+              const faits = [
+                r.label,
+                typeCfg.label,
+                `${r.hit_count} ${r.hit_count > 1 ? "clics" : "clic"}`,
+                r.last_hit_at ? `dernier clic ${leJour(r.last_hit_at)}` : null,
+                `créée le ${dateCourte(r.created_at)}`,
+              ].filter(Boolean)
               return (
                 <div key={r.id} style={{ background:"var(--surface)", border:"1px solid var(--line)", borderRadius:12, padding:"14px 16px" }}>
                   <div className="ligne-actions" style={{ display:"flex", alignItems:"center", gap:12, flexWrap:"wrap" }}>
-
-                    {/* Badge type */}
-                    <span style={{ flexShrink:0, padding:"3px 9px", background:typeCfg.bg, border:`1px solid ${typeCfg.border}`, borderRadius:7, color:typeCfg.color, fontSize:11, fontWeight:700 }} title={`Code ${r.redirect_type}`}>
-                      {/* v923 : le mot, pas le code — l'aide plus bas dit « Définitive (301) / Temporaire (302) ». */}
-                      {r.redirect_type === 301 ? "Définitive" : "Temporaire"}
-                    </span>
 
                     {/* Source → Destination */}
                     <div className="ligne-actions__texte" style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column", gap:3, opacity:r.enabled ? 1 : 0.55 }}>
@@ -321,11 +325,6 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                       <span style={{ color:MUTED, fontSize:12.5, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", minWidth:0 }} title={r.to_url}>
                         vers {r.to_url.replace(/^https?:\/\//, "")}
                       </span>
-                    </div>
-
-                    {/* Stats */}
-                    <div style={{ display:"flex", alignItems:"center", gap:8, flexShrink:0 }}>
-                      <span style={{ color:MUTED, fontSize:11 }}>{r.hit_count} {r.hit_count > 1 ? "clics" : "clic"}</span>
                     </div>
 
                     {/* Actions */}
@@ -355,14 +354,11 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
 
                   {/* v1394 : la phrase qui n'était qu'une info-bulle (invisible au doigt) dit l'état. */}
                   {!r.enabled && <p style={{ color:MUTED, fontSize:12.5, lineHeight:1.5, margin:"8px 0 0" }}>{phraseDesactivation(r.redirect_type)}</p>}
-                  {/* Note + date */}
-                  {(r.label || r.last_hit_at) && (
-                    <div style={{ display:"flex", gap:16, marginTop:8, paddingTop:8, borderTop:"1px solid var(--line)", flexWrap:"wrap" }}>
-                      {r.label && <span style={{ color:MUTED, fontSize:11 }}>{r.label}</span>}
-                      {r.last_hit_at && <span style={{ color:MUTED, fontSize:11 }}>Dernier clic : {jourCourt(r.last_hit_at)}</span>}
-                      <span style={{ color:MUTED, fontSize:11 }}>Créée le {dateCourte(r.created_at)}</span>
-                    </div>
-                  )}
+                  {/* Le mot, pas le code : l'aide plus bas dit « Définitive » / « Temporaire ». */}
+                  <p style={{ color:MUTED, fontSize:12, lineHeight:1.5, margin:"10px 0 0", paddingTop:8, borderTop:"1px solid var(--line)" }} title={`Code ${r.redirect_type}`}>
+                    {/* Chaque fait tient d'un bloc : « le 2 déc. 2026 » ne se coupe plus en deux. */}
+                    {faits.map((f, i) => <span key={i}>{i > 0 && " · "}<span style={{ whiteSpace:"nowrap" }}>{typoFr(f)}</span></span>)}
+                  </p>
                 </div>
               )
             })}
