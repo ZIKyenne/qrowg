@@ -64,7 +64,7 @@ export function ListeDeLaBibliotheque({
             <div style={{ padding: "30px 14px", textAlign: "center" }}>
               <p style={{ margin: "0 0 8px", color: "var(--muted)" }}><Search size={20} aria-hidden="true" /></p>
               <p style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600, margin: "0 0 3px" }}>Aucun bloc trouvé</p>
-              <p style={{ color: MUTED, fontSize: 11, margin: "0 0 12px" }}>"{search}"</p>
+              <p style={{ color: MUTED, fontSize: 12, margin: "0 0 12px" }}>"{search}"</p>
               <Button onClick={() => setSearch("")} size="sm">Effacer</Button>
             </div>
           )
@@ -306,7 +306,7 @@ export function ListeDeLaBibliotheque({
                                   </button>
                                 ))}
                               </div>
-                              <p style={{ color: MUTED, fontSize: 11, margin: "6px 0 0" }}>Les liens de base sont pré-remplis : complétez-les avec votre nom d&apos;utilisateur.</p>
+                              <p style={{ color: MUTED, fontSize: 12, margin: "6px 0 0" }}>Les liens de base sont pré-remplis : complétez-les avec votre nom d&apos;utilisateur.</p>
                             </div>
                             <p style={subHeader}>Tous les réseaux</p>
                             {catBlocks.map(([type, def]) => blockBtn(type, def))}

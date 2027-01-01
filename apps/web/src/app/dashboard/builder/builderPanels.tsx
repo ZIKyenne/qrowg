@@ -222,7 +222,7 @@ Tiramisu;6,50€;Fait maison`
                   <button type="button" onClick={() => move(i, 1)} disabled={i === imgs.length - 1} title="Descendre" aria-label="Descendre" style={{ ...zoneDeTouche(), cursor: (i === imgs.length - 1) ? "default" : "pointer", color: (i === imgs.length - 1) ? "rgba(255,255,255,0.15)" : M }}><ChevronDown size={14} aria-hidden /></button>
                 </span>
                 <Vignette src={img} alt="" style={{ width: 44, height: 44, borderRadius: 8, objectFit: "cover", flexShrink: 0 }} />
-                <span style={{ flex: 1, color: M, fontSize: 11 }}>Image {i + 1}</span>
+                <span style={{ flex: 1, color: M, fontSize: 12 }}>Image {i + 1}</span>
                 <button type="button" onClick={() => replaceAt(i, "")} title="Retirer" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius: 6, width: 24, height: 24, cursor: "pointer", color: "var(--danger)", flexShrink: 0 }}><X size={16} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
               </div>
             ))}
@@ -311,7 +311,7 @@ Tiramisu;6,50€;Fait maison`
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
-          <label style={{ color: M, fontSize: 11, fontWeight: 500 }}>Couleur de la pastille</label>
+          <label style={{ color: M, fontSize: 12, fontWeight: 500 }}>Couleur de la pastille</label>
           <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
             {content.dot_color && <Button type="button" onClick={() => onChange("dot_color", "")} title="Couleur auto" variant="ghost" size="sm">Auto</Button>}
             <label style={{ width: 26, height: 26, borderRadius: 7, border: "1px solid rgba(255,255,255,0.15)", background: sc.color, cursor: "pointer", position: "relative", overflow: "hidden", flexShrink: 0 }}>
@@ -1461,8 +1461,8 @@ Tiramisu;6,50€;Fait maison`
               return (
                 <div key={key} style={{ marginBottom: 12 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 5 }}>
-                    <label style={{ color: "var(--ink)", fontSize: 11, fontWeight: 600, flex: 1 }}>{label}</label>
-                    <span style={{ fontSize: 11, color: MUTED }}>{hint}</span>
+                    <label style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600, flex: 1 }}>{label}</label>
+                    <span style={{ fontSize: 12, color: MUTED }}>{hint}</span>
                     {/* Badge contraste */}
                     {(key === "text" || key === "muted") && (
                       <span style={{ background: wcag==="AAA" ? "color-mix(in srgb, var(--success) 15%, transparent)" : wcag==="AA" ? "color-mix(in srgb, var(--warning) 15%, transparent)" : "color-mix(in srgb, var(--danger) 15%, transparent)", border: `1px solid ${wcag==="AAA" ? "color-mix(in srgb, var(--success) 30%, transparent)" : wcag==="AA" ? "color-mix(in srgb, var(--warning) 30%, transparent)" : "color-mix(in srgb, var(--danger) 30%, transparent)"}`, borderRadius: 6, padding: "1px 6px", fontSize: 11, fontWeight: 700, color: wcag==="AAA" ? "var(--success)" : wcag==="AA" ? "var(--warning)" : "var(--danger)" }}>
@@ -1760,7 +1760,7 @@ Tiramisu;6,50€;Fait maison`
                       <div key={key} style={{ display: "flex", gap: 7, alignItems: "center" }}>
                         <input type="color" aria-label={label} value={(theme as any)[key]||def} onChange={e => onThemeChange({...theme, [key]: e.target.value} as any)}
                           style={{ width: 34, height: 32, border: "none", borderRadius: 6, cursor: "pointer", padding: 0 }} />
-                        <span style={{ color: MUTED, fontSize: 11 }}>{label}</span>
+                        <span style={{ color: MUTED, fontSize: 12 }}>{label}</span>
                       </div>
                     ))}
                     <div>
@@ -1792,7 +1792,7 @@ Tiramisu;6,50€;Fait maison`
                     </div>
                     <div style={{ display: "flex", gap: 7, alignItems: "center" }}>
                       <input type="color" aria-label="Opacité" value={(theme as any).pattern_color||"#C9A84C"} onChange={e => onThemeChange({...theme, pattern_color: e.target.value} as any)} style={{ width: 34, height: 32, border: "none", borderRadius: 6, cursor: "pointer", padding: 0 }} />
-                      <span style={{ color: MUTED, fontSize: 11 }}>Couleur du motif</span>
+                      <span style={{ color: MUTED, fontSize: 12 }}>Couleur du motif</span>
                     </div>
                     <div style={{ height: 50, borderRadius: 8, background: theme.bg, backgroundImage: getPatternCSS(patternType, (theme as any).pattern_color||"#C9A84C", (theme as any).pattern_size||20, ((theme as any).pattern_opacity ?? 0.15)), backgroundSize: `${(theme as any).pattern_size||20}px ${(theme as any).pattern_size||20}px`, border: "1px solid rgba(255,255,255,0.08)" }} />
                   </div>
@@ -1817,7 +1817,7 @@ Tiramisu;6,50€;Fait maison`
                     {/* OU lien URL */}
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                       <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.1)" }} />
-                      <span style={{ color: MUTED, fontSize: 11 }}>ou lien</span>
+                      <span style={{ color: MUTED, fontSize: 12 }}>ou lien</span>
                       <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.1)" }} />
                     </div>
                     <input type="url" aria-label="Adresse de l'image de fond" inputMode="url" autoCapitalize="off" value={(theme as any).bgImage?.startsWith("data:") ? "" : (theme as any).bgImage||""} onChange={e => onThemeChange({...theme, bgImage: e.target.value} as any)}
@@ -1896,7 +1896,7 @@ Tiramisu;6,50€;Fait maison`
                     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                       <div style={{ display: "flex", gap: 7, alignItems: "center" }}>
                         <input type="color" aria-label="Couleur de la lueur" value={(theme as any).glow_color||G} onChange={e => onThemeChange({...theme, glow_color: e.target.value} as any)} style={{ width: 34, height: 32, border: "none", borderRadius: 6, cursor: "pointer", padding: 0 }} />
-                        <span style={{ color: MUTED, fontSize: 11 }}>Couleur</span>
+                        <span style={{ color: MUTED, fontSize: 12 }}>Couleur</span>
                       </div>
                       <div>
                         <Reglage nom={<>Intensité : {(theme as any).glow_intensity||30}&nbsp;%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Intensité" min="5" max="100" value={(theme as any).glow_intensity||30} onChange={e => onThemeChange({...theme, glow_intensity: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
@@ -1938,7 +1938,7 @@ Tiramisu;6,50€;Fait maison`
                         <input type="color" aria-label="Couleur du voile" value={(theme as any).overlay_color||"#000000"}
                           onChange={e => onThemeChange({...theme, overlay_color: e.target.value} as any)}
                           style={{ width: 34, height: 32, border: "none", borderRadius: 6, cursor: "pointer", padding: 0 }} />
-                        <span style={{ color: MUTED, fontSize: 11 }}>Couleur du voile</span>
+                        <span style={{ color: MUTED, fontSize: 12 }}>Couleur du voile</span>
                       </div>
                       <div>
                         <Reglage nom={<>Opacité : {(theme as any).overlay_opacity||30}&nbsp;%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Opacité" min="1" max="90" value={(theme as any).overlay_opacity||30}

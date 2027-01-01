@@ -93,7 +93,7 @@ export function ReglagesDuBloc({
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0 0 10px" }}>
             <p style={secTitle}>Modèles d&apos;apparence</p>
             {active && <button onClick={() => STYLE_COPY_KEYS.forEach(k => set(k, ""))} title="Réinitialiser l'apparence de ce bloc"
-              style={{ background: "none", border: "none", color: MUTED, fontSize: 11, cursor: "pointer", textDecoration: "underline" }}>Réinitialiser</button>}
+              style={{ background: "none", border: "none", color: MUTED, fontSize: 12, cursor: "pointer", textDecoration: "underline" }}>Réinitialiser</button>}
           </div>
           {/* Copier / coller le style entre blocs */}
           <div style={{ display: "flex", gap: 6, marginBottom: 12 }}>
@@ -183,7 +183,7 @@ export function ReglagesDuBloc({
               <span style={{ minWidth: 42, textAlign: "right", color: "var(--ink)", fontSize: 12, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{Number(bc.__text_scale) || 100}%</span>
             </div>
             {(Number(bc.__text_scale) || 100) !== 100 && (
-              <button onClick={() => set("__text_scale", "")} style={{ marginTop: 5, background: "none", border: "none", color: MUTED, fontSize: 11, cursor: "pointer", textDecoration: "underline", padding: 0 }}>Réinitialiser</button>
+              <button onClick={() => set("__text_scale", "")} style={{ marginTop: 5, background: "none", border: "none", color: MUTED, fontSize: 12, cursor: "pointer", textDecoration: "underline", padding: 0 }}>Réinitialiser</button>
             )}
           </div>
         </div>
@@ -197,7 +197,7 @@ export function ReglagesDuBloc({
           {bc.__anim && bc.__anim !== "Aucune" && sel("__anim_speed", "Vitesse d'apparition", BLOCK_ANIM_SPEED_OPTIONS, "Normal")}
           {sel("__hover", "Au survol", BLOCK_HOVER_OPTIONS, "Aucun")}
           {sel("__loop", "En boucle (emphase)", BLOCK_LOOP_OPTIONS, "Aucune")}
-          <p style={{ color: MUTED, fontSize: 11, margin: "-2px 0 0" }}>L&apos;apparition se déclenche quand le bloc entre à l&apos;écran (visible sur la page publiée).</p>
+          <p style={{ color: MUTED, fontSize: 12, margin: "-2px 0 0" }}>L&apos;apparition se déclenche quand le bloc entre à l&apos;écran (visible sur la page publiée).</p>
           <p style={{ ...secTitle, marginTop: 8 }}>Lumière et matière</p>
           {toggle("__glow", "Halo lumineux", <Sun size={12} />)}
           {toggle("__glass", "Effet verre (flou)", <Layers size={12} />)}
@@ -231,13 +231,13 @@ export function ReglagesDuBloc({
               )
             })}
             {(bc.hide_mobile === "yes" || bc.hide_desktop === "yes") && (
-              <p style={{ color: "var(--warning)", fontSize: 11, margin: "4px 0 0" }}>Ce bloc est masqué sur {bc.hide_mobile === "yes" ? "mobile" : ""}{bc.hide_mobile === "yes" && bc.hide_desktop === "yes" ? " et " : ""}{bc.hide_desktop === "yes" ? "ordinateur" : ""} (page publiée).</p>
+              <p style={{ color: "var(--warning)", fontSize: 12, margin: "4px 0 0" }}>Ce bloc est masqué sur {bc.hide_mobile === "yes" ? "mobile" : ""}{bc.hide_mobile === "yes" && bc.hide_desktop === "yes" ? " et " : ""}{bc.hide_desktop === "yes" ? "ordinateur" : ""} (page publiée).</p>
             )}
           </div>
           <div>
             <p style={secTitle}>Nom interne</p>
             <input type="text" value={bc.__name || ""} onChange={e => set("__name", e.target.value)} placeholder="Ex. : Section horaires (privé)" aria-label="Nom interne du bloc" style={{ ...selStyle, cursor: "text" }} />
-            <p style={{ color: MUTED, fontSize: 11, margin: "4px 0 0" }}>Aide-mémoire visible uniquement par vous.</p>
+            <p style={{ color: MUTED, fontSize: 12, margin: "4px 0 0" }}>Aide-mémoire visible uniquement par vous.</p>
           </div>
           <div>
             <p style={secTitle}>Actions</p>
