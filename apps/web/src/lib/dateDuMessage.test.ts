@@ -19,3 +19,17 @@ describe("dateDuMessage — le jour dit comme au comptoir", () => {
     expect(dateDuMessage("2026-12-28T17:00:00Z", { maintenant, annee: false })).toMatch(/^28 déc\. à /)
   })
 })
+
+import { dateCourte, jourCourt } from "./dateDuMessage"
+
+describe("dateCourte / jourCourt", () => {
+  it("l'année n'apparaît que pour une autre année", () => {
+    expect(dateCourte("2027-03-02T10:00:00Z", new Date("2027-05-01T10:00:00Z"))).toBe("2 mars")
+    expect(dateCourte("2026-11-02T10:00:00Z", maintenant)).toBe("2 nov. 2026")
+  })
+  it("aujourd'hui, hier, puis la date", () => {
+    expect(jourCourt("2027-01-01T09:00:00Z", maintenant)).toBe("aujourd'hui")
+    expect(jourCourt("2026-12-31T09:00:00Z", maintenant)).toBe("hier")
+    expect(jourCourt("2026-12-02T09:00:00Z", maintenant)).toBe("2 déc. 2026")
+  })
+})

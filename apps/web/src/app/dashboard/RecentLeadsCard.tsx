@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/client"
 import { Inbox, ArrowRight } from "lucide-react"
-import { dateLisible } from "@/lib/jourDuCommerce"
+import { dateCourte } from "@/lib/dateDuMessage"
 
 const MUTED = "var(--muted)"
 
@@ -22,7 +22,7 @@ function ago(iso: string) {
   if (s < 86400) return `il y a ${Math.floor(s / 3600)} h`
   const d = Math.floor(s / 86400)
   if (d < 30) return `il y a ${d} j`
-  return dateLisible(iso, { day: "2-digit", month: "short" })
+  return dateCourte(iso)
 }
 
 /** `place` : « haut » ne s'affiche que s'il y a du non lu (en tête de l'accueil), « bas » seulement sinon. */

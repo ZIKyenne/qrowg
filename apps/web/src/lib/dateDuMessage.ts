@@ -24,3 +24,18 @@ export function dateDuMessage(iso: string, { maintenant = new Date(), annee = tr
     : { day: "numeric", month: "short" }
   return `${dateLisible(d, options)} à ${heureFr(d)}`
 }
+
+/** « 2 nov. », ou « 2 nov. 2026 » quand ce n'est pas l'année en cours : après le
+ *  1er janvier, « Créée le 3 oct. » ne disait plus de quelle année. */
+export function dateCourte(iso: string, maintenant = new Date()): string {
+  const memeAnnee = dateLisible(iso, { year: "numeric" }) === dateLisible(maintenant, { year: "numeric" })
+  return dateLisible(iso, memeAnnee ? { day: "numeric", month: "short" } : { day: "numeric", month: "short", year: "numeric" })
+}
+
+/** « aujourd'hui », « hier », sinon `dateCourte` : pour « Dernier clic : … ». */
+export function jourCourt(iso: string, maintenant = new Date()): string {
+  const jour = dateLisible(iso, JOUR)
+  if (jour === dateLisible(maintenant, JOUR)) return "aujourd'hui"
+  if (jour === dateLisible(new Date(maintenant.getTime() - 86_400_000), JOUR)) return "hier"
+  return dateCourte(iso, maintenant)
+}

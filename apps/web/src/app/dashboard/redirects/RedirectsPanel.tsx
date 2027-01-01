@@ -11,7 +11,7 @@ import { lireDe, listeDe } from "@/lib/lectureQuiSeSait"
 import { LectureRatee } from "@/components/ui/LectureRatee"
 import { useConfirm } from "@/components/ui/Confirm"
 import { Button } from "@/components/ui/Button"
-import { dateLisible } from "@/lib/jourDuCommerce"
+import { dateCourte, jourCourt } from "@/lib/dateDuMessage"
 import {
   ArrowRight, Plus, Trash2, Pencil,
   Loader, AlertCircle, CheckCircle,
@@ -169,10 +169,6 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
     } finally {
       setDeleting(null)
     }
-  }
-
-  function formatDate(iso: string) {
-    return dateLisible(iso, { day:"numeric", month:"short" })
   }
 
   const active   = redirects.filter(r => r.enabled).length
@@ -363,8 +359,8 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                   {(r.label || r.last_hit_at) && (
                     <div style={{ display:"flex", gap:16, marginTop:8, paddingTop:8, borderTop:"1px solid var(--line)", flexWrap:"wrap" }}>
                       {r.label && <span style={{ color:MUTED, fontSize:11 }}>{r.label}</span>}
-                      {r.last_hit_at && <span style={{ color:MUTED, fontSize:11 }}>Dernier clic : {formatDate(r.last_hit_at)}</span>}
-                      <span style={{ color:MUTED, fontSize:11 }}>Créée le {formatDate(r.created_at)}</span>
+                      {r.last_hit_at && <span style={{ color:MUTED, fontSize:11 }}>Dernier clic : {jourCourt(r.last_hit_at)}</span>}
+                      <span style={{ color:MUTED, fontSize:11 }}>Créée le {dateCourte(r.created_at)}</span>
                     </div>
                   )}
                 </div>
