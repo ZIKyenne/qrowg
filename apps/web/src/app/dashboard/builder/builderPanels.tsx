@@ -163,7 +163,7 @@ Tiramisu;6,50€;Fait maison`
         </button>
         {open && (
           <div style={{ padding: "0 12px 12px", display: "flex", flexDirection: "column", gap: 8 }}>
-            <p style={{ color: MUTED, fontSize: 11, margin: 0, lineHeight: 1.5 }}>
+            <p style={{ color: MUTED, fontSize: 12, margin: 0, lineHeight: 1.5 }}>
               Copiez vos plats depuis Excel, Google Sheets ou Numbers et collez-les ci-dessous. Une ligne
               par plat, colonnes dans l'ordre : <b>Nom</b>, <b>Prix</b>, <b>Description</b>{carte && <>, <b>Catégorie</b></>}. Idéal pour les gros menus.
               {carte && " Les produits s'ajoutent à la suite ; ajoutez ensuite photos et badges."}
@@ -203,17 +203,17 @@ Tiramisu;6,50€;Fait maison`
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 13 }}>
         <div>
-          <Reglage nom="Titre (optionnel)" style={{ color: M, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} value={block.content.title || ""} placeholder={isCarousel ? "Mes photos" : "Ma galerie"} onChange={e => onChange("title", e.target.value)} style={inputStyle} />}</Reglage>
+          <Reglage nom="Titre (optionnel)" style={{ color: M, fontSize: 12, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} value={block.content.title || ""} placeholder={isCarousel ? "Mes photos" : "Ma galerie"} onChange={e => onChange("title", e.target.value)} style={inputStyle} />}</Reglage>
         </div>
         {isCarousel ? (
-          <div><label style={{ color: M, fontSize: 11, display: "block", marginBottom: 6, fontWeight: 500 }}>Défilement automatique</label><Seg k="auto_play" val={block.content.auto_play || "no"} opts={[{ k: "no", l: "Non" }, { k: "yes", l: "Oui" }]} /></div>
+          <div><label style={{ color: M, fontSize: 12, display: "block", marginBottom: 6, fontWeight: 500 }}>Défilement automatique</label><Seg k="auto_play" val={block.content.auto_play || "no"} opts={[{ k: "no", l: "Non" }, { k: "yes", l: "Oui" }]} /></div>
         ) : (<>
-          <div><label style={{ color: M, fontSize: 11, display: "block", marginBottom: 6, fontWeight: 500 }}>Affichage</label><Seg k="layout" val={block.content.layout || "grid"} opts={[{ k: "grid", l: "Grille" }, { k: "masonry", l: "Mosaïque" }, { k: "compact", l: "Compact" }]} /></div>
-          <div><label style={{ color: M, fontSize: 11, display: "block", marginBottom: 6, fontWeight: 500 }}>Colonnes (ordinateur)</label><Seg k="columns" val={block.content.columns || "3"} opts={[{ k: "2", l: "2" }, { k: "3", l: "3" }, { k: "4", l: "4" }]} /></div>
-          <div><label style={{ color: M, fontSize: 11, display: "block", marginBottom: 6, fontWeight: 500 }}>Colonnes (mobile)</label><Seg k="columns_mobile" val={block.content.columns_mobile || "2"} opts={[{ k: "1", l: "1" }, { k: "2", l: "2" }, { k: "3", l: "3" }]} /></div>
+          <div><label style={{ color: M, fontSize: 12, display: "block", marginBottom: 6, fontWeight: 500 }}>Affichage</label><Seg k="layout" val={block.content.layout || "grid"} opts={[{ k: "grid", l: "Grille" }, { k: "masonry", l: "Mosaïque" }, { k: "compact", l: "Compact" }]} /></div>
+          <div><label style={{ color: M, fontSize: 12, display: "block", marginBottom: 6, fontWeight: 500 }}>Colonnes (ordinateur)</label><Seg k="columns" val={block.content.columns || "3"} opts={[{ k: "2", l: "2" }, { k: "3", l: "3" }, { k: "4", l: "4" }]} /></div>
+          <div><label style={{ color: M, fontSize: 12, display: "block", marginBottom: 6, fontWeight: 500 }}>Colonnes (mobile)</label><Seg k="columns_mobile" val={block.content.columns_mobile || "2"} opts={[{ k: "1", l: "1" }, { k: "2", l: "2" }, { k: "3", l: "3" }]} /></div>
         </>)}
         <div>
-          <label style={{ color: M, fontSize: 11, display: "flex", justifyContent: "space-between", marginBottom: 6, fontWeight: 500 }}><span>Images</span><span>{imgs.length}/{MAX}</span></label>
+          <label style={{ color: M, fontSize: 12, display: "flex", justifyContent: "space-between", marginBottom: 6, fontWeight: 500 }}><span>Images</span><span>{imgs.length}/{MAX}</span></label>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {imgs.map((img, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -253,11 +253,11 @@ Tiramisu;6,50€;Fait maison`
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 13 }}>
         <div>
-          <Reglage nom="Titre (optionnel)" style={{ color: M, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} value={content.title || ""} placeholder="Mes compétences" onChange={e => onChange("title", e.target.value)} style={inputStyle} />}</Reglage>
+          <Reglage nom="Titre (optionnel)" style={{ color: M, fontSize: 12, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} value={content.title || ""} placeholder="Mes compétences" onChange={e => onChange("title", e.target.value)} style={inputStyle} />}</Reglage>
         </div>
         <div>
-          <label style={{ color: M, fontSize: 11, display: "flex", justifyContent: "space-between", marginBottom: 6, fontWeight: 500 }}><span>Compétences</span><span style={{ color: M, fontSize: 11 }}>{tags.length}</span></label>
-          {tags.length === 0 && <p style={{ color: M, fontSize: 11, margin: "0 0 8px", fontStyle: "italic" }}>Aucune compétence. Ajoutez-en ci-dessous ou via un modèle.</p>}
+          <label style={{ color: M, fontSize: 12, display: "flex", justifyContent: "space-between", marginBottom: 6, fontWeight: 500 }}><span>Compétences</span><span style={{ color: M, fontSize: 11 }}>{tags.length}</span></label>
+          {tags.length === 0 && <p style={{ color: M, fontSize: 12, margin: "0 0 8px", fontStyle: "italic" }}>Aucune compétence. Ajoutez-en ci-dessous ou via un modèle.</p>}
           <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
             {tags.map((t, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "6px 8px" }}>
@@ -276,7 +276,7 @@ Tiramisu;6,50€;Fait maison`
           </div>
         </div>
         <div>
-          <label style={{ color: M, fontSize: 11, display: "block", marginBottom: 6, fontWeight: 500 }}>Modèles rapides (ajoute les compétences)</label>
+          <label style={{ color: M, fontSize: 12, display: "block", marginBottom: 6, fontWeight: 500 }}>Modèles rapides (ajoute les compétences)</label>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
             {PRESETS.map(p => (
               <Button key={p.label} type="button" onClick={() => commit([...tags, ...p.tags.filter(t => !tags.some(x => x.toLowerCase() === t.toLowerCase()))])} size="sm">+ {p.label}</Button>
@@ -296,7 +296,7 @@ Tiramisu;6,50€;Fait maison`
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 13 }}>
         <div>
-          <label style={{ color: M, fontSize: 11, display: "block", marginBottom: 7, fontWeight: 500 }}>Statut</label>
+          <label style={{ color: M, fontSize: 12, display: "block", marginBottom: 7, fontWeight: 500 }}>Statut</label>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
             {AVAILABILITY_STATUSES.map(st => {
               const on = cur === st.key
@@ -320,16 +320,16 @@ Tiramisu;6,50€;Fait maison`
           </div>
         </div>
         <div>
-          <Reglage nom="Message" style={{ color: M, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} value={content.message || ""} placeholder="Ouvert aux nouvelles missions" onChange={e => onChange("message", e.target.value)} style={inputStyle} />}</Reglage>
+          <Reglage nom="Message" style={{ color: M, fontSize: 12, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} value={content.message || ""} placeholder="Ouvert aux nouvelles missions" onChange={e => onChange("message", e.target.value)} style={inputStyle} />}</Reglage>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginTop: 6 }}>
             {msgSuggestions.map(m => <Button key={m} type="button" onClick={() => onChange("message", m)} size="sm">{m}</Button>)}
           </div>
         </div>
         <div>
-          <Reglage nom="Disponible à partir de (optionnel)" style={{ color: M, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} value={content.available_from || ""} placeholder="Dès le 1er mars" onChange={e => onChange("available_from", e.target.value)} style={inputStyle} />}</Reglage>
+          <Reglage nom="Disponible à partir de (optionnel)" style={{ color: M, fontSize: 12, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} value={content.available_from || ""} placeholder="Dès le 1er mars" onChange={e => onChange("available_from", e.target.value)} style={inputStyle} />}</Reglage>
         </div>
         <div>
-          <Reglage nom="Bouton (optionnel)" style={{ color: M, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} value={content.cta_label || ""} placeholder="Prendre contact" onChange={e => onChange("cta_label", e.target.value)} style={{ ...inputStyle, marginBottom: 6 }} />}</Reglage>
+          <Reglage nom="Bouton (optionnel)" style={{ color: M, fontSize: 12, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} value={content.cta_label || ""} placeholder="Prendre contact" onChange={e => onChange("cta_label", e.target.value)} style={{ ...inputStyle, marginBottom: 6 }} />}</Reglage>
           <input aria-label="Adresse du bouton" value={content.cta_url || ""} placeholder="https://calendly.com/…" onChange={e => onChange("cta_url", e.target.value)} style={inputStyle} />
         </div>
       </div>
@@ -425,7 +425,7 @@ Tiramisu;6,50€;Fait maison`
     const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "9px 11px", minHeight: 44, color: "var(--ink)", fontSize: 12, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif" }
     const foc = (on: boolean) => (e: React.FocusEvent<HTMLInputElement>) => { e.target.style.borderColor = on ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "var(--line-strong)" }
     const iconBtn = (disabled: boolean): React.CSSProperties => ({ width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.03)", color: disabled ? "rgba(255,255,255,0.2)" : "var(--ink)", cursor: disabled ? "default" : "pointer", flexShrink: 0 })
-    const lbl: React.CSSProperties = { color: MUTED, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 500 }
+    const lbl: React.CSSProperties = { color: MUTED, fontSize: 12, display: "block", marginBottom: 5, fontWeight: 500 }
     const deleteItem = (idx: number) => {
       for (let j = idx; j < count; j++) writeItem(j, item(j + 1))
       writeItem(count, {})
@@ -568,9 +568,9 @@ Tiramisu;6,50€;Fait maison`
       const c = block.content as Record<string, any>
       return (
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <Reglage nom="Titre" style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} className="ui-input" value={c.title || ""} placeholder="Équipements" onChange={e => onChange("title", e.target.value)} />}</Reglage>
+          <Reglage nom="Titre" style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} className="ui-input" value={c.title || ""} placeholder="Équipements" onChange={e => onChange("title", e.target.value)} />}</Reglage>
           <EquipementsAcocher block={block} onChange={onChange} />
-          <Reglage nom="Autres équipements (un par ligne)" style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <textarea id={id} className="ui-textarea" rows={3} value={c.autres || ""} placeholder="Vélos à disposition" onChange={e => onChange("autres", e.target.value)} />}</Reglage>
+          <Reglage nom="Autres équipements (un par ligne)" style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <textarea id={id} className="ui-textarea" rows={3} value={c.autres || ""} placeholder="Vélos à disposition" onChange={e => onChange("autres", e.target.value)} />}</Reglage>
         </div>
       )
     }
@@ -714,7 +714,7 @@ Tiramisu;6,50€;Fait maison`
       return (
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div style={{ border: "1px solid var(--line-strong)", borderRadius: 12, background: "var(--surface-2)", padding: 12, display: "flex", flexDirection: "column", gap: 8 }}>
-            <p style={{ color: MUTED, fontSize: 11, margin: 0, lineHeight: 1.5 }}>
+            <p style={{ color: MUTED, fontSize: 12, margin: 0, lineHeight: 1.5 }}>
               Une <b>section = un onglet</b>. Collez les produits d'une section (depuis un tableur ou ChatGPT),
               un par ligne : <b>Nom;Prix;Description</b>. Idéal pour les gros menus (150+ produits).
             </p>
@@ -1137,7 +1137,7 @@ Tiramisu;6,50€;Fait maison`
                   placeholder={field.placeholder} style={inputStyle}
                   onFocus={e => e.target.style.borderColor = "color-mix(in srgb, var(--ink) 45%, transparent)"}
                   onBlur={e => e.target.style.borderColor = "var(--line-strong)"} />}
-            {field.hint && field.type !== "image" && field.type !== "file" && <p style={{ color: MUTED, fontSize: 11, margin: "3px 0 0", lineHeight: 1.4 }}>{field.hint}</p>}
+            {field.hint && field.type !== "image" && field.type !== "file" && <p style={{ color: MUTED, fontSize: 12, margin: "3px 0 0", lineHeight: 1.4 }}>{field.hint}</p>}
             {/* Ce que la règle de publication dira de cette saisie (lot v141).
                 Le verdict vient de `destinationUtile`, `adresseEmailValide` et
                 `lienTelephone` — les trois règles qui décident vraiment — et
@@ -1963,7 +1963,7 @@ Tiramisu;6,50€;Fait maison`
                       <Reglage nom={<>Intensité : {(theme as any).blur_amount||4}&nbsp;px</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Intensité" min="1" max="20" value={(theme as any).blur_amount||4}
                         onChange={e => onThemeChange({...theme, blur_amount: parseInt(e.target.value)} as any)}
                         style={{ width: "100%", accentColor: G }} />}</Reglage>
-                      <p style={{ color: MUTED, fontSize: 11, margin: "5px 0 0" }}>S&apos;applique au fond : les blocs restent nets</p>
+                      <p style={{ color: MUTED, fontSize: 12, margin: "5px 0 0" }}>S&apos;applique au fond : les blocs restent nets</p>
                     </div>
                   )}
                 </div>
@@ -2081,7 +2081,7 @@ Tiramisu;6,50€;Fait maison`
           const hasStyle = Object.keys(bs).length > 0
           return (
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-              <p style={{ color: MUTED, fontSize: 11, margin: 0, lineHeight: 1.5 }}>
+              <p style={{ color: MUTED, fontSize: 12, margin: 0, lineHeight: 1.5 }}>
                 Un style appliqué à <strong style={{ color: "var(--ink)" }}>tous les blocs</strong> d&apos;un coup. Chaque bloc peut le surcharger dans son onglet <strong style={{ color: "var(--ink)" }}>Style</strong>.
               </p>
               {rows.map(r => (
