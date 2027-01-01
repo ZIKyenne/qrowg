@@ -1535,7 +1535,7 @@ Tiramisu;6,50€;Fait maison`
                     <button key={f} onClick={() => onThemeChange({...theme, [key]: f})}
                       style={{ padding: "9px 12px", background: (theme as any)[key]===f ? `color-mix(in srgb, ${G} 7%, transparent)` : "rgba(255,255,255,0.03)", border: `1px solid ${(theme as any)[key]===f ? `color-mix(in srgb, ${G} 19%, transparent)` : "rgba(255,255,255,0.06)"}`, borderRadius: 8, color: (theme as any)[key]===f ? G : "var(--ink)", fontSize: 14, cursor: "pointer", textAlign: "left", fontFamily: f, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                       {f}
-                      {(theme as any)[key]===f && <Check size={11} color={G} />}
+                      {(theme as any)[key]===f && <Check size={11} color="var(--ink)" />}
                     </button>
                   ))}
                 </div>
@@ -1665,7 +1665,7 @@ Tiramisu;6,50€;Fait maison`
                       ].map((g, i) => (
                         <button key={i} onClick={() => onThemeChange({...theme, bgGradient: g, bgMode: "gradient"} as any)}
                           style={{ height: 32, background: g, border: `2px solid ${theme.bgGradient===g ? G : "rgba(255,255,255,0.08)"}`, borderRadius: 8, cursor: "pointer", position: "relative" }}>
-                          {theme.bgGradient===g && <Check size={11} color={G} style={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)" }} />}
+                          {theme.bgGradient===g && <Check size={11} color="var(--ink)" style={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)" }} />}
                         </button>
                       ))}
                     </div>
@@ -2001,7 +2001,7 @@ Tiramisu;6,50€;Fait maison`
                       <p style={{ color: animation===id ? G : "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 2px" }}>{label}</p>
                       <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>{desc}</p>
                     </div>
-                    {animation===id && <Check size={13} color={G} style={{ flexShrink: 0 }} />}
+                    {animation===id && <Check size={13} color="var(--ink)" style={{ flexShrink: 0 }} />}
                   </button>
                 ))}
                 {animation==="gradient-flow" && (

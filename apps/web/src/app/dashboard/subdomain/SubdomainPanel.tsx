@@ -147,7 +147,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
   const statusIndicator = () => {
     if (status === "checking") return <Loader size={14} color={MUTED} style={{ animation:"mo-spin 0.7s linear infinite" }}/>
     if (status === "available") return <CheckCircle size={14} color="var(--success)"/>
-    if (status === "own")       return <CheckCircle size={14} color={G}/>
+    if (status === "own")       return <CheckCircle size={14} color="var(--success)"/>
     if (status === "taken" || status === "invalid") return <X size={14} color="var(--danger)"/>
     return null
   }
