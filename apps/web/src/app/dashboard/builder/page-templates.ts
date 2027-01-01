@@ -665,7 +665,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     desc: "Le jour J, programme, RSVP, plan, liste",
     theme: T.rose,
     blocks: [
-      { type: "profile", content: { name: "Julie & Marc", tagline: "Se marient le 12 juin 2027", badge: "Réservez la date" } },
+      { type: "profile", content: { name: "Julie & Marc", tagline: "Se marient le 12 juin", badge: "Réservez la date" } },
       { type: "countdown", content: { title: "Jour J dans", target: "2027-06-12T15:00", subtitle: "On a hâte de vous voir !" } },
       { type: "timeline", content: { title: "Le programme", layout: "Verticale", e1_icon: "", e1_date: "15h", e1_title: "Cérémonie", e2_icon: "", e2_date: "17h", e2_title: "Cocktail", e3_icon: "", e3_date: "20h", e3_title: "Dîner", e4_icon: "", e4_date: "23h", e4_title: "Soirée dansante" } },
       { type: "rsvp", content: { title: "Confirmez votre présence" } },
