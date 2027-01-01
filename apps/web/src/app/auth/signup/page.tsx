@@ -77,7 +77,7 @@ export default async function SignupPage({
 
         <p style={{ textAlign: 'center', marginTop: 22, fontSize: 15, color: '#C9C3B6' }}>
           {typoFr("Déjà un compte ?")}{' '}
-          <a href={loginHref} style={{ color: '#C9A84C', textDecoration: 'none', fontWeight: 700 }}>Se connecter</a>
+          <a href={loginHref} style={{ color: 'var(--ink)', textDecoration: 'none', fontWeight: 700 }}>Se connecter</a>
         </p>
       </main>
     </div>
