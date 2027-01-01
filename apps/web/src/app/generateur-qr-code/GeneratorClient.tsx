@@ -310,7 +310,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             <input value={vcPhone} onChange={e => setVcPhone(e.target.value)} inputMode="tel" type="tel" placeholder="Téléphone (optionnel)" aria-label="Téléphone" style={{ ...field, marginBottom: 10 }} />
             <input value={vcEmail} onChange={e => setVcEmail(e.target.value)} inputMode="email" type="email" placeholder="E-mail (optionnel)" aria-label="E-mail" style={{ ...field, marginBottom: 10 }} />
             <input value={vcUrl} onChange={e => setVcUrl(e.target.value)} inputMode="url" placeholder="Site web (optionnel)" aria-label="Site web" style={field} />
-            <p style={{ color: MUT, fontSize: 11, margin: "8px 2px 0", lineHeight: 1.4 }}>Au scan, le téléphone propose d'enregistrer le contact. Au moins un prénom ou un nom est requis.</p>
+            <p style={{ color: MUT, fontSize: 12, margin: "8px 2px 0", lineHeight: 1.4 }}>Au scan, le téléphone propose d'enregistrer le contact. Au moins un prénom ou un nom est requis.</p>
           </>)}
         </div>
 
@@ -424,7 +424,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
               Il pointera toujours vers ce que vous venez d&apos;encoder. Si le contenu peut changer (un menu, des horaires, une promo), donnez-lui plutôt une page modifiable&nbsp;: le QR ne bouge plus, la page, si.
             </p>
             <ButtonLink href={creerUrl(null, null, qrType === "link" ? data : null)} variant="secondary" size="sm">Composer ma page</ButtonLink>
-            <p style={{ color: "var(--texte-discret)", fontSize: 11, margin: "8px 0 0", lineHeight: 1.4 }}>
+            <p style={{ color: "var(--texte-discret)", fontSize: 12, margin: "8px 0 0", lineHeight: 1.4 }}>
               {qrType === "link" ? "Votre lien y sera déjà. " : ""}Sans compte, sans carte&nbsp;: il n&apos;est demandé qu&apos;au moment de publier.
             </p>
           </div>

@@ -57,7 +57,7 @@ export function TemplateComposer({ initialStructureKey, initialStyleKey = "gold"
   )
 
   const sel = (label: string, value: string, onChange: (v: string) => void, opts: { key: string; label: string }[], testid: string) => (
-    <label style={{ display: "flex", flexDirection: "column", gap: 3, fontSize: 11, color: MUTED }}>
+    <label style={{ display: "flex", flexDirection: "column", gap: 3, fontSize: 12, color: MUTED }}>
       {label}
       <select data-testid={testid} value={value} onChange={e => onChange(e.target.value)}
         className="ui-select ui-select--compact ui-select--ajuste" style={{ minWidth: 150 }}>

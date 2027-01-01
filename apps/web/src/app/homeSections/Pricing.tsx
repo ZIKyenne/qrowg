@@ -234,7 +234,7 @@ export function PricingSection() {
                 {/* La ligne de note réserve sa place sur toutes les cartes : sans elle, le
                     bouton de la carte gratuite (seule à en avoir une) montait plus haut que les autres. */}
                 <p aria-hidden={plan.note ? undefined : true} style={{
-                  color:"var(--texte-discret)", fontSize:11,
+                  color:"var(--texte-discret)", fontSize:12,
                   textAlign:"center", margin:"12px 0 0", lineHeight:1.5, minHeight: "1.5em",
                 }}>{plan.note}</p>
               </div>
