@@ -1126,7 +1126,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   section_banner: {
     label: "Bannière de section", description: "Titre visuel séparateur de section",
     icon: "━", color: "#C9A84C", category: "layout",
-    defaultContent: { title: "MES SERVICES", style: "lines" },
+    defaultContent: { title: "Mes services", style: "lines" },
     fields: [
       { key: "title", label: "Titre", type: "text", placeholder: "Mes services" },
       { key: "style", label: "Style", type: "select", options: ["lines", "dots", "gradient", "minimal", "badge"] },
@@ -2544,7 +2544,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     icon: "🧱", color: "#C9A84C", category: "freeform",
     defaultContent: { align: "Centre", pad: "Normal", radius: "Arrondi", bg_type: "Carte" },
     fields: [
-      { key: "eyebrow", label: "Sur-titre", type: "text", placeholder: "Notre maison", maxRecommended: 30, suggestions: ["NOTRE MAISON", "DEPUIS 1998", "NOUVEAUTÉ", "SUR RÉSERVATION"] },
+      { key: "eyebrow", label: "Sur-titre", type: "text", placeholder: "Notre maison", maxRecommended: 30, suggestions: ["Notre maison", "Depuis 1998", "Nouveauté", "Sur réservation"] },
       { key: "title", label: "Titre", type: "text", placeholder: "Une cuisine de saison", maxRecommended: 60 },
       { key: "subtitle", label: "Sous-titre", type: "text", placeholder: "Produits frais, carte renouvelée chaque mois", maxRecommended: 90 },
       { key: "text", label: "Texte", type: "textarea", placeholder: "Racontez ce qui vous distingue en quelques lignes." },
