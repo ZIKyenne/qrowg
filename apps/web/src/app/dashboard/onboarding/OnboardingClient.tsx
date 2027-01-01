@@ -9,7 +9,7 @@ import { messageApresCreation, qrVisitable } from "@/lib/qrEnBrouillon"
 import { useToast } from "@/components/Toast"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { ArrowLeft, UtensilsCrossed, CalendarDays, Star, Megaphone, Phone, Mail, Link2, ShoppingBag, Image as ImageIcon, Martini, Scissors, Hammer, Brush, Briefcase, Circle } from "lucide-react"
+import { ArrowLeft, ArrowRight, UtensilsCrossed, CalendarDays, Star, Megaphone, Phone, Mail, Link2, ShoppingBag, Image as ImageIcon, Martini, Scissors, Hammer, Brush, Briefcase, Circle } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 // 28 décembre : les cartes portaient des émojis (🍽️ 📅 ⭐…), qui rendaient
@@ -38,6 +38,7 @@ import { aUneCarte } from "../builder/shared-renderer/models/epuises"
 const G = "var(--accent)"
 const INK = "var(--ink)"
 const MUT = "#A8A190"
+const MENU = OBJECTIVES.find(o => o.key === "menu")
 
 export default function OnboardingClient() {
   const router = useRouter()
@@ -141,14 +142,32 @@ export default function OnboardingClient() {
           <div {...propsAnnonce("erreur")} style={{ maxWidth: 640, margin: "0 auto 20px", background: "color-mix(in srgb, var(--danger) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)", borderRadius: 12, padding: "12px 16px", color: "#FF9B9B", fontSize: 13.5, textAlign: "center" }}>{err}</div>
         )}
 
-        {/* Étape 1 — objectif */}
+        {/* Étape 1 — objectif.
+            1er janv. 2027 (plan d'affaires) : six mois pour les bars et les restaurants. Leur
+            chemin n'est plus une carte parmi neuf : c'est le premier choix, en grand ; les autres
+            objectifs restent en dessous, pour qui fait autre chose. */}
+        {!chosen && MENU && (
+          <button type="button" className="ob-principal" onClick={() => setChosen(MENU)}
+            style={{ ...tile, width: "100%", minHeight: 0, flexDirection: "row", alignItems: "center", gap: 16, padding: "22px 22px", borderColor: "var(--line-strong)", marginBottom: 28 }}
+            onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
+            <span style={{ color: "var(--muted)", lineHeight: 0, flexShrink: 0 }}><IconeDuChoix cle="menu" taille={28} /></span>
+            <span style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0, flex: 1 }}>
+              <span style={{ color: INK, fontSize: 18, fontWeight: 700 }}>Mettre ma carte en ligne</span>
+              <span style={{ color: MUT, fontSize: 14, lineHeight: 1.5 }}>Bar, restaurant, café, fast-food : votre carte derrière le QR de vos tables. Vous pouvez coller celle que vous avez déjà.</span>
+            </span>
+            <ArrowRight size={20} strokeWidth={2} aria-hidden="true" style={{ color: MUT, flexShrink: 0 }} />
+          </button>
+        )}
+        {!chosen && (
+          <h2 style={{ color: INK, fontSize: 15, fontWeight: 700, margin: "0 0 12px" }}>Ou commencer par autre chose</h2>
+        )}
         {!chosen && (
           <div className="ob-objectifs" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
             {/* Téléphone (26 déc.) : neuf cartes de 165 px faisaient 1 900 px. En ligne — icône à gauche,
                 sans l'accroche qui redisait la description — la liste tient en deux écrans.
                 29 déc. : l'accroche dorée est retirée aussi sur ordinateur. */}
             <style>{`@media(max-width:620px){.ob-objectifs{gap:8px!important}.ob-objectif{display:grid!important;grid-template-columns:36px 1fr;column-gap:12px;row-gap:2px;align-items:center;min-height:0!important;padding:14px 16px!important}.ob-objectif>.ob-emoji{grid-row:span 2}}`}</style>
-            {OBJECTIVES.map(o => (
+            {OBJECTIVES.filter(o => o !== MENU).map(o => (
               <button key={o.key} type="button" className="ob-objectif" onClick={() => setChosen(o)} style={{ ...tile, minHeight: 150 }} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
                 <span className="ob-emoji" style={{ color: "var(--muted)", lineHeight: 0 }}><IconeDuChoix cle={o.key} taille={24} /></span>
                 <span style={{ color: INK, fontSize: 16.5, fontWeight: 700 }}>{o.label}</span>
@@ -161,17 +180,18 @@ export default function OnboardingClient() {
         {/* Étape 2 — secteur (facultatif) */}
         {chosen && (
           <>
+            {/* 1er janv. 2027 : le nom d'abord, puis la carte (parcours « nom → carte → en ligne »). */}
+            <div style={{ maxWidth: 420, margin: "0 0 18px" }}>
+              <Input label="Nom de votre commerce" value={nom} onChange={e => setNom(e.target.value)} maxLength={limite("titreDePage")}
+                autoComplete="organization" enterKeyHint="done" placeholder="Ex. : le nom sur votre devanture"
+                hint="Il s'affiche en tête de votre page. Vous pourrez le changer plus tard." />
+            </div>
             {/* Objectif à carte (« Présenter un menu ») : la page peut naître avec SES produits. */}
             {(() => {
               const recette = composeRecipe(chosen).blocks
               const exemples = produitsDExemple(recette, { section: menuSectionViewModel, onglets: menuTabsViewModel })
               return aUneCarte(recette) ? <div style={{ margin: "0 0 18px" }}><CarteALaCreation exemples={exemples} onChange={setCarte} /></div> : null
             })()}
-            <div style={{ maxWidth: 420, margin: "0 0 18px" }}>
-              <Input label="Nom de votre commerce" value={nom} onChange={e => setNom(e.target.value)} maxLength={limite("titreDePage")}
-                autoComplete="organization" enterKeyHint="done" placeholder="Ex. : le nom sur votre devanture"
-                hint="Il s'affiche en tête de votre page. Vous pourrez le changer plus tard." />
-            </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
               {secteursPour(chosen.key).map(s => (
                 <button key={s.key} type="button" disabled={busy} onClick={() => generate(chosen, s)} style={{ ...tile, minHeight: 96, flexDirection: "row", alignItems: "center", gap: 13 }} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
