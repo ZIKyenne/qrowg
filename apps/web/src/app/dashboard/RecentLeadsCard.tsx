@@ -49,7 +49,7 @@ export default function RecentLeadsCard({ place = "bas" }: { place?: "haut" | "b
         <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
           <span style={{ color: "var(--ink)", background: "var(--surface-2)", borderRadius: 8, padding: 7, display: "flex" }}><Inbox size={16} /></span>
           <p style={{ color: "var(--ink)", fontSize: 15.5, fontWeight: 700, margin: 0, letterSpacing: "-0.2px" }}>
-            Derniers messages{unread > 0 && <span style={{ marginLeft: 8, background: "var(--danger)", color: "#fff", fontSize: 11.5, fontWeight: 700, borderRadius: 9, padding: "1px 7px", verticalAlign: "middle" }}>{unread} non lu{unread > 1 ? "s" : ""}</span>}
+            Derniers messages{unread > 0 && <span style={{ color: MUTED, fontWeight: 500 }}> · {unread} non lu{unread > 1 ? "s" : ""}</span>}
           </p>
         </div>
         <Link href="/dashboard/leads" style={{ display: "inline-flex", alignItems: "center", gap: 5, color: "var(--accent)", fontSize: 12.5, fontWeight: 600, textDecoration: "none" }}>
@@ -61,11 +61,11 @@ export default function RecentLeadsCard({ place = "bas" }: { place?: "haut" | "b
           return (
             <Link key={l.id} href="/dashboard/leads" style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 20px", borderBottom: i < leads.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none", textDecoration: "none" }}>
               {!l.is_read && <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--accent)", flexShrink: 0 }} />}
-              <span style={{ background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 20, padding: "2px 9px", color: "var(--muted)", fontSize: 11.5, fontWeight: 600, flexShrink: 0 }}>{TYPE_LABELS[l.type] || l.type}</span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: l.is_read ? 500 : 700, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.name || l.message || "Nouveau message"}</p>
               </div>
-              <span style={{ color: MUTED, fontSize: 11, flexShrink: 0 }}>{ago(l.created_at)}</span>
+              {/* 1er janv. 2027 : le type en texte, comme dans Messages — plus de pastille. */}
+              <span style={{ color: MUTED, fontSize: 12, flexShrink: 0 }}>{TYPE_LABELS[l.type] || l.type} · {ago(l.created_at)}</span>
             </Link>
           )
         })}
