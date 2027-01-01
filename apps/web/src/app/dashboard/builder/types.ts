@@ -463,23 +463,22 @@ export function bannerFrame(c: any, accent: string, radius: string | number): { 
 
 // Style d'un badge de profil selon son libellé (parité builder <-> public).
 // Colore automatiquement les badges connus (Vérifié, Premium, Éco…) et ajoute une icône si absente.
+// 1er janv. 2027 : « Premium », « Expert », « Recommandé », « Pro » (et « Signature »
+// côté produit) n'ont plus l'or de QRowg — sans sens à porter, un badge prend la
+// couleur de la page.
 export function profileBadgeStyle(label: string, accent: string): { color: string; bg: string; border: string; icon: string } {
   const l = (label || "").toLowerCase()
   const map: { kw: string[]; color: string; icon: string }[] = [
     { kw: ["vérifié", "verifie", "verified"], color: "#38BDF8", icon: "✓" },
-    { kw: ["premium"], color: "#C9A84C", icon: "" },
     { kw: ["certifié", "certifie", "certified"], color: VERT_STATUT, icon: "✓" },
     { kw: ["éco", "eco-", "responsable"], color: VERT_STATUT, icon: "" },
     { kw: ["france", "local"], color: "#EF4444", icon: "" },
     { kw: ["populaire", "top "], color: "#F97316", icon: "" },
     { kw: ["nouveau", "new"], color: VERT_STATUT, icon: "" },
     { kw: ["rapide", "24 heures", "réponse", "reponse"], color: "#38BDF8", icon: "" },
-    { kw: ["recommand"], color: "#C9A84C", icon: "" },
     { kw: ["partenaire", "partner"], color: "#9146FF", icon: "" },
     { kw: ["créateur", "createur", "creator"], color: "#EC4899", icon: "" },
     { kw: ["disponible", "ouvert"], color: VERT_STATUT, icon: "" },
-    { kw: ["expert"], color: "#C9A84C", icon: "" },
-    { kw: ["pro"], color: "#C9A84C", icon: "" },
   ]
   const found = map.find(m => m.kw.some(k => l.includes(k)))
   const color = found?.color || accent
@@ -589,7 +588,6 @@ export function productBadgeStyle(label: string, accent: string): { color: strin
     { kw: ["promo", "solde", "réduction", "reduction"], color: "#EF4444" },
     { kw: ["nouveau", "new "], color: VERT_STATUT },
     { kw: ["populaire", "best", "meilleur"], color: "#F97316" },
-    { kw: ["signature", "coup de c"], color: "#C9A84C" },
     { kw: ["épuisé", "epuise", "rupture", "complet"], color: "#A8A190" },
     { kw: ["bientôt", "bientot"], color: "#38BDF8" },
     { kw: ["limité", "limite", "dernièr", "dernier", "stock"], color: "#F97316" },

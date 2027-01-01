@@ -40,14 +40,18 @@ export const STYLES_ENCADRE: Record<string, StyleEncadre> = {
   tip:       { bg: "rgba(201,168,76,0.08)",  border: "rgba(201,168,76,0.3)",  color: "#C9A84C" },
   important: { bg: "rgba(239,68,68,0.08)",   border: "rgba(239,68,68,0.3)",   color: "#EF4444" },
 }
-export type Encadre = { emoji: string; title: string; message: string; style: StyleEncadre }
+/** `duTheme` : « info » et « astuce » n'ont pas de sens à porter — elles prennent la
+ *  couleur de la page (1er janv. 2027 ; l'astuce imposait l'or de QRowg, l'info son
+ *  bleu). Avertissement, succès et important gardent la leur. */
+export type Encadre = { emoji: string; title: string; message: string; style: StyleEncadre; duTheme: boolean }
 export function encadre(c: Record<string, any> | null | undefined): Encadre | null {
   const src = c || {}
   const title = txt(src.title), message = txt(src.message)
   if (!title && !message) return null
   // Un type inconnu (donnee ancienne, faute de frappe) retombe sur « info » plutot
   // que de faire planter la lecture d'un style indefini.
-  return { emoji: txt(src.emoji), title, message, style: STYLES_ENCADRE[txt(src.type)] ?? STYLES_ENCADRE.info }
+  const style = STYLES_ENCADRE[txt(src.type)] ?? STYLES_ENCADRE.info
+  return { emoji: txt(src.emoji), title, message, style, duTheme: style === STYLES_ENCADRE.info || style === STYLES_ENCADRE.tip }
 }
 
 // ── Message du fondateur ────────────────────────────────────────────────────

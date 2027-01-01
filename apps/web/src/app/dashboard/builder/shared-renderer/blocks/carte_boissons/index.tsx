@@ -12,9 +12,12 @@ import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type Pu
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { barre, Mention } from "../../primitives/MenuItemList"
 
-const TEINTE: Record<BadgeBoisson, string> = {
-  "Sans alcool": "#38BDF8", "Bio": "#3CCB7F", "Coup de cœur": "#F472B6", "Nouveau": "#5AA9FF", "Maison": "#C9A84C",
+// « Maison » n'a pas de couleur propre : il prend celle de la page (1er janv. 2027 ;
+// c'était l'or de QRowg, posé sur la carte du commerçant).
+const TEINTE: Record<Exclude<BadgeBoisson, "Maison">, string> = {
+  "Sans alcool": "#38BDF8", "Bio": "#3CCB7F", "Coup de cœur": "#F472B6", "Nouveau": "#5AA9FF",
 }
+const teinte = (b: BadgeBoisson, theme: string) => b === "Maison" ? theme : TEINTE[b]
 
 function Vue({ c, u }: { c: Record<string, any>; u: UnifiedCtx }) {
   const s = (n: number) => Math.round(n * u.scale)
@@ -62,7 +65,7 @@ function Vue({ c, u }: { c: Record<string, any>; u: UnifiedCtx }) {
                     <span style={{ color: u.TEXT, fontSize: s(16), fontWeight: 700, ...barre(b.epuise) }}>{b.nom}</span>
                     {b.epuise && <Mention primary={u.G} fs={s} libelle={tr.libelles.epuise} />}
                     {b.badge && (
-                      <span style={{ padding: `1px ${s(8)}px`, borderRadius: 999, fontSize: s(11), fontWeight: 700, color: u.lisible(TEINTE[b.badge], 4.5), border: `1px solid color-mix(in srgb, ${TEINTE[b.badge]} 40%, transparent)`, background: `color-mix(in srgb, ${TEINTE[b.badge]} 12%, transparent)` }}>{b.badge}</span>
+                      <span style={{ padding: `1px ${s(8)}px`, borderRadius: 999, fontSize: s(11), fontWeight: 700, color: u.lisible(teinte(b.badge, u.G), 4.5), border: `1px solid color-mix(in srgb, ${teinte(b.badge, u.G)} 40%, transparent)`, background: `color-mix(in srgb, ${teinte(b.badge, u.G)} 12%, transparent)` }}>{b.badge}</span>
                     )}
                   </span>
                   {(b.origine || b.detail) && (

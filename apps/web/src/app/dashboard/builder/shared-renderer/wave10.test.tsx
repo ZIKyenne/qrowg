@@ -45,6 +45,10 @@ describe("vague 10 - modeles purs", () => {
     expect(encadre({ title: "Attention" })!.style).toBe(STYLES_ENCADRE.info)
     expect(encadre({ message: "x", type: "warning" })!.style).toBe(STYLES_ENCADRE.warning)
     expect(encadre({ message: "x", type: "inconnu" })!.style).toBe(STYLES_ENCADRE.info)
+    // Info et astuce suivent la page ; un avertissement garde sa couleur, qui porte un sens.
+    expect(encadre({ message: "x", type: "tip" })!.duTheme).toBe(true)
+    expect(encadre({ message: "x" })!.duTheme).toBe(true)
+    expect(encadre({ message: "x", type: "warning" })!.duTheme).toBe(false)
     expect(encadre({ message: "x" })!.emoji).toBe("") // plus d'émoji imposé (29 déc.)
     expect(encadre({ message: "x", emoji: "🚚" })!.emoji).toBe("🚚")
   })

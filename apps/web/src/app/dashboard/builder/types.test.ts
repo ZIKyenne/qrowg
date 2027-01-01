@@ -388,6 +388,9 @@ describe("profileBadgeStyle", () => {
   })
   it("Premium -> or, sans émoji ajouté", () => {
     expect(profileBadgeStyle("Premium", "#C9A84C").icon, "plus d’émoji ajouté d’office").toBe("")
+    // Sans sens à porter, un badge prend la couleur de la page, pas l'or de QRowg.
+    expect(profileBadgeStyle("Premium", "#7C5CFF").color).toBe("#7C5CFF")
+    expect(productBadgeStyle("Signature", "#7C5CFF").color).toBe("#7C5CFF")
   })
   it("inconnu -> accent, pas d'icône", () => {
     const b = profileBadgeStyle("MonTrucPerso", "#C9A84C")

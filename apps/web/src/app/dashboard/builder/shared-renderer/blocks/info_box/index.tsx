@@ -10,13 +10,16 @@ import { IconeTrait } from "../../views/IconeTrait"
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const e = encadre(c)!
+  const s = e.duTheme
+    ? { bg: `color-mix(in srgb, ${u.G} 8%, transparent)`, border: `color-mix(in srgb, ${u.G} 30%, transparent)`, color: u.lisible(u.G, 4.5) }
+    : e.style
   return (
     <div style={{ padding: pagePad(u, 8, 8), fontFamily: u.FONT_B }}>
-      <div style={{ background: e.style.bg, border: `1.5px solid ${e.style.border}`, borderRadius: sz(u, 13), padding: `${sz(u, 15)}px ${sz(u, 17)}px` }}>
+      <div style={{ background: s.bg, border: `1.5px solid ${s.border}`, borderRadius: sz(u, 13), padding: `${sz(u, 15)}px ${sz(u, 17)}px` }}>
         <div style={{ display: "flex", gap: sz(u, 11), alignItems: "flex-start" }}>
           {e.emoji && <span aria-hidden style={{ fontSize: sz(u, 22), flexShrink: 0 }}><IconeTrait emoji={e.emoji} taille={sz(u, 22)} style={{ verticalAlign: "middle" }} /></span>}
           <div style={{ minWidth: 0 }}>
-            {e.title && <h2 style={{ color: e.style.color, fontSize: sz(u, 13), fontWeight: 700, margin: `0 0 ${sz(u, 4)}px`, fontFamily: u.FONT_B }}>{e.title}</h2>}
+            {e.title && <h2 style={{ color: s.color, fontSize: sz(u, 13), fontWeight: 700, margin: `0 0 ${sz(u, 4)}px`, fontFamily: u.FONT_B }}>{e.title}</h2>}
             {e.message && <p style={{ color: u.TEXT, fontSize: sz(u, 13), margin: 0, lineHeight: 1.6, whiteSpace: "pre-wrap", fontFamily: u.FONT_B }}>{e.message}</p>}
           </div>
         </div>
