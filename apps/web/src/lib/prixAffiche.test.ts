@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import { prixAffiche, prixAfficheDouble } from "./prixAffiche"
+import { prixAffiche, prixAfficheDouble, euroEspace } from "./prixAffiche"
 import { sansCommentaires } from "./codeSeul"
 import { INSECABLE, FINE } from "./typographieFr"
 
@@ -57,5 +57,21 @@ describe("prixAfficheDouble — verre / bouteille dans Ma carte", () => {
   it("laisse tel quel ce qui n'est pas un montant net", () => {
     expect(prixAfficheDouble("Prix du marché / 26")).toBe(`Prix du marché / ${prixAffiche("26")}`)
     expect(prixAfficheDouble(undefined)).toBe("")
+  })
+})
+
+describe("espace avant l'euro dans un prix écrit en texte (1er janv. 2027)", () => {
+  const N = "\u00A0"
+  it("« à partir de 45€ » → « à partir de 45 € »", () => {
+    expect(prixAffiche("à partir de 45€")).toBe(`à partir de 45${N}€`)
+    expect(prixAffiche("29€/mois")).toBe(`29${N}€/mois`)
+    expect(prixAffiche("18 € (15 € le midi)")).toBe("18 € (15 € le midi)")   // une espace tapée reste
+  })
+})
+
+describe("euroEspace : offres d'abonnement", () => {
+  it("pose l'espace sans ajouter de décimales", () => {
+    expect(euroEspace("9€")).toBe("9\u00A0€")
+    expect(euroEspace("Gratuit")).toBe("Gratuit")
   })
 })

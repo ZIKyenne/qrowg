@@ -7,6 +7,7 @@ import { TitreSection, pagePad } from "../../views/TitreSection"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { Trophy } from "lucide-react"
+import { prixAffiche } from "@/lib/prixAffiche"
 
 function Ligne({ u, p, premier }: { u: UnifiedCtx; p: ProduitPopulaire; premier: boolean }) {
   const cote = sz(u, 44)
@@ -20,7 +21,7 @@ function Ligne({ u, p, premier }: { u: UnifiedCtx; p: ProduitPopulaire; premier:
         <p style={{ color: u.TEXT, fontSize: sz(u, 13), fontWeight: 700, margin: `0 0 ${sz(u, 1)}px`, fontFamily: u.FONT_B, overflowWrap: "anywhere" }}>{p.nom}</p>
         {p.ventes && <p style={{ color: u.MUTED, fontSize: sz(u, 11), margin: 0 }}>{p.ventes}</p>}
       </div>
-      {p.prix && <span style={{ color: u.G, fontSize: sz(u, 14), fontWeight: 700, flexShrink: 0, maxWidth: "50%", overflowWrap: "anywhere", textAlign: "right" }}>{p.prix}</span>}
+      {p.prix && <span style={{ color: u.G, fontSize: sz(u, 14), fontWeight: 700, flexShrink: 0, maxWidth: "50%", overflowWrap: "anywhere", textAlign: "right" }}>{prixAffiche(p.prix)}</span>}
     </>
   )
   const st = { display: "flex", alignItems: "center", gap: sz(u, 11), background: premier ? `${u.G}08` : u.FILL, border: `1px solid ${premier ? `${u.G}20` : u.LINE}`, borderRadius: sz(u, 11), padding: `${sz(u, 11)}px ${sz(u, 13)}px`, textDecoration: "none" } as const

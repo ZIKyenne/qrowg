@@ -5,6 +5,7 @@ import { EditorSharedImage } from "../../primitives/EditorImage"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { editorCtx, type EditorAdapterProps } from "../../renderTypes"
 import { ShoppingBag } from "lucide-react"
+import { prixAffiche } from "@/lib/prixAffiche"
 
 export function EditorProductCatalog({ content, ctx }: EditorAdapterProps) {
   const SURF = editorCtx(ctx)
@@ -28,7 +29,7 @@ export function EditorProductCatalog({ content, ctx }: EditorAdapterProps) {
                 <p style={{ color: text, fontSize: 12, fontWeight: 700, margin: "0 0 2px" }}>{p.name}</p>
                 {p.desc && <p style={{ color: muted, fontSize: 12.5, margin: "0 0 4px" }}>{p.desc}</p>}
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <span style={{ color: primary, fontSize: 14, fontWeight: 700 }}>{p.price}</span>
+                  <span style={{ color: primary, fontSize: 14, fontWeight: 700 }}>{prixAffiche(p.price)}</span>
                   {ctaLabel && <span style={{ background: primary, color: encreSur(primary), borderRadius: 6, padding: "3px 9px", fontSize: 10, fontWeight: 700 }}>{ctaLabel}</span>}
                 </div>
               </div>

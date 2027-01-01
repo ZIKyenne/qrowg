@@ -94,7 +94,7 @@ describe("parité rendu — pricing", () => {
     const out = html(createElement(PublicPricing, { content: plans, ctx: publicCtx }))
     expect(out).toContain("border-radius:13px")
     expect(out).toContain("padding:16px 12px")
-    expect(out).toContain("Free"); expect(out).toContain("9€")
+    expect(out).toContain("Free"); expect(out).toContain("9\u00A0€")
     expect(out).toContain('<a href="https://ex.com/pay"')
     expect(out).toContain("Choisir")
   })
@@ -111,7 +111,7 @@ describe("parité rendu — pricing", () => {
     const out = html(createElement(PublicPricing, { content: { title1: "P", price1: "1€", cta_label: "X", cta_url: "javascript:alert(1)" }, ctx: publicCtx }))
     expect(out).not.toContain("javascript:")
     expect(out).not.toContain("<a ")
-    expect(out).toContain("1€")
+    expect(out).toContain("1\u00A0€")
   })
   it("éditeur : CTA NON navigable (aria-disabled), aucun <a>, radius 9 + padding éditeur", () => {
     const out = html(createElement(EditorPricing, { content: plans, ctx: editorCtx }))

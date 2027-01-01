@@ -156,7 +156,7 @@ describe("les deux trouvés, et la réponse propre à chacun", () => {
     const sansLien = { p1_name: "Le classique", p1_price: "12 €", p1_desc: "Pain au levain" }
     const html = await page(...a["product_catalog"], sansLien)
     expect(html, "le nom est publié").toContain("Le classique")
-    expect(html, "son prix aussi").toContain("12 €")
+    expect(html, "son prix aussi").toContain("12,00\u00A0€")
     expect(html, "et sa description").toContain("Pain au levain")
     expect(html, "mais il n'est pas cliquable").not.toContain("<a ")
     // Le modèle ne promet plus un lien qu'il n'a pas.

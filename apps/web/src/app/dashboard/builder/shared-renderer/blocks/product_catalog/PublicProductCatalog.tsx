@@ -4,6 +4,7 @@ import { productCatalogViewModel } from "../../models/productCatalog"
 import { PublicSharedImage } from "../../primitives/PublicImage"
 import { publicCtx, type PublicAdapterProps } from "../../renderTypes"
 import { ShoppingBag } from "lucide-react"
+import { prixAffiche } from "@/lib/prixAffiche"
 
 export function PublicProductCatalog({ content, ctx }: PublicAdapterProps) {
   const SURF = publicCtx(ctx)
@@ -29,7 +30,7 @@ export function PublicProductCatalog({ content, ctx }: PublicAdapterProps) {
                 <p style={{ color: TEXT, fontSize: 14, fontWeight: 700, margin: "0 0 2px", fontFamily: FONT_B }}>{p.name}</p>
                 {p.desc && <p style={{ color: MUTED, fontSize: 13.5, margin: "0 0 5px" }}>{p.desc}</p>}
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-                  <span style={{ color: G, fontSize: 16, fontWeight: 700 }}>{p.price}</span>
+                  <span style={{ color: G, fontSize: 16, fontWeight: 700 }}>{prixAffiche(p.price)}</span>
                   {ctaLabel && <span style={{ background: G, color: encreSur(G), borderRadius: 7, padding: "4px 11px", fontSize: 11, fontWeight: 700 }}>{ctaLabel}</span>}
                 </div>
               </div>

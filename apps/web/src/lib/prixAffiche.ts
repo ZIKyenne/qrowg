@@ -9,7 +9,8 @@
 //  · un montant net — « 12 », « 12.5 », « 12,50 », « 12.00€ », « 12 EUR » —
 //    devient « 12,00 € » : virgule décimale, deux décimales, espace insécable
 //    avant l'euro, espace fine entre les milliers ;
-//  · TOUT le reste est rendu tel quel : du texte (« Prix du marché »), une
+//  · TOUT le reste est rendu tel quel (sauf l'espace insécable posée entre
+//    un chiffre et un « € » collé) : du texte (« Prix du marché »), une
 //    fourchette (« 5 / 9 »), une précision (« 18 € (15 € le midi) »), un
 //    supplément (« +1 € »), une autre devise (« $12 », « 12 CHF »). On ne
 //    devine pas : un prix mal lu est pire qu'un prix mal écrit.
@@ -24,7 +25,9 @@ const MONTANT = /^\s*(\d{1,4})(?:[.,](\d{1,2}))?\s*(?:€|eur|euros?)?\s*$/i
 export function prixAffiche(brut: unknown): string {
   if (typeof brut !== "string") return ""
   const m = MONTANT.exec(brut)
-  if (!m) return brut.trim()
+  // Le reste garde ses mots ; seule l'espace avant l'euro est posée (1er janv.
+  // 2027 : « à partir de 45€ » côtoyait « 18,00 € » sur la même page).
+  if (!m) return euroEspace(brut)
   // « 012 » → « 12 » ; « 1250 » → « 1 250 ».
   const entier = String(Number(m[1])).replace(/\B(?=(\d{3})+(?!\d))/g, FINE)
   const dec = (m[2] ?? "").padEnd(2, "0")                   // « 5 » → « 50 »
@@ -38,4 +41,12 @@ export function prixAffiche(brut: unknown): string {
 export function prixAfficheDouble(brut: unknown): string {
   if (typeof brut !== "string") return ""
   return brut.split(" / ").map(prixAffiche).join(" / ")
+}
+
+/** La seule retouche sûre d'un prix écrit librement : « 45€ » → « 45 € »
+ *  (espace insécable). Rien d'autre ne change — ni décimales ni mots. Sert
+ *  seule aux offres d'abonnement (« 9 € », pas « 9,00 € »). */
+export function euroEspace(brut: unknown): string {
+  if (typeof brut !== "string") return ""
+  return brut.trim().replace(/(\d)€/g, `$1${INSECABLE}€`)
 }

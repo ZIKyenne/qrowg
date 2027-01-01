@@ -7,6 +7,7 @@ import { useALaMinute } from "../../primitives/instantDuRendu"
 import { etatArrivage, arriveLisible, type EtatArrivage, type Article } from "../../models/commerceDeProximite"
 import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { BlockEmptyState } from "../../primitives/BlockEmptyState"
+import { prixAffiche } from "@/lib/prixAffiche"
 
 function Vue({ c, u, articles, depuis }: { c: Record<string, any>; u: UnifiedCtx; articles: Article[]; depuis: number | null }) {
   const s = (n: number) => Math.round(n * u.scale)
@@ -21,7 +22,7 @@ function Vue({ c, u, articles, depuis }: { c: Record<string, any>; u: UnifiedCtx
           {articles.map((a, i) => (
             <li key={a.rang} style={{ display: "flex", alignItems: "baseline", gap: s(12), padding: `${s(8)}px 0`, borderTop: i ? `1px solid ${u.LINE}` : "none", fontFamily: u.FONT_B }}>
               <span style={{ flex: 1, minWidth: 0, color: u.TEXT, fontSize: s(15), fontWeight: 600 }}>{a.nom}</span>
-              {a.prix && <span style={{ color: u.lisible(u.G, 4.5), fontSize: s(14), fontWeight: 700, whiteSpace: "nowrap" }}>{a.prix}</span>}
+              {a.prix && <span style={{ color: u.lisible(u.G, 4.5), fontSize: s(14), fontWeight: 700, whiteSpace: "nowrap" }}>{prixAffiche(a.prix)}</span>}
             </li>
           ))}
         </ul>

@@ -8,6 +8,7 @@ import { PublicCtaLink, EditorCtaShell } from "../../primitives/BlockCtaLink"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { Ticket } from "lucide-react"
+import { prixAffiche } from "@/lib/prixAffiche"
 
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
@@ -22,7 +23,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
             {b.nom && <p style={{ color: u.TEXT, fontSize: sz(u, 15), fontWeight: 700, margin: `0 0 ${sz(u, 3)}px`, fontFamily: u.FONT_B }}>{b.nom}</p>}
             {b.date && <p style={{ color: u.MUTED, fontSize: sz(u, 12), margin: `0 0 ${sz(u, 2)}px`, fontFamily: u.FONT_B }}>{b.date}</p>}
             {b.lieu && <p style={{ color: u.MUTED, fontSize: sz(u, 12), margin: `0 0 ${sz(u, 2)}px`, fontFamily: u.FONT_B }}>{b.lieu}</p>}
-            {b.prix && <p style={{ color: u.lisible(u.G), fontSize: sz(u, 13), fontWeight: 700, margin: 0, fontFamily: u.FONT_B }}>{b.prix}</p>}
+            {b.prix && <p style={{ color: u.lisible(u.G), fontSize: sz(u, 13), fontWeight: 700, margin: 0, fontFamily: u.FONT_B }}>{prixAffiche(b.prix)}</p>}
           </div>
         </div>
         {b.cta && (u.mode === "public"

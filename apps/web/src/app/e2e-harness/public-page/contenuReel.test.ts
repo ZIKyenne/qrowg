@@ -58,7 +58,7 @@ describe("les prix ne peuvent plus déborder de l'écran", () => {
 
   const SITES: [string, string][] = [
     ["dashboard/builder/shared-renderer/primitives/MenuItemList.tsx", "{prixAffiche(it.price)}</span>"],   // vague 2 : le prix passe par prixAffiche
-    ["dashboard/builder/shared-renderer/blocks/packs/index.tsx", "{p.prix}</span>"],
+    ["dashboard/builder/shared-renderer/blocks/packs/index.tsx", "{prixAffiche(p.prix)}</span>"],
   ]
 
   for (const [fichier, marqueur] of SITES) {

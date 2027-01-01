@@ -6,6 +6,7 @@ import { EditorCtaShell } from "../../primitives/BlockCtaLink"
 import type { EditorAdapterProps } from "../../renderTypes"
 import SmartImage from "@/components/SmartImage"
 import { Shirt } from "lucide-react"
+import { prixAffiche } from "@/lib/prixAffiche"
 
 export function EditorMerch({ content, ctx }: EditorAdapterProps) {
   const { visible, title, description, items, ctaLabel } = merchViewModel(content)
@@ -24,7 +25,7 @@ export function EditorMerch({ content, ctx }: EditorAdapterProps) {
                 : <div style={{ aspectRatio: "1", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24 }}><Shirt aria-hidden size={19} strokeWidth={1.6} /></div>}
               <div style={{ padding: "6px 8px" }}>
                 <p style={{ color: text, fontSize: 10, fontWeight: 700, margin: "0 0 1px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</p>
-                <p style={{ color: A, fontSize: 11, fontWeight: 700, margin: 0 }}>{p.price}</p>
+                <p style={{ color: A, fontSize: 11, fontWeight: 700, margin: 0 }}>{prixAffiche(p.price)}</p>
               </div>
             </div>
           ))}

@@ -5,6 +5,7 @@ import { PublicCtaLink } from "../../primitives/BlockCtaLink"
 import type { PublicAdapterProps } from "../../renderTypes"
 import SmartImage from "@/components/SmartImage"
 import { Shirt } from "lucide-react"
+import { prixAffiche } from "@/lib/prixAffiche"
 
 export function PublicMerch({ content, ctx }: PublicAdapterProps) {
   const { items, title, description, ctaLabel, link } = merchViewModel(content)
@@ -23,7 +24,7 @@ export function PublicMerch({ content, ctx }: PublicAdapterProps) {
               : <div style={{ aspectRatio: "1", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}><Shirt aria-hidden size={21} strokeWidth={1.6} /></div>}
             <div style={{ padding: "7px 9px" }}>
               <p style={{ color: TEXT, fontSize: 11, fontWeight: 700, margin: "0 0 1px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontFamily: FONT_B }}>{p.name}</p>
-              <p style={{ color: A, fontSize: 12, fontWeight: 700, margin: 0 }}>{p.price}</p>
+              <p style={{ color: A, fontSize: 12, fontWeight: 700, margin: 0 }}>{prixAffiche(p.price)}</p>
             </div>
           </li>
         ))}

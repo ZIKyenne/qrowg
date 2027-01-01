@@ -9,6 +9,7 @@ import { produitVedette } from "../../models/produitsEtTarifs"
 import { PhotoProduit, LignePrix, EtatStock, BoutonAchat } from "../../views/CarteProduit"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { prixAffiche } from "@/lib/prixAffiche"
 
 function Vue({ u, c, accent }: { u: UnifiedCtx; c: Record<string, any>; accent: string }) {
   const p = produitVedette(c, u.G)!
@@ -23,7 +24,7 @@ function Vue({ u, c, accent }: { u: UnifiedCtx; c: Record<string, any>; accent: 
         <div style={{ padding: sz(u, 16) }}>
           {p.nom && <h2 style={{ color: u.TEXT, fontSize: sz(u, 18), fontWeight: 700, margin: `0 0 ${sz(u, 6)}px`, fontFamily: u.FONT_D }}>{p.nom}</h2>}
           {p.description && <p style={{ color: u.MUTED, fontSize: sz(u, 13), margin: `0 0 ${sz(u, 12)}px`, lineHeight: 1.5, fontFamily: u.FONT_B }}>{p.description}</p>}
-          <LignePrix u={u} prix={p.prix} ancienPrix={p.ancienPrix} remise={p.remise} taille={24} marge={p.cta || p.epuise ? 14 : 0} />
+          <LignePrix u={u} prix={prixAffiche(p.prix)} ancienPrix={prixAffiche(p.ancienPrix)} remise={p.remise} taille={24} marge={p.cta || p.epuise ? 14 : 0} />
           <EtatStock u={u} stock={p.stock} />
           <BoutonAchat u={u} p={p} style={bouton} styleEpuise={{ ...bouton, background: u.FILL, color: u.MUTED }} />
         </div>

@@ -11,6 +11,7 @@ import { waLink } from "../../../types"
 import { chiffresDuNumero } from "@/lib/lienDeContact"
 import { limite } from "@/lib/limitesDeSaisie"
 import type { UnifiedCtx } from "../../renderTypes"
+import { prixAffiche } from "@/lib/prixAffiche"
 
 export function lienDeCommande(c: Record<string, any>, message: string): string | null {
   if (String(c.canal || "WhatsApp") === "SMS") {
@@ -49,7 +50,7 @@ export function CommandeVue({ content: c, u }: { content: Record<string, any>; u
             <li key={a.rang} data-article={a.rang} style={{ display: "flex", alignItems: "center", gap: s(10), padding: `${s(8)}px 0`, borderTop: i ? `1px solid ${u.LINE}` : "none", fontFamily: u.FONT_B }}>
               <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
                 <span style={{ color: u.TEXT, fontSize: s(15), fontWeight: 600 }}>{a.nom}</span>
-                {a.prix && <span style={{ color: u.MUTED, fontSize: s(13) }}>{a.prix}</span>}
+                {a.prix && <span style={{ color: u.MUTED, fontSize: s(13) }}>{prixAffiche(a.prix)}</span>}
               </span>
               {publicMode ? (
                 <span className="panier-quantite">
