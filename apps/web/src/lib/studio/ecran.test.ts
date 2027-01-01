@@ -109,7 +109,7 @@ describe("la lecture pour un compte", () => {
   })
 
   it("formule sans Studio : null, l'écran le dit", async () => {
-    expect(await creationsDeLEcran(base("pro"), COMPTE, AUJOURDHUI)).toBeNull()
+    expect(await creationsDeLEcran(base("starter"), COMPTE, AUJOURDHUI)).toBeNull()
   })
 
   it("une lecture ratée LÈVE (v592) : ni « aucune annonce », ni « formule sans Studio » sur une panne", async () => {
