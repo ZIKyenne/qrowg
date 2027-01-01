@@ -11,7 +11,6 @@ import GeneratorClient from "./GeneratorClient"
 import { creerUrl } from "../creer/entry"
 import { ogFor } from "@/lib/seoMeta"
 import { FilDAriane } from "@/components/FilDAriane"
-import { Icone } from "@/components/ui/Icone"
 import { PLANS } from "@/lib/plans"
 
 const APP = process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com"
@@ -145,7 +144,7 @@ export default async function GeneratorPage() {
           <h2 style={{ color: "var(--ink)", fontSize: 16, fontWeight: 650, textAlign: "center", margin: "0 0 14px" }}>QR codes par usage</h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
             {usages.map(v => (
-              <ButtonLink key={v.slug} href={`/qr-code/${v.slug}`} variant="ghost" size="sm"><Icone nom={v.emoji} taille={16} couleur="var(--muted)" /> {v.eyebrow}</ButtonLink>
+              <ButtonLink key={v.slug} href={`/qr-code/${v.slug}`} variant="ghost" size="sm">{v.eyebrow}</ButtonLink>
             ))}
             <ButtonLink href="/qr-code" variant="secondary" size="sm">Tous les usages</ButtonLink>
           </div>

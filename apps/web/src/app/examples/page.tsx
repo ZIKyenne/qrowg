@@ -20,7 +20,6 @@ import EnTeteSite from "@/components/EnTeteSite"
 import { CATALOGUE_DES_MODELES as PAGE_TEMPLATES, MODELES_DE_GALERIE, modeleDeGalerie } from "../dashboard/templates/registreDesModeles"
 import { SECTEURS_GALERIE, SECTEURS_PRINCIPAUX, appartientAuSecteur, compteParSecteur, secteursDuModele } from "../dashboard/templates/classementDesModeles"
 import { creerUrl, creerUrlModele, SECTEUR_PAR_MODELE } from "../creer/entry"
-import { Icone } from "@/components/ui/Icone"
 import { ChevronDown, ChevronUp } from "lucide-react"
 
 const INK = "#F5F0E8"
@@ -168,7 +167,6 @@ export default function ExamplesPage() {
               <article key={t.key} className="ex-card" aria-labelledby={`ex-${t.key}`}>
                 <Vignette cle={t.key} theme={t.theme as any} />
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <Icone nom={t.emoji} taille={18} />
                   <div style={{ minWidth: 0 }}>
                     <h2 id={`ex-${t.key}`} style={{ color: INK, fontSize: 15, fontWeight: 700, margin: 0, lineHeight: 1.25 }}>{t.label}</h2>
                     <p style={{ color: "var(--faint)", fontSize: 12, margin: "2px 0 0" }}>{libelleDuSecteur(t.key)}</p>
