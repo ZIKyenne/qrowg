@@ -49,7 +49,7 @@ function Slider({ label, value, min, max, step = 1, unit = "", def, onChange }: 
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 7 }}>
-        <label style={{ color: MUTED, fontSize: 11, fontWeight: 500 }}>{label}</label>
+        <label style={{ color: MUTED, fontSize: 12, fontWeight: 500 }}>{label}</label>
         <span style={{ color: TEXT, fontSize: 11, fontWeight: 700, fontVariantNumeric: "tabular-nums", background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 6, padding: "2px 8px" }}>{value}{unit}</span>
       </div>
       <div
@@ -70,7 +70,7 @@ const POS_GRID = [["top-left", "top-center", "top-right"], ["left", "center", "r
 function PositionGrid({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
     <div>
-      <label style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 7 }}>Position du texte</label>
+      <label style={{ color: MUTED, fontSize: 12, fontWeight: 500, display: "block", marginBottom: 7 }}>Position du texte</label>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 5, width: 108 }}>
         {POS_GRID.flat().map(p => {
           const active = value === p
@@ -113,7 +113,7 @@ function ColorStudio({ label, value, fallback, onChange }: { label: string; valu
   return (
     <div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
-        <label style={{ color: MUTED, fontSize: 11, fontWeight: 500 }}>{label}</label>
+        <label style={{ color: MUTED, fontSize: 12, fontWeight: 500 }}>{label}</label>
         <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
           <input value={value || ""} placeholder={fallback} onChange={e => onChange(e.target.value)} onBlur={e => e.target.value && commit(e.target.value)} style={{ width: 82, background: "#0A0A0A", border: "1px solid var(--line-strong)", borderRadius: 7, padding: "6px 8px", color: TEXT, fontSize: 11, outline: "none", fontFamily: "monospace" }} />
           <label style={{ width: 26, height: 26, borderRadius: 7, border: "1px solid rgba(255,255,255,0.15)", background: value || fallback, cursor: "pointer", flexShrink: 0, position: "relative", overflow: "hidden" }} title="Pipette / roue chromatique">
@@ -125,14 +125,14 @@ function ColorStudio({ label, value, fallback, onChange }: { label: string; valu
       {open && (
         <div style={{ marginTop: 8, background: "rgba(0,0,0,0.25)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 10, padding: 10, display: "flex", flexDirection: "column", gap: 8 }}>
           <div>
-            <p style={{ color: MUTED, fontSize: 11, margin: "0 0 5px", fontWeight: 600 }}>Palette</p>
+            <p style={{ color: MUTED, fontSize: 12, margin: "0 0 5px", fontWeight: 600 }}>Palette</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
               {PALETTE.map(col => <button key={col} onClick={() => commit(col)} title={col} style={{ width: 22, height: 22, borderRadius: 6, background: col, border: (value || "").toLowerCase() === col.toLowerCase() ? `2px solid ${G}` : "1px solid rgba(255,255,255,0.12)", cursor: "pointer" }} />)}
             </div>
           </div>
           {recent.length > 0 && (
             <div>
-              <p style={{ color: MUTED, fontSize: 11, margin: "0 0 5px", fontWeight: 600 }}>Récentes</p>
+              <p style={{ color: MUTED, fontSize: 12, margin: "0 0 5px", fontWeight: 600 }}>Récentes</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
                 {recent.map(col => <button key={col} onClick={() => commit(col)} title={col} style={{ width: 22, height: 22, borderRadius: 6, background: col, border: "1px solid rgba(255,255,255,0.12)", cursor: "pointer" }} />)}
               </div>
@@ -298,7 +298,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
             {c.src && (
               <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 12, display: "flex", flexDirection: "column", gap: 12 }}>
                 <div>
-                  <label style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 7 }}>Filtres</label>
+                  <label style={{ color: MUTED, fontSize: 12, fontWeight: 500, display: "block", marginBottom: 7 }}>Filtres</label>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 6 }}>
                     {BANNER_IMG_FILTERS.map(fl => {
                       const on = (parseInt(c.img_grayscale) || 0) === (parseInt(fl.v.img_grayscale) || 0) && (parseInt(c.img_sepia) || 0) === (parseInt(fl.v.img_sepia) || 0) && (parseInt(c.img_saturate) || 100) === (parseInt(fl.v.img_saturate) || 100)
@@ -349,11 +349,11 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
         <Slider label="Coins arrondis" value={parseInt(c.block_radius) || 0} min={0} max={32} unit=" px" def={0} onChange={v => set("block_radius", v)} />
         <PositionGrid value={c.text_position || "bottom-left"} onChange={v => set("text_position", v)} />
         <div>
-          <label style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 7 }}>Ombre du bloc</label>
+          <label style={{ color: MUTED, fontSize: 12, fontWeight: 500, display: "block", marginBottom: 7 }}>Ombre du bloc</label>
           <Segmented value={c.block_shadow || "none"} onChange={v => set("block_shadow", v)} options={[{ key: "none", label: "Aucune" }, { key: "soft", label: "Douce" }, { key: "strong", label: "Forte" }, { key: "glow", label: "Lueur" }]} />
         </div>
         <div>
-          <label style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 7 }}>Bordure</label>
+          <label style={{ color: MUTED, fontSize: 12, fontWeight: 500, display: "block", marginBottom: 7 }}>Bordure</label>
           <Segmented value={c.block_border || "none"} onChange={v => set("block_border", v)} options={[{ key: "none", label: "Aucune" }, { key: "line", label: "Ligne" }, { key: "glow", label: "Lumineuse" }, { key: "gradient", label: "Dégradée" }]} />
         </div>
         {(c.block_border === "line" || c.block_border === "gradient") && <ColorStudio label="Couleur de bordure" value={c.border_color} fallback={G} onChange={v => set("border_color", v)} />}
@@ -370,7 +370,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
           {c.link_url && (
             <label style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8, cursor: "pointer" }}>
               <input type="checkbox" checked={c.link_blank !== "no"} onChange={e => set("link_blank", e.target.checked ? "yes" : "no")} style={{ accentColor: G, width: 15, height: 15, flexShrink: 0 }} />
-              <span style={{ color: MUTED, fontSize: 11 }}>Ouvrir dans un nouvel onglet</span>
+              <span style={{ color: MUTED, fontSize: 12 }}>Ouvrir dans un nouvel onglet</span>
             </label>
           )}
           {c.link_url && <p style={{ color: MUTED, fontSize: 11.5, margin: "7px 0 0", display: "flex", gap: 5 }}>Toute la bannière devient cliquable ; les clics sont comptés dans vos statistiques.</p>}
@@ -380,7 +380,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
       {/* TYPOGRAPHIE */}
       <Section title="Typographie" icon={<AArrowUp size={15} />} open={open === "type"} onToggle={() => toggle("type")}>
         <div>
-          <label style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 7 }}>Police du titre</label>
+          <label style={{ color: MUTED, fontSize: 12, fontWeight: 500, display: "block", marginBottom: 7 }}>Police du titre</label>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 6 }}>
             {[{ key: "auto", label: "Auto", ff: "inherit" }, { key: "serif", label: "Serif", ff: BANNER_FONTS.serif }, { key: "sans", label: "Sans", ff: BANNER_FONTS.sans }, { key: "display", label: "Display", ff: BANNER_FONTS.display }, { key: "mono", label: "Mono", ff: BANNER_FONTS.mono }].map(o => {
               const on = (c.title_font || "auto") === o.key
@@ -395,16 +395,16 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
         </div>
         <Slider label="Taille du titre" value={parseInt(c.title_size) || 24} min={13} max={48} unit=" px" def={24} onChange={v => set("title_size", v)} />
         <div>
-          <label style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 7 }}>Graisse</label>
+          <label style={{ color: MUTED, fontSize: 12, fontWeight: 500, display: "block", marginBottom: 7 }}>Graisse</label>
           <Segmented value={String(parseInt(c.title_weight) || 700)} onChange={v => set("title_weight", v)} options={[{ key: "400", label: "Léger" }, { key: "600", label: "Semi" }, { key: "700", label: "Gras" }, { key: "800", label: "Black" }]} />
         </div>
         <Slider label="Interlettrage" value={parseFloat(c.title_tracking) || 0} min={-2} max={10} step={0.5} unit=" px" def={0} onChange={v => set("title_tracking", v)} />
         <div>
-          <label style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 7 }}>Casse</label>
+          <label style={{ color: MUTED, fontSize: 12, fontWeight: 500, display: "block", marginBottom: 7 }}>Casse</label>
           <Segmented value={c.title_transform || "none"} onChange={v => set("title_transform", v)} options={[{ key: "none", label: "Aa" }, { key: "uppercase", label: "AA" }, { key: "capitalize", label: "Aa Bb" }]} />
         </div>
         <div>
-          <label style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 7 }}>Effet de texte</label>
+          <label style={{ color: MUTED, fontSize: 12, fontWeight: 500, display: "block", marginBottom: 7 }}>Effet de texte</label>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 6 }}>
             {[{ key: "shadow", label: "Ombre", sh: "0 2px 6px rgba(0,0,0,0.9)" }, { key: "glow", label: "Lueur", sh: `0 0 10px ${G}` }, { key: "outline", label: "Contour", stroke: true }, { key: "none", label: "Aucun" }].map(o => {
               const cur = c.title_effect || "shadow"
@@ -424,7 +424,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
       {/* COULEURS & OVERLAY — cartes illustrées */}
       <Section title="Couleurs et voile" icon={<Palette size={15} />} open={open === "overlay"} onToggle={() => toggle("overlay")}>
         <div>
-          <label style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 7 }}>Voile de lisibilité</label>
+          <label style={{ color: MUTED, fontSize: 12, fontWeight: 500, display: "block", marginBottom: 7 }}>Voile de lisibilité</label>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 6 }}>
             {[
               { key: "none", label: "Aucun", grad: "linear-gradient(135deg,#3a3a3a,#555)" },
@@ -445,13 +445,13 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
         <Slider label="Opacité voile" value={Math.round((parseFloat(c.overlay_opacity ?? "0") || 0) * 100)} min={0} max={90} unit=" %" def={0} onChange={v => set("overlay_opacity", (v / 100).toFixed(2))} />
         {(parseFloat(c.overlay_opacity || "0") > 0) && (
           <div>
-            <Reglage nom="Mode de fusion de la teinte" style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 6 }}>{id => <select id={id} aria-label="Mode de fusion" value={c.blend_mode || "normal"} onChange={e => set("blend_mode", e.target.value)} style={menuDeroulant({ width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "8px 10px", color: TEXT, fontSize: 12, outline: "none" })}>
+            <Reglage nom="Mode de fusion de la teinte" style={{ color: MUTED, fontSize: 12, fontWeight: 500, display: "block", marginBottom: 6 }}>{id => <select id={id} aria-label="Mode de fusion" value={c.blend_mode || "normal"} onChange={e => set("blend_mode", e.target.value)} style={menuDeroulant({ width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "8px 10px", color: TEXT, fontSize: 12, outline: "none" })}>
               {([["normal", "Normal"], ["multiply", "Produit"], ["screen", "Superposition claire"], ["overlay", "Incrustation"], ["soft-light", "Lumière douce"], ["color-burn", "Densité couleur"], ["darken", "Assombrir"], ["lighten", "Éclaircir"]] as const).map(([m, nom]) => <option key={m} value={m}>{nom}</option>)}
             </select>}</Reglage>
           </div>
         )}
         <div>
-          <label style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 7 }}>Effet d'overlay</label>
+          <label style={{ color: MUTED, fontSize: 12, fontWeight: 500, display: "block", marginBottom: 7 }}>Effet de superposition</label>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 6 }}>
             {[
               { key: "none", label: "Aucun", prev: <div style={{ position: "absolute", inset: 0, background: "#2a2a2a" }} /> },
@@ -525,7 +525,7 @@ function Field({ label, value, placeholder, max, onChange }: { label: string; va
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 5 }}>
-        <label style={{ color: MUTED, fontSize: 11, fontWeight: 500 }}>{label}</label>
+        <label style={{ color: MUTED, fontSize: 12, fontWeight: 500 }}>{label}</label>
         {max && <span style={{ color: len > max ? "var(--danger)" : MUTED, fontSize: 11.5, fontVariantNumeric: "tabular-nums" }}>{len}/{max}</span>}
       </div>
       <input value={value || ""} placeholder={placeholder} onChange={e => onChange(e.target.value)} style={{ width: "100%", background: "#0A0A0A", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "9px 11px", color: TEXT, fontSize: 12, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif", transition: "border-color .15s" }}
