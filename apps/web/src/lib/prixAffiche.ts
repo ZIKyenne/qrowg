@@ -22,7 +22,10 @@ import { INSECABLE, FINE } from "./typographieFr"
 
 const MONTANT = /^\s*(\d{1,4})(?:[.,](\d{1,2}))?\s*(?:€|eur|euros?)?\s*$/i
 
-export function prixAffiche(brut: unknown): string {
+/** `centimes: "si-besoin"` : « 180 » → « 180 € », « 12,5 » → « 12,50 € ». Pour
+ *  des prestations (photographe, coiffeur), où « 180,00 € » fait ticket de caisse ;
+ *  une carte de restaurant garde ses deux décimales partout. */
+export function prixAffiche(brut: unknown, options?: { centimes?: "toujours" | "si-besoin" }): string {
   if (typeof brut !== "string") return ""
   const m = MONTANT.exec(brut)
   // Le reste garde ses mots ; seule l'espace avant l'euro est posée (1er janv.
@@ -31,6 +34,7 @@ export function prixAffiche(brut: unknown): string {
   // « 012 » → « 12 » ; « 1250 » → « 1 250 ».
   const entier = String(Number(m[1])).replace(/\B(?=(\d{3})+(?!\d))/g, FINE)
   const dec = (m[2] ?? "").padEnd(2, "0")                   // « 5 » → « 50 »
+  if (options?.centimes === "si-besoin" && Number(dec) === 0) return `${entier}${INSECABLE}€`
   return `${entier},${dec}${INSECABLE}€`
 }
 
@@ -40,7 +44,7 @@ export function prixAffiche(brut: unknown): string {
 // un montant net reste tel quel, comme partout ici.
 export function prixAfficheDouble(brut: unknown): string {
   if (typeof brut !== "string") return ""
-  return brut.split(" / ").map(prixAffiche).join(" / ")
+  return brut.split(" / ").map(m => prixAffiche(m)).join(" / ")
 }
 
 /** La seule retouche sûre d'un prix écrit librement : « 45€ » → « 45 € »

@@ -75,3 +75,12 @@ describe("euroEspace : offres d'abonnement", () => {
     expect(euroEspace("Gratuit")).toBe("Gratuit")
   })
 })
+
+describe("prestations : les centimes seulement s'ils existent", () => {
+  const o = { centimes: "si-besoin" as const }
+  it("180 → 180 €, 12,5 → 12,50 €, 1400€ → 1 400 €", () => {
+    expect(prixAffiche("180", o)).toBe(`180${N}€`)
+    expect(prixAffiche("12,5", o)).toBe(`12,50${N}€`)
+    expect(prixAffiche("1400€", o)).toBe(`1${F}400${N}€`)
+  })
+})

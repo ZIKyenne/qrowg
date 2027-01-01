@@ -21,7 +21,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
               {s.description && <p style={{ color: u.MUTED, fontSize: sz(u, 13), margin: 0 }}>{s.description}</p>}
             </div>
             <div style={{ textAlign: "right", flexShrink: 0, maxWidth: "50%", overflowWrap: "anywhere" }}>
-              {s.prix && <p style={{ color: u.G, fontSize: sz(u, 15), fontWeight: 700, margin: 0 }}>{prixAffiche(s.prix)}</p>}
+              {s.prix && <p style={{ color: u.G, fontSize: sz(u, 15), fontWeight: 700, margin: 0 }}>{prixAffiche(s.prix, { centimes: "si-besoin" })}</p>}
               {s.duree && <p style={{ color: u.MUTED, fontSize: sz(u, 11), margin: 0 }}>{s.duree}</p>}
             </div>
           </div>
