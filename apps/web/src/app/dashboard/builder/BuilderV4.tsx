@@ -2023,7 +2023,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                       <div style={{ padding: "11px 12px", flex: 1, display: "flex", flexDirection: "column" }}>
                         <p style={{ margin: "0 0 2px", color: "var(--ink)", fontSize: 13, fontWeight: 700 }}>{tpl.label}</p>
                         <p style={{ margin: "0 0 8px", color: MUTED, fontSize: 12, lineHeight: 1.4 }}>{tpl.desc}</p>
-                        <p style={{ margin: "0 0 10px", color: "#6E685E", fontSize: 11.5 }}>{tpl.blocks.length} sections · {(BLOCK_DEFS[tpl.blocks[0]?.type]?.label) || ""}…</p>
+                        <p style={{ margin: "0 0 10px", color: "var(--faint)", fontSize: 11.5 }}>{tpl.blocks.length} sections · {(BLOCK_DEFS[tpl.blocks[0]?.type]?.label) || ""}…</p>
                         <Button onClick={() => applyPageTemplate(tpl)} variant="secondary" size="sm" fullWidth>Utiliser ce modèle</Button>
                       </div>
                     </div>

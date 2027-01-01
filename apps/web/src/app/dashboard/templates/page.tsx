@@ -857,7 +857,7 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
             <span style={{ width: 12, height: 12, borderRadius: "50%", flexShrink: 0, border: "1px solid rgba(255,255,255,0.2)",
               background: styleOptions?.find(s => s.key === styleKey)?.color || "var(--accent)" }} />
             <span>Apparence</span>
-            <span style={{ marginLeft: "auto", color: "#6f6656", fontWeight: 500 }}>
+            <span style={{ marginLeft: "auto", color: "var(--muted)", fontWeight: 500 }}>
               {lookOpen ? "Masquer" : (styleOptions?.find(s => s.key === styleKey)?.label || "Style du modèle")}
             </span>
             <span aria-hidden style={{ transform: lookOpen ? "rotate(180deg)" : "none", transition: "transform .18s", lineHeight: 1 }}>⌄</span>

@@ -93,7 +93,7 @@ export default function ImportEnMasse({ ouvert, onFermer, onCrees }: {
                 <span style={{ color: r.valid ? MUTED : "var(--danger)", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.valid ? r.dest : `${r.dest || "(vide)"} · ${r.error}`}</span>
               </div>
             ))}
-            {analyse.rows.length > 30 && <p style={{ color: "#6E685E", fontSize: 11, margin: 0 }}>… et {analyse.rows.length - 30} autres</p>}
+            {analyse.rows.length > 30 && <p style={{ color: "var(--faint)", fontSize: 11, margin: 0 }}>… et {analyse.rows.length - 30} autres</p>}
           </div>
         </div>
       )}

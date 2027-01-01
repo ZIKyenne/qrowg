@@ -2108,7 +2108,7 @@ Tiramisu;6,50€;Fait maison`
               {hasStyle && (
                 <Button onClick={clearBS} variant="ghost" size="sm" leftIcon={<RotateCcw size={14} aria-hidden />}>Réinitialiser le style des blocs</Button>
               )}
-              <p style={{ color: "#6E685E", fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>
+              <p style={{ color: "var(--faint)", fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>
                 Astuce : posez ici l&apos;ambiance générale (coins, ombre, animation), puis affinez au cas par cas dans chaque bloc.
               </p>
             </div>
@@ -2185,7 +2185,7 @@ Tiramisu;6,50€;Fait maison`
                     />
                   </div>
                 </div>
-                <p style={{ color: "#6E685E", fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>
+                <p style={{ color: "var(--faint)", fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>
                   L&apos;animation reprend l&apos;accent, le fond et le nom de votre page. Elle ne joue qu&apos;une fois par session visiteur et se passe au toucher.
                 </p>
               </>)}

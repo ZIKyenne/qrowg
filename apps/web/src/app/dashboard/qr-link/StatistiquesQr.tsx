@@ -114,7 +114,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
               <div style={{ marginTop: 18 }}>
                 <p style={{ color: MUTED, fontSize: 13, margin: "0 0 9px", display: "flex", justifyContent: "space-between" }}>
                   <span>Scans · 14 derniers jours</span>
-                  {details.peakDay && <span style={{ color: "#6E685E", textTransform: "none", letterSpacing: 0 }}>pic : {details.peakDay.count}</span>}
+                  {details.peakDay && <span style={{ color: "var(--faint)", textTransform: "none", letterSpacing: 0 }}>pic : {details.peakDay.count}</span>}
                 </p>
                 {/* Histogramme par jour */}
                 <div style={{ display: "flex", alignItems: "flex-end", gap: 3, height: 56, marginBottom: 4 }}>
@@ -124,9 +124,9 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
                         background: d.count > 0 ? "#C9A84C" : "rgba(255,255,255,0.06)" }} />
                   ))}
                 </div>
-                {totalWindow === 0 && <p style={{ color: "#6E685E", fontSize: 11, textAlign: "center", margin: "6px 0 0" }}>Aucun scan sur la période. Partagez votre QR pour voir les données arriver.</p>}
+                {totalWindow === 0 && <p style={{ color: "var(--faint)", fontSize: 11, textAlign: "center", margin: "6px 0 0" }}>Aucun scan sur la période. Partagez votre QR pour voir les données arriver.</p>}
                 {/* Ce qui a été retiré du compte est dit, pas caché. */}
-                {details.robots > 0 && <p style={{ color: "#6E685E", fontSize: 11, textAlign: "center", margin: "6px 0 0" }}>
+                {details.robots > 0 && <p style={{ color: "var(--faint)", fontSize: 11, textAlign: "center", margin: "6px 0 0" }}>
                   {details.robots} aperçu{details.robots > 1 ? "s" : ""} de lien écarté{details.robots > 1 ? "s" : ""} du compte : un programme qui ouvre votre lien n&apos;est pas un client.
                 </p>}
 
@@ -179,10 +179,10 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
           )}
 
           <div style={{ marginTop: 16, padding: "11px 13px", borderRadius: 12, background: "rgba(255,255,255,0.03)", border: "1px solid var(--line)" }}>
-            <p style={{ color: "#6E685E", fontSize: 13, margin: "0 0 3px" }}>Lien suivi</p>
+            <p style={{ color: "var(--faint)", fontSize: 13, margin: "0 0 3px" }}>Lien suivi</p>
             <p style={{ color: "var(--ink)", fontSize: 12, margin: 0, wordBreak: "break-all", fontFamily: "monospace" }}>{stats.payload}</p>
           </div>
-          <p style={{ color: "#6E685E", fontSize: 11.5, margin: "10px 2px 0", lineHeight: 1.5, textAlign: "center" }}>Mis à jour à chaque scan.</p>
+          <p style={{ color: "var(--faint)", fontSize: 11.5, margin: "10px 2px 0", lineHeight: 1.5, textAlign: "center" }}>Mis à jour à chaque scan.</p>
         </div>
       </div>
     )

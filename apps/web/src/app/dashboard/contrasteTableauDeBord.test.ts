@@ -6,6 +6,7 @@
 
 import { describe, it, expect } from "vitest"
 import { readFileSync } from "node:fs"
+import { readdirSync, statSync } from "node:fs"
 import { join } from "node:path"
 
 const lire = (p: string) => readFileSync(join(__dirname, p), "utf8")
@@ -32,5 +33,22 @@ describe("contraste du tableau de bord (relevé v693)", () => {
 
   it("réglages de bloc : le mode inactif est lu en --muted", () => {
     expect(lire("builder/BlockSettingsPanel.tsx")).toContain('color: mode === m ? "var(--ink)" : "var(--muted)"')
+  })
+
+  // v1530 — le gris #6E685E (3,6:1 sur le fond) portait encore une vingtaine
+  // de textes (statistiques des QR, import, réglages…). Le jeton --faint
+  // (#80847D, AA) le remplace ; ce garde parcourt tout le tableau de bord.
+  it("plus aucun texte en #6E685E dans le tableau de bord (hors Studio)", () => {
+    const fautifs: string[] = []
+    const parcourir = (dossier: string) => {
+      for (const nom of readdirSync(dossier).sort()) {
+        const chemin = join(dossier, nom)
+        if (statSync(chemin).isDirectory()) { if (nom !== "studio") parcourir(chemin); continue }
+        if (!nom.endsWith(".tsx") || nom.includes(".test.")) continue
+        if (/#6E685E/i.test(readFileSync(chemin, "utf8"))) fautifs.push(chemin)
+      }
+    }
+    parcourir(__dirname)
+    expect(fautifs).toEqual([])
   })
 })

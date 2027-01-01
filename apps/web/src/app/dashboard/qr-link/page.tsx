@@ -410,7 +410,7 @@ export default function QrLinkPage() {
   const hasSaved = dynamicLinks.length > 0 || staticQrs.length > 0
 
   const secTitle: React.CSSProperties = { color: MUTED, fontSize: 13, fontWeight: 700, display: "flex", alignItems: "center", gap: 7, marginBottom: 11 }
-  const subLabel: React.CSSProperties = { color: "#6E685E", fontSize: 13, fontWeight: 700, margin: "0 0 9px 2px" }
+  const subLabel: React.CSSProperties = { color: "var(--faint)", fontSize: 13, fontWeight: 700, margin: "0 0 9px 2px" }
   const card: React.CSSProperties = { background: "rgba(255,255,255,0.025)", border: "1px solid var(--line)", borderRadius: 18, padding: 18 }
   const field: React.CSSProperties = { width: "100%", boxSizing: "border-box", height: 50, background: "var(--field)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 12, color: "var(--ink)", fontSize: 16, padding: "0 15px", outline: "none" }
   const dot = (c: string): React.CSSProperties => ({ width: 15, height: 15, borderRadius: 5, background: c, border: "1px solid rgba(255,255,255,0.22)", flexShrink: 0 })
@@ -616,7 +616,7 @@ export default function QrLinkPage() {
             </div>
             <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Plus la correction est élevée, plus le QR reste lisible s&apos;il est abîmé (utile pour l&apos;impression).</p>
 
-            <p style={{ ...secTitle, marginTop: 20 }}>Logo au centre <span style={{ fontWeight: 500, textTransform: "none", letterSpacing: 0, color: "#6E685E" }}>· optionnel</span></p>
+            <p style={{ ...secTitle, marginTop: 20 }}>Logo au centre <span style={{ fontWeight: 500, textTransform: "none", letterSpacing: 0, color: "var(--faint)" }}>· optionnel</span></p>
             {logo ? (
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <div style={{ width: 46, height: 46, borderRadius: 10, background: "#fff", overflow: "hidden", flexShrink: 0, border: "1px solid rgba(255,255,255,0.12)" }}>
@@ -697,26 +697,26 @@ export default function QrLinkPage() {
             {dynBlocked
               ? <>{quota.raisonModifiable} <Link href="/upgrade" style={{ color: G, fontWeight: 700, textDecoration: "none" }}>Voir les formules</Link></>
               : <>Vous changerez la destination après l&apos;impression, et vous verrez les scans. Sans expiration.{quota.restantsModifiables !== null && <> Il vous en reste <strong style={{ color: "var(--ink)" }}>{quota.restantsModifiables}</strong> avec cette formule.</>}</>}
-            {qrType === "text" && <span style={{ display: "block", color: "#6E685E", fontSize: 11, marginTop: 3 }}>Ouvre une page au scan (Internet requis).</span>}
+            {qrType === "text" && <span style={{ display: "block", color: "var(--faint)", fontSize: 11, marginTop: 3 }}>Ouvre une page au scan (Internet requis).</span>}
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "15px 0 13px" }}>
             <span style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.09)" }} />
-            <span style={{ color: "#6E685E", fontSize: 11, fontWeight: 600 }}>ou télécharger un fichier statique</span>
+            <span style={{ color: "var(--faint)", fontSize: 11, fontWeight: 600 }}>ou télécharger un fichier statique</span>
             <span style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.09)" }} />
           </div>
           {downloadRow(false)}
-          <p style={{ color: "#6E685E", fontSize: 11, margin: "8px 2px 0", lineHeight: 1.45 }}>Image imprimable, non modifiable et sans suivi.</p>
+          <p style={{ color: "var(--faint)", fontSize: 11, margin: "8px 2px 0", lineHeight: 1.45 }}>Image imprimable, non modifiable et sans suivi.</p>
         </>) : (<>
           {downloadRow(true)}
           <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "15px 0 13px" }}>
             <span style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.09)" }} />
-            <span style={{ color: "#6E685E", fontSize: 11, fontWeight: 600 }}>ou enregistrer dans mon compte</span>
+            <span style={{ color: "var(--faint)", fontSize: 11, fontWeight: 600 }}>ou enregistrer dans mon compte</span>
             <span style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.09)" }} />
           </div>
           <button onClick={saveInstant} disabled={!ready || saveBusy} className="da-btn-ghost" style={{ width: "100%", justifyContent: "center", padding: "15px", fontSize: 14 }}>
             {saveBusy ? spin() : <Save size={16} />}<span>Enregistrer ce QR</span>
           </button>
-          <p style={{ color: "#6E685E", fontSize: 11, margin: "8px 2px 0", lineHeight: 1.45 }}>
+          <p style={{ color: "var(--faint)", fontSize: 11, margin: "8px 2px 0", lineHeight: 1.45 }}>
             QR statique. Il fonctionne hors ligne, sans expiration ({qrType === "wifi" ? "auto-connexion Wi-Fi" : qrType === "sms" ? "SMS pré-rempli" : "ajout du contact"} au scan).
           </p>
         </>)}
@@ -759,7 +759,7 @@ export default function QrLinkPage() {
                     <p style={{ color: MUTED, fontSize: 11, margin: "0 0 5px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Vers {(s.dest_url ?? "").replace(/^https?:\/\//, "")}</p>
                     <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: st.couleur, fontSize: 11.5, fontWeight: 700, background: `color-mix(in srgb, ${st.couleur} 9%, transparent)`, borderRadius: 999, padding: "3px 8px" }}><span style={{ width: 6, height: 6, borderRadius: "50%", background: st.couleur }} />{st.badge}</span>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "#6E685E", fontSize: 11.5, fontWeight: 600 }}><BarChart3 size={11} />{s.total_scans ?? 0} scan{(s.total_scans ?? 0) > 1 ? "s" : ""}</span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "var(--faint)", fontSize: 11.5, fontWeight: 600 }}><BarChart3 size={11} />{s.total_scans ?? 0} scan{(s.total_scans ?? 0) > 1 ? "s" : ""}</span>
                     </div>
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 6, flexShrink: 0 }}>

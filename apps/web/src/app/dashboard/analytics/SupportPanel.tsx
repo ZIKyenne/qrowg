@@ -19,7 +19,7 @@ type SrcRow = { qr_source?: string | null }
 
 const GOLD = "var(--accent)"
 const MUTED = "var(--muted)"
-const DIM = "#6E685E"
+const DIM = "var(--faint)"
 // Un taux de passage d'une étape à l'autre : arrondi, 4 scans sur 1000 vues
 // s'affichaient « 0% ». Le module descend d'une décimale plutôt que d'écrire
 // zéro là où il y a quelque chose (lot v102).
@@ -119,7 +119,7 @@ export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
                         onClick={() => { setEditing(r.id); setDraft(over[r.id] ?? (r.label.startsWith("QR ") ? "" : r.label)) }}
                         style={{ display: "flex", alignItems: "center", gap: 6, background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--ink)", fontSize: 13.5, fontWeight: 700, maxWidth: "100%" }}>
                         <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{labelOf(r)}</span>
-                        <Pencil size={11} color={DIM} style={{ flexShrink: 0 }} />
+                        <Pencil size={11} style={{ flexShrink: 0, color: DIM }} />
                       </button>
                     )}
                     {/* barre relative de scans */}

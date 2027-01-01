@@ -362,7 +362,7 @@ export default function SettingsPage() {
               <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid var(--line)" }}>
                 <p style={{ color: "var(--muted)", fontSize:12, fontWeight: 700, margin: "0 0 10px" }}>Envois automatiques</p>
                 {!journalOuvert ? (
-                  <p style={{ color: "#6E685E", fontSize: 12, lineHeight: 1.55, margin: 0 }}>
+                  <p style={{ color: "var(--faint)", fontSize: 12, lineHeight: 1.55, margin: 0 }}>
                     Le journal des envois n&apos;est pas encore activé sur cette base. Une fois la table <code style={{ color: "var(--muted)" }}>cron_runs</code> créée, chaque envoi automatique laissera une trace ici.
                   </p>
                 ) : (
