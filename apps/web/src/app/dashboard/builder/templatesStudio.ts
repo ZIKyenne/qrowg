@@ -155,7 +155,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
     blocks: [
       { type: "overlay_card", content: {
         image: heroArt(STUDIO_THEMES.noir_or, "food", 3, 1000, 700),
-        eyebrow: "MAISON FONDÉE EN 1972", title: "La Table d'Auguste", subtitle: "Cuisine de saison · Reims",
+        eyebrow: "Maison fondée en 1972", title: "La Table d'Auguste", subtitle: "Cuisine de saison · Reims",
         cta_label: "Réserver une table", cta_url: "#", height: "320", position: "Bas", align: "Gauche",
         overlay: "46", radius: "Aucun", edge: "Bord à bord",
       } },
@@ -179,7 +179,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
         align: "Gauche", pad: "Compact", bg_type: "Carte", radius: "Arrondi",
       } },
       { type: "stat_hero", content: {
-        eyebrow: "DEPUIS 1972", value: "", unit: "", label: "",
+        eyebrow: "Depuis 1972", value: "", unit: "", label: "",
         text: "", size: "62", fill: "Dégradé", align: "Centre",
         pad: "Aéré", bg_type: "Carte", radius: "Arrondi",
       } },
@@ -215,7 +215,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
       { type: "google_maps_embed", content: { label: "La Table d'Auguste", address: "", zoom: "16" } },
       { type: "free_section", content: {
         bg_type: "Image", bg_image: heroArt(STUDIO_THEMES.noir_or, "food", 5, 1000, 500),
-        overlay: "58", eyebrow: "RÉSERVATION", title: "Une table vous attend",
+        overlay: "58", eyebrow: "Réservation", title: "Une table vous attend",
         text: "Réservation conseillée du jeudi au samedi.", cta_label: "Réserver maintenant", cta_url: "#",
         align: "Centre", pad: "Aéré", radius: "Arrondi", edge: "Marges",
       } },
@@ -231,7 +231,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
     blocks: [
       { type: "overlay_card", content: {
         image: heroArt(STUDIO_THEMES.ember, "food", 2, 1000, 620),
-        eyebrow: "FOUR À BOIS", title: "Da Marco", subtitle: "Pizzas napolitaines · Pâte 48 h",
+        eyebrow: "Four à bois", title: "Da Marco", subtitle: "Pizzas napolitaines · Pâte 48 h",
         cta_label: "Commander", cta_url: "#", height: "270", position: "Bas", align: "Gauche",
         overlay: "45", radius: "Aucun", edge: "Bord à bord",
       } },
@@ -279,7 +279,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
     blocks: [
       { type: "overlay_card", content: {
         image: heroArt(STUDIO_THEMES.absinthe, "drink", 1, 1000, 700),
-        eyebrow: "COCKTAILS D'AUTEUR", title: "Le Comptoir Vert", subtitle: "Ouvert jusqu'à 2h",
+        eyebrow: "Cocktails d'auteur", title: "Le Comptoir Vert", subtitle: "Ouvert jusqu'à 2h",
         cta_label: "Réserver une table", cta_url: "#", height: "300", position: "Centre", align: "Centre",
         overlay: "48", radius: "Aucun", edge: "Bord à bord",
       } },
@@ -316,7 +316,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
       } },
       { type: "free_section", content: {
         bg_type: "Dégradé", bg_color: "#0F211A", bg_color2: "#08120E",
-        eyebrow: "PRIVATISATION", title: "Votre soirée, notre lieu",
+        eyebrow: "Privatisation", title: "Votre soirée, notre lieu",
         text: "De 20 à 80 personnes. Formule cocktails et planches sur mesure.",
         cta_label: "Demander un devis", cta_url: "#", align: "Centre", pad: "Aéré", radius: "Arrondi",
       } },
@@ -364,7 +364,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
       } },
       { type: "card_link", content: {
         image: contentArt(STUDIO_THEMES.creme, "bakery", 4, 500, 500),
-        layout: "Vignette", eyebrow: "SUR COMMANDE", title: "Réserver votre pain",
+        layout: "Vignette", eyebrow: "Sur commande", title: "Réserver votre pain",
         text: "48 h à l'avance pour les grandes quantités", url: "#", pad: "Compact", bg_type: "Aucun",
       } },
       { type: "definition_list", content: {
@@ -387,7 +387,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
     blocks: [
       { type: "overlay_card", content: {
         image: heroArt(STUDIO_THEMES.mocha, "coffee", 6, 1000, 560),
-        eyebrow: "TORRÉFACTION MAISON", title: "Grain & Cie", subtitle: "Café de spécialité · Reims centre",
+        eyebrow: "Torréfaction maison", title: "Grain & Cie", subtitle: "Café de spécialité · Reims centre",
         cta_label: "Voir la carte", cta_url: "#", height: "250", position: "Bas", align: "Gauche",
         overlay: "45", radius: "Aucun", edge: "Bord à bord",
       } },
@@ -434,7 +434,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
     blocks: [
       { type: "overlay_card", content: {
         image: heroArt(STUDIO_THEMES.rose_nuit, "hair", 2, 1000, 620),
-        eyebrow: "SALON DE COIFFURE", title: "Atelier Lumière", subtitle: "Coloriste · Reims",
+        eyebrow: "Salon de coiffure", title: "Atelier Lumière", subtitle: "Coloriste · Reims",
         cta_label: "Prendre rendez-vous", cta_url: "#", height: "280", position: "Bas", align: "Gauche",
         overlay: "44", radius: "Aucun", edge: "Bord à bord",
       } },
@@ -468,7 +468,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
         m3_name: "Léa", m3_role: "Soins & coiffage",
       } },
       { type: "stat_hero", content: {
-        eyebrow: "AVIS GOOGLE", value: "", unit: "", label: "",
+        eyebrow: "Avis Google", value: "", unit: "", label: "",
         text: "", size: "56", fill: "Dégradé", align: "Centre", pad: "Aéré", bg_type: "Carte", radius: "Arrondi",
       } },
       anchor("rdv"),
@@ -491,7 +491,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
     blocks: [
       { type: "overlay_card", content: {
         image: heroArt(STUDIO_THEMES.graphite, "hair", 8, 1000, 600),
-        eyebrow: "BARBERSHOP", title: "Le Rasoir", subtitle: "Coupe · Barbe · Rasage traditionnel",
+        eyebrow: "Barbershop", title: "Le Rasoir", subtitle: "Coupe · Barbe · Rasage traditionnel",
         cta_label: "Réserver", cta_url: "#", height: "260", position: "Bas", align: "Gauche",
         overlay: "46", radius: "Aucun", edge: "Bord à bord",
       } },
@@ -581,7 +581,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
     blocks: [
       { type: "overlay_card", content: {
         image: heroArt(STUDIO_THEMES.indigo, "sport", 4, 1000, 640),
-        eyebrow: "OUVERT 6h – 23h", title: "Fabrique Athlétique", subtitle: "Musculation · Cross · Cours collectifs",
+        eyebrow: "Ouvert de 6 h à 23 h", title: "Fabrique Athlétique", subtitle: "Musculation · Cross · Cours collectifs",
         cta_label: "Séance d'essai gratuite", cta_url: "#", height: "300", position: "Bas", align: "Gauche",
         overlay: "46", radius: "Aucun", edge: "Bord à bord",
       } },
@@ -690,7 +690,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
     blocks: [
       { type: "overlay_card", content: {
         image: heroArt(STUDIO_THEMES.lin, "home", 2, 1000, 640),
-        eyebrow: "CHAMPAGNE", title: "La Maison des Vignes", subtitle: "Gîte 6 personnes · Piscine · Vue vignoble",
+        eyebrow: "Champagne", title: "La Maison des Vignes", subtitle: "Gîte 6 personnes · Piscine · Vue vignoble",
         cta_label: "Vérifier les disponibilités", cta_url: "#", height: "300", position: "Bas", align: "Gauche",
         overlay: "42", radius: "Aucun", edge: "Bord à bord",
       } },
@@ -745,7 +745,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
     blocks: [
       { type: "overlay_card", content: {
         image: heroArt(STUDIO_THEMES.rose_nuit, "retail", 5, 1000, 600),
-        eyebrow: "CONCEPT STORE", title: "Trente-Deux", subtitle: "Mode, déco et objets choisis",
+        eyebrow: "Concept store", title: "Trente-Deux", subtitle: "Mode, déco et objets choisis",
         cta_label: "Voir les arrivages", cta_url: "#", height: "280", position: "Centre", align: "Centre",
         overlay: "42", radius: "Aucun", edge: "Bord à bord",
       } },
@@ -811,7 +811,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
       } },
       shape("#FFFFFF", "Vague douce", "44"),
       { type: "stat_hero", content: {
-        eyebrow: "ABONNEMENT", value: "", unit: "", label: "",
+        eyebrow: "Abonnement", value: "", unit: "", label: "",
         text: "",
         size: "52", fill: "Uni", align: "Centre", pad: "Aéré", bg_type: "Carte", radius: "Arrondi",
       } },

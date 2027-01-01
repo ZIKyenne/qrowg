@@ -35,4 +35,13 @@ describe("titres en écriture normale (v1220)", () => {
   it("la garde lit bien des fichiers", () => {
     expect(fichiers().length).toBeGreaterThan(100)
   })
+  // v1538 — les majuscules revenaient par le contenu : quinze sur-titres des
+  // modèles étaient tapés en capitales (« TORRÉFACTION MAISON »). Le rendu
+  // n'imposait rien, le texte si.
+  it("aucun sur-titre de modèle n'est tapé en capitales", () => {
+    const src = fs.readFileSync(path.join(__dirname, "..", "templatesStudio.ts"), "utf8")
+    const surTitres = [...src.matchAll(/eyebrow: "([^"]+)"/g)].map(m => m[1])
+    expect(surTitres.length).toBeGreaterThan(10)
+    expect(surTitres.filter(t => /[a-zà-ÿ]/.test(t) === false)).toEqual([])
+  })
 })
