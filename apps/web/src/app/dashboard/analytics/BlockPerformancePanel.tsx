@@ -29,28 +29,28 @@ interface Props {
 }
 
 // ── Config par type de bloc ───────────────────────────────────────────────────
-const CFG: Record<string, { label: string; icon: ReactNode; color: string; interactive: boolean }> = {
-  cta_button:     { label: "Bouton d'action", icon: <MousePointerClick size={13} />, color: "var(--accent)", interactive: true  },
-  social_links:   { label: "Liens sociaux", icon: <Share2 size={13} />, color: "var(--action)", interactive: true  },
-  whatsapp:       { label: "WhatsApp",      icon: <MessageCircle size={13} />, color: "#25D366", interactive: true  },
-  stripe_product: { label: "Produit",       icon: <Package size={13} />, color: "var(--success)", interactive: true  },
-  calendly:       { label: "Réservation",   icon: <Calendar size={13} />, color: "#818CF8", interactive: true  },
-  contact_form:   { label: "Contact",       icon: <Mail size={13} />, color: "#4ADE80", interactive: true  },
-  video:          { label: "Vidéo",         icon: <Play size={13} />, color: "var(--danger)", interactive: true  },
-  google_maps:    { label: "Plan d'accès",          icon: <MapPin size={13} />, color: "#34D399", interactive: true  },
-  instagram_feed: { label: "Instagram",     icon: <Camera size={13} />, color: "#E1306C", interactive: true  },
-  gallery:        { label: "Galerie",       icon: <Images size={13} />, color: "#A78BFA", interactive: true  },
-  profile:        { label: "Profil",        icon: <User size={13} />, color: "var(--accent)", interactive: false },
-  bio:            { label: "Présentation",           icon: <FileText size={13} />, color: "var(--muted)", interactive: false },
-  testimonials:   { label: "Avis",          icon: <Star size={13} />, color: "#FFD700", interactive: false },
-  visit_counter:  { label: "Compteur",      icon: <BarChart2 size={13} />, color: "#67E8F9", interactive: false },
-  heading:        { label: "Titre",         icon: <Type size={13} />, color: "var(--muted)", interactive: false },
-  rich_text:      { label: "Texte",         icon: <AlignLeft size={13} />, color: "var(--muted)", interactive: false },
-  spacer:         { label: "Espaceur",      icon: <MoveVertical size={13} />, color: "#333",    interactive: false },
-  divider:        { label: "Séparateur",    icon: <Minus size={13} />,  color: "#444",    interactive: false },
+const CFG: Record<string, { label: string; icon: ReactNode; interactive: boolean }> = {
+  cta_button:     { label: "Bouton d'action", icon: <MousePointerClick size={13} />, interactive: true  },
+  social_links:   { label: "Liens sociaux", icon: <Share2 size={13} />, interactive: true  },
+  whatsapp:       { label: "WhatsApp",      icon: <MessageCircle size={13} />, interactive: true  },
+  stripe_product: { label: "Produit",       icon: <Package size={13} />, interactive: true  },
+  calendly:       { label: "Réservation",   icon: <Calendar size={13} />, interactive: true  },
+  contact_form:   { label: "Contact",       icon: <Mail size={13} />, interactive: true  },
+  video:          { label: "Vidéo",         icon: <Play size={13} />, interactive: true  },
+  google_maps:    { label: "Plan d'accès",          icon: <MapPin size={13} />, interactive: true  },
+  instagram_feed: { label: "Instagram",     icon: <Camera size={13} />, interactive: true  },
+  gallery:        { label: "Galerie",       icon: <Images size={13} />, interactive: true  },
+  profile:        { label: "Profil",        icon: <User size={13} />, interactive: false },
+  bio:            { label: "Présentation",           icon: <FileText size={13} />, interactive: false },
+  testimonials:   { label: "Avis",          icon: <Star size={13} />, interactive: false },
+  visit_counter:  { label: "Compteur",      icon: <BarChart2 size={13} />, interactive: false },
+  heading:        { label: "Titre",         icon: <Type size={13} />, interactive: false },
+  rich_text:      { label: "Texte",         icon: <AlignLeft size={13} />, interactive: false },
+  spacer:         { label: "Espaceur",      icon: <MoveVertical size={13} />, interactive: false },
+  divider:        { label: "Séparateur",    icon: <Minus size={13} />, interactive: false },
 }
 
-const getCfg = (type: string) => CFG[type] ?? { label: libelleDeBloc(type), icon: <Package size={13} />, color: "var(--accent)", interactive: true }
+const getCfg = (type: string) => CFG[type] ?? { label: libelleDeBloc(type), icon: <Package size={13} />, interactive: true }
 
 const PERIODS = [{ v: 7, l: "7\u00a0j" }, { v: 30, l: "30\u00a0j" }, { v: 90, l: "90\u00a0j" }]
 const SORTS   = [{ v: "clicks", l: "Clics" }, { v: "ctr", l: "Part de clics" }, { v: "count", l: "Blocs" }]
@@ -265,7 +265,7 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
                   <span style={{ flexShrink: 0, display: "inline-flex", color: MUTED }}>{row.cfg.icon}</span>
                   <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{row.cfg.label}</span>
                 </div>
-                <span className="az-cache" style={{ color: MUTED, fontSize: 11 }}>{row.count > 1 ? `${row.count} fois` : "1 fois"}</span>
+                <span className="az-cache" style={{ color: MUTED, fontSize: 12 }}>{row.count > 1 ? `${row.count} fois` : "1 fois"}</span>
                 <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700 }}>{row.clics}</span>
                 <span title={row.ctrIsReal ? "Part réelle : clics ÷ fois où le bloc a été vu" : "Estimation : clics ÷ vues de page (pas encore d'impressions mesurées)"}
                   style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
@@ -295,7 +295,7 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
             {[{ color: G, label: "Clics" }, { color: "var(--success)", label: "Part de clics" }].map((l, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <div style={{ width: 10, height: 10, borderRadius: "50%", background: l.color }} />
-                <span style={{ color: MUTED, fontSize: 11 }}>{l.label}</span>
+                <span style={{ color: MUTED, fontSize: 12 }}>{l.label}</span>
               </div>
             ))}
           </div>
