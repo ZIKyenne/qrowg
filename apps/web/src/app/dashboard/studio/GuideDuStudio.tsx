@@ -19,7 +19,7 @@ export function ToutCeQueFaitLeStudio({ envoi = false }: { envoi?: boolean }) {
   const [tout, setTout] = useState(false)
   return (
     <div>
-      <button type="button" className="da-btn-link" aria-expanded={tout} aria-controls="studio-tout" onClick={() => setTout(t => !t)} style={{ minHeight: 44, fontSize: 13 }}>
+      <button type="button" className="da-btn-link" aria-expanded={tout} aria-controls="studio-tout" onClick={() => setTout(t => !t)} style={{ minHeight: 44, fontSize: 13, color: "var(--ink)" }}>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>{tout ? <ChevronDown size={15} aria-hidden /> : <ChevronRight size={15} aria-hidden />}{tout ? "Refermer la liste" : "Tout ce que vous pouvez faire avec le Studio"}</span>
       </button>
       {tout && (

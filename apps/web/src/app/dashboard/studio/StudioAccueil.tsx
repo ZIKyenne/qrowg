@@ -377,7 +377,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
           <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 8 }}>
             {etapes.map(([t, d], i) => (
               <li key={t} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span aria-hidden style={{ width: 26, height: 26, borderRadius: 99, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, background: "var(--gold, #C9A84C)", color: "#111" }}>{i + 1}</span>
+                <span aria-hidden style={{ width: 26, height: 26, borderRadius: 99, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, background: "var(--surface-2, rgba(255,255,255,0.08))", border: "1px solid var(--line-strong, rgba(255,255,255,0.14))", color: "var(--ink)" }}>{i + 1}</span>
                 <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
                   <strong style={{ fontSize: 14 }}>{t}</strong>
                   <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.45 }}>{d}</span>
