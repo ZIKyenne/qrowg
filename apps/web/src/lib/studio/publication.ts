@@ -16,7 +16,7 @@ import "server-only"
 //     republie pas.
 //   · Les mêmes verrous que « C'est publié » (`publicationPossible`) : date à
 //     confirmer, conflit, alcool non relu, photo sans attestation → refus.
-//   · La formule Multi-sites seulement : un fichier d'essai (filigrane) ne
+//   · La formule Établissement seulement : un fichier d'essai (filigrane) ne
 //     sort jamais vers un réseau.
 //   · Le jeton est un moyen d'accès : chiffré en base (jeton.ts), déchiffré
 //     ici, jamais rendu, jamais dans une erreur.
@@ -95,7 +95,7 @@ export async function compteRelie(admin: Base, compte: string, maintenant: Date)
 
 export async function relierLeCompte(admin: Base, compte: string, code: string, env: EnvPublication, deps: Dependances = {}, maintenant = new Date()): Promise<{ ok: true; nom: string } | { ok: false; phrase: string }> {
   if (!publicationOuverte(env)) return { ok: false, phrase: "La publication directe n'est pas ouverte." }
-  if (!canStudio(await planDe(admin, compte))) return { ok: false, phrase: "La publication directe fait partie de la formule Multi-sites." }
+  if (!canStudio(await planDe(admin, compte))) return { ok: false, phrase: "La publication directe fait partie de la formule Établissement." }
   const r = await jetonDepuisLeCode(deps.appeler ?? appelParDefaut, { appId: env.appId!, appSecret: env.appSecret!, retour: retourDeConnexion(env), code }, maintenant)
   if (!r.ok) return { ok: false, phrase: r.phrase }
   const jeton = chiffrerLeJeton(r.jeton, compte, env.secret!)
@@ -172,7 +172,7 @@ export async function publier(admin: Base, a: { projetId: string; support: strin
   if (!format) return refus("Ce visuel ne se publie pas sur Instagram.")
   const { data: p } = await admin.from("studio_projets").select("*").eq("id", a.projetId).maybeSingle()
   if (!p) return refus("Cette annonce est introuvable.")
-  if (!canStudio(await planDe(admin, p.user_id))) return refus("La publication directe fait partie de la formule Multi-sites.")
+  if (!canStudio(await planDe(admin, p.user_id))) return refus("La publication directe fait partie de la formule Établissement.")
   const m = modele(p.modele_id, p.usage)
   if (!m || !m.formats.includes(format) || !supportsAttendus(m.formats).includes(a.support)) return refus("Ce visuel n'existe pas pour cette annonce.")
   if (!Number.isInteger(ecran) || ecran < 1 || ecran > ecransDu(m, format, p.faits)) return refus("Cet écran n'existe pas pour cette version.")

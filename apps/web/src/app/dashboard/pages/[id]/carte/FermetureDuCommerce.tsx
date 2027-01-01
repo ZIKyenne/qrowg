@@ -30,7 +30,7 @@ export function FermetureDuCommerce({ fermeture: depart, actions, lienEditeur }:
   const [fin, setFin] = useState(depart?.aujourdhui ?? "")
   const [envoi, setEnvoi] = useState<null | "jour" | "conges" | "rouvrir">(null)
   const [refus, setRefus] = useState("")
-  // Studio QRowg : lien vers les visuels préparés après ce geste (compte Multi-sites).
+  // Studio QRowg : lien vers les visuels préparés après ce geste (compte Établissement).
   const [studio, setStudio] = useState<string | null>(null)
 
   // Sans horaires, rien à fermer : on dit où les ajouter, en une ligne.

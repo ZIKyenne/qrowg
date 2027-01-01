@@ -2,7 +2,7 @@
 // publier, envoyer et imprimer. »
 //
 // Page serveur : session, espace (le propriétaire, comme pour les pages), puis
-// tout est lu SOUS RLS. Sans la formule Multi-sites : galerie et aperçu de
+// tout est lu SOUS RLS. Sans la formule Établissement : galerie et aperçu de
 // démonstration seulement — rien n'est enregistré. Avec `STUDIO_ESSAI=1` (v541),
 // ces comptes ont le vrai Studio en ESSAI : leurs annonces, fichiers en filigrane.
 // À l'ouverture, le filet reprend en arrière-plan les préparations de CET

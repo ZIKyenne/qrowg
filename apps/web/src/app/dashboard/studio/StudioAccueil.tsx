@@ -185,7 +185,7 @@ export function StudioAccueil(props: {
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {entete}
         <div className="qd-carte" style={{ padding: 14, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-          <p style={{ margin: 0, flex: 1, minWidth: 220, fontSize: 14 }}>Démonstration sur un commerce fictif. Les annonces enregistrées, la préparation après publication, les fichiers et le récapitulatif par e-mail sont inclus dans la formule Multi-sites.</p>
+          <p style={{ margin: 0, flex: 1, minWidth: 220, fontSize: 14 }}>Démonstration sur un commerce fictif. Les annonces enregistrées, la préparation après publication, les fichiers et le récapitulatif par e-mail sont inclus dans la formule Établissement.</p>
           <ButtonLink href="/upgrade?reason=studio" size="sm">Voir les formules</ButtonLink>
         </div>
         {/* On essaie avant d'acheter : le vrai « Créer », sur un commerce fictif, rien n'est enregistré. */}
@@ -219,7 +219,7 @@ export function StudioAccueil(props: {
       {props.essai && (
         <div className="qd-carte" data-essai style={{ padding: 14, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
           <p style={{ margin: 0, flex: 1, minWidth: 220, fontSize: 14 }}>{props.decompteEssai && <strong data-decompte>{props.decompteEssai} </strong>}{PHRASE_DE_L_ESSAI}</p>
-          <ButtonLink href="/upgrade?reason=studio" size="sm">Voir la formule Multi-sites</ButtonLink>
+          <ButtonLink href="/upgrade?reason=studio" size="sm">Voir la formule Établissement</ButtonLink>
         </div>
       )}
       {avecGuide && <GuideDuStudio onAller={changerOnglet} envoi={!!props.envoiDisponible} etat={guide} />}

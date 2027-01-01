@@ -221,7 +221,7 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
     limits: { pages: 10, views: null, qr: null, dyn: 20, team: null },
     caps: { printStudio: true, qrStudioAdvanced: true, ai: true, removeBranding: true, pageIntro: true, exportFormats: ["png", "png-t", "webp", "svg", "pdf"],
             dynStatsDetaillees: true, dynDomaineMarque: true, dynSecuriteLien: true, dynEnMasse: false, apiAppelsMois: 1000 },
-    features: ["10 QR de page actifs", "QR vers un lien : illimités, dont 20 modifiables après impression", "Sans mention QRowg", "Votre propre nom de domaine", "Statistiques des QR, export et rapports", "QR personnalisé : couleurs, formes, logo"],
+    features: ["10 QR de page actifs", "Studio : visuels pour les réseaux et l'écran TV", "QR vers un lien : illimités, dont 20 modifiables après impression", "Sans mention QRowg", "Votre propre nom de domaine", "Statistiques des QR, export et rapports", "QR personnalisé : couleurs, formes, logo"],
     perks: [
       { text: "10 QR de page actifs, de quoi couvrir un commerce entier", included: true, preuve: "limits.pages", groupe: "Pages" },
       { text: "Vues illimitées", included: true, preuve: "limits.views", groupe: "Pages" },
@@ -236,6 +236,7 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
       { text: "Votre propre nom de domaine", included: true, preuve: "caps.dynDomaineMarque", groupe: "Image de marque" },
       { text: "QR personnalisé : couleurs, formes, logo", included: true, preuve: "caps.qrStudioAdvanced", groupe: "Outils" },
       { text: "Atelier d'impression", included: true, preuve: "caps.printStudio", groupe: "Outils" },
+      { text: "Studio : visuels pour les réseaux et l'écran TV", included: true, preuve: "produit:app/dashboard/studio/page.tsx", groupe: "Outils" },
       { text: "Tous les modèles", included: true, preuve: "produit:app/dashboard/templates/page.tsx", groupe: "Pages" },
       { text: "Génération de page par IA", included: true, preuve: "caps.ai", groupe: "Outils" },
       { text: "Fichiers pour l'imprimeur : PDF HD, SVG, PNG sans fond", included: true, preuve: "caps.exportFormats", groupe: "Outils" },
@@ -360,11 +361,13 @@ export const canDynMasse = (id?: string | null): boolean => getPlan(id).caps.dyn
 // Accès à l'API publique (clés qrk_ + endpoints /v1) : réservé Pro et Business.
 export const canApi = (id?: string | null): boolean => PLAN_RANK[getPlan(id).id] >= PLAN_RANK.pro
 // Studio QRowg (projets persistants, préparation après publication, packs,
-// récapitulatif) : réservé au palier le plus haut, « Multi-sites » (`business`).
+// récapitulatif, écran de la salle) : dès « Établissement » (`pro`). Décision du
+// 1er janv. 2027 (feuille de route) : c'est l'argument de vente de la formule
+// principale, il n'a pas à être réservé au palier le plus haut.
 // La galerie et l'aperçu de démonstration restent visibles de tous.
 // v541 : avec `STUDIO_ESSAI=1`, les autres formules ont un ESSAI à filigrane —
 // la règle complète est dans `lib/studio/acces.ts` ; `canStudio` reste « le Studio complet ».
-export const canStudio = (id?: string | null): boolean => PLAN_RANK[getPlan(id).id] >= PLAN_RANK.business
+export const canStudio = (id?: string | null): boolean => PLAN_RANK[getPlan(id).id] >= PLAN_RANK.pro
 // Plafond mensuel d'appels API du plan (null = pas d'accès API).
 export const apiQuotaMensuel = (id?: string | null): number | null => getPlan(id).caps.apiAppelsMois
 export const canExport = (id: string | null | undefined, fmt: ExportFormat): boolean => getPlan(id).caps.exportFormats.includes(fmt)
@@ -432,7 +435,7 @@ const LIGNES_COMPARATIF: LigneComparatif[] = [
   { feature: "…dont modifiables après impression", lire: p => p.limits.dyn === null ? "Illimités" : String(p.limits.dyn) },
   { feature: "Personnalisation du QR", lire: p => p.caps.qrStudioAdvanced ? "Couleurs, formes, logo" : "De base" },
   { feature: "Atelier d'impression", lire: p => p.caps.printStudio ? "Inclus" : NON },
-  // La promesse de l'accueil (réseaux et écran TV) : le Studio, palier Multi-sites (canStudio).
+  // La promesse de l'accueil (réseaux et écran TV) : le Studio, dès Établissement (canStudio).
   { feature: "Visuels réseaux et écran TV (Studio)", lire: p => PLAN_ORDER.indexOf(p.id) >= PLAN_ORDER.indexOf("business") ? OUI : NON },
   { feature: "Statistiques des pages", lire: () => "Jour, appareil, pays" },
   { feature: "Statistiques des QR vers un lien", lire: p => p.caps.dynStatsDetaillees ? "Détaillées + export" : "Total et dernier scan" },

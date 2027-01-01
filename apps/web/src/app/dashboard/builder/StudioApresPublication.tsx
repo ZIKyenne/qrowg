@@ -1,6 +1,6 @@
 "use client"
 
-// Après une publication réussie d'un compte Multi-sites : le Studio QRowg a pris
+// Après une publication réussie d'un compte Établissement : le Studio QRowg a pris
 // le changement en compte. Un lien, rien de plus — la préparation se fait en
 // arrière-plan et ne retarde pas la publication.
 

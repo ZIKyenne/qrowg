@@ -352,8 +352,8 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
             // Horaires et programme se LISENT sur la page : sans page publiée, rien à écrire ici.
             <>
               <p style={{ margin: 0, fontSize: 14 }}>{CE_QUE_LA_PAGE_DONNE[annonce.page!]}</p>
-              <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{demo ? "Avec Multi-sites, le Studio les reprend de votre page publiée et les tient à jour à chaque publication." : "Publiez d'abord votre page : le Studio les reprendra et les tiendra à jour à chaque publication."}</p>
-              {demo ? <div><ButtonLink href="/upgrade?reason=studio">Voir la formule Multi-sites</ButtonLink></div> : <div><ButtonLink href="/dashboard/pages" variant="secondary">Aller à Mes pages</ButtonLink></div>}
+              <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{demo ? "Avec la formule Établissement, le Studio les reprend de votre page publiée et les tient à jour à chaque publication." : "Publiez d'abord votre page : le Studio les reprendra et les tiendra à jour à chaque publication."}</p>
+              {demo ? <div><ButtonLink href="/upgrade?reason=studio">Voir la formule Établissement</ButtonLink></div> : <div><ButtonLink href="/dashboard/pages" variant="secondary">Aller à Mes pages</ButtonLink></div>}
             </>
           ) : sourceEffective === "page" ? (
             <>
@@ -473,7 +473,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
               {refus && <p {...propsAnnonce("erreur")} style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
               {demo ? (
                 <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-                  <ButtonLink href="/upgrade?reason=studio" variant="secondary">Enregistrer et publier : formule Multi-sites</ButtonLink>
+                  <ButtonLink href="/upgrade?reason=studio" variant="secondary">Enregistrer et publier : formule Établissement</ButtonLink>
                   <span style={{ fontSize: 13, color: MUTED }}>Essai sur un commerce fictif : rien n&apos;est enregistré.</span>
                 </div>
               ) : <div><Button type="submit" loading={enCours === "main"}>Créer l&apos;annonce</Button></div>}

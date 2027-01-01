@@ -389,11 +389,11 @@ describe("Studio — cloisonnement", () => {
     expect(await marquerSupport(P, "story", "publie")).toEqual({ ok: true })
   })
 
-  it("formule passée sous Multi-sites : consultation et téléchargement gardés, plus aucune génération", async () => {
-    banc.base.profiles[0].plan = "pro"
+  it("formule passée sous Établissement : consultation et téléchargement gardés, plus aucune génération", async () => {
+    banc.base.profiles[0].plan = "starter"
     banc.session = ALICE
     expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
-    expect(await genererExport(P, "post")).toMatchObject({ ok: false, phrase: expect.stringMatching(/Multi-sites/) })
+    expect(await genererExport(P, "post")).toMatchObject({ ok: false, phrase: expect.stringMatching(/Établissement/) })
     expect(await enregistrerPreferences({ envoiAuto: true })).toMatchObject({ ok: false })
     expect(banc.rendus).toBe(0)
   })
@@ -416,7 +416,7 @@ describe("Studio — cloisonnement", () => {
   })
 
   it("J10 : sans formule, aucune action ne crée de version (elle resterait sans fichiers) ; les fichiers d'avant restent téléchargeables", async () => {
-    banc.base.profiles[0].plan = "pro"
+    banc.base.profiles[0].plan = "starter"
     banc.session = ALICE
     const avant = banc.base.studio_projets[0].version
     for (const [nom, r] of [
@@ -424,7 +424,7 @@ describe("Studio — cloisonnement", () => {
       ["confirmerLaDate", await confirmerLaDate(P, avant)],
       ["attesterPhoto", await attesterPhoto(P, avant, "sans")],
       ["enregistrerProjet", await enregistrerProjet(P, avant, { faits: { message: "x" } })],
-    ] as const) expect(r, nom).toMatchObject({ ok: false, phrase: expect.stringMatching(/Multi-sites/) })
+    ] as const) expect(r, nom).toMatchObject({ ok: false, phrase: expect.stringMatching(/Établissement/) })
     expect(banc.base.studio_projets[0].version).toBe(avant)
     expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
   })

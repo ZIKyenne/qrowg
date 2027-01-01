@@ -321,7 +321,7 @@ describe("Publication directe — les verrous", () => {
   }
 
   it("une formule sans Studio complet ne publie pas, même avec un compte relié", async () => {
-    for (const plan of ["free", "starter", "pro", null]) { base.profiles[0].plan = plan; await sansAppel(/Multi-sites/) }
+    for (const plan of ["free", "starter", null]) { base.profiles[0].plan = plan; await sansAppel(/Établissement/) }
   })
 
   it("un fichier d'essai (filigrane) ne sort jamais vers Instagram", async () => {

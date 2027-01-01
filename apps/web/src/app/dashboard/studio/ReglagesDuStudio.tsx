@@ -46,7 +46,7 @@ const RETOUR_INSTAGRAM: Record<string, string> = {
   relie: "Compte Instagram relié.",
   refuse: "Vous avez refusé l'accès chez Instagram : rien n'a été relié.",
   echec: "La connexion à Instagram n'a pas abouti. Vérifiez que le compte est un compte professionnel, puis réessayez.",
-  formule: "La publication directe fait partie de la formule Multi-sites.",
+  formule: "La publication directe fait partie de la formule Établissement.",
   role: "Relier un compte se fait par le propriétaire du compte ou un administrateur de l'équipe.",
   debit: "Beaucoup de tentatives en peu de temps. Réessayez dans une heure.",
 }

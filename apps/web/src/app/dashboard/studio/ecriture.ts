@@ -31,7 +31,7 @@ import { refusDuPoidsImporte } from "@/lib/studio/photoImportee"
 export type Refus = { ok: false; phrase: string; pause?: true }
 export const REFUS_SESSION: Refus = { ok: false, phrase: "Votre session a expiré. Reconnectez-vous puis réessayez." }
 export const REFUS_ACCES: Refus = { ok: false, phrase: "Cette annonce est introuvable, ou votre compte n'y a pas accès." }
-export const REFUS_FORMULE: Refus = { ok: false, phrase: "Le Studio est inclus dans la formule Multi-sites. Vos annonces restent consultables, mais aucune nouvelle n'est générée." }
+export const REFUS_FORMULE: Refus = { ok: false, phrase: "Le Studio est inclus dans la formule Établissement. Vos annonces restent consultables, mais aucune nouvelle n'est générée." }
 export const REFUS_RESEAU: Refus = { ok: false, phrase: "L'enregistrement a échoué. Vérifiez votre connexion puis réessayez." }
 export const REFUS_ROLE: Refus = { ok: false, phrase: "Votre rôle dans l'équipe permet de consulter le Studio, pas de le modifier. Demandez au propriétaire du compte de vous passer « éditeur »." }
 export const REFUS_REGLAGES: Refus = { ok: false, phrase: "Le destinataire des récapitulatifs et l'envoi automatique se règlent par le propriétaire du compte ou un administrateur de l'équipe." }

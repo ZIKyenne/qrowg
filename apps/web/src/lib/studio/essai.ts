@@ -29,8 +29,8 @@ export function bilanDeLEssai(e: EssaiLu, maintenant: Date): BilanDEssai {
   return { joursRestants, annoncesRestantes, termine: joursRestants === 0, plein: annoncesRestantes === 0 }
 }
 
-export const REFUS_ESSAI_TERMINE = "Votre essai du Studio est terminé : vos annonces et leurs fichiers restent là. La formule Multi-sites permet d'en préparer de nouveaux."
-export const REFUS_ESSAI_PLEIN = `L'essai du Studio offre ${ESSAI_ANNONCES} annonces à la fois : supprimez-en une, ou passez à la formule Multi-sites pour en créer d'autres.`
+export const REFUS_ESSAI_TERMINE = "Votre essai du Studio est terminé : vos annonces et leurs fichiers restent là. La formule Établissement permet d'en préparer de nouveaux."
+export const REFUS_ESSAI_PLEIN = `L'essai du Studio offre ${ESSAI_ANNONCES} annonces à la fois : supprimez-en une, ou passez à la formule Établissement pour en créer d'autres.`
 
 /** La phrase qui refuse une NOUVELLE annonce en essai, ou null. Pure. */
 export function refusDeCreationEnEssai(b: BilanDEssai): string | null {

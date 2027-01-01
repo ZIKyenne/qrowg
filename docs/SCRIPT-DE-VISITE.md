@@ -65,4 +65,4 @@ Remplis une ligne du tableau `docs/suivi-demarchage.csv` :
 
 - Aucun chiffre inventé (« +30 % de ventes »), et aucun client cité sans son accord.
 - Pas de jargon : on ne dit pas « QR dynamique », « page », « bloc » ni « plateforme ». On dit « votre carte », « vos soirées », « vos QR ».
-- Pas de promesse sur une fonction éteinte ou payante sans le préciser. Le Studio et l'écran TV sont aujourd'hui dans la formule Multi-sites.
+- Pas de promesse sur une fonction éteinte ou payante sans le préciser. Le Studio et l'écran TV sont dans la formule Établissement.

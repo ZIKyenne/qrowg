@@ -1,7 +1,7 @@
 // acces.ts — qui a droit à quoi dans le Studio (v541, étape 6).
 //
 // Trois réponses, décidées ICI et nulle part ailleurs :
-//   · « complet » : la formule Multi-sites (`canStudio`). Tout le Studio.
+//   · « complet » : la formule Établissement (`canStudio`). Tout le Studio.
 //   · « essai »   : toute autre formule, quand `STUDIO_ESSAI=1`. Le compte voit
 //     SES annonces, tirées de SA page, et peut les préparer — chaque fichier
 //     porte un filigrane (filigrane.ts). Restent à la formule : le fichier pour
@@ -30,5 +30,5 @@ export function accesAuStudio(plan: string | null | undefined, drapeau: string |
 export const studioPermis = (plan: string | null | undefined, drapeau: string | undefined): boolean => accesAuStudio(plan, drapeau) !== "aucun"
 
 /** Ce que l'essai laisse à la formule, dit tel quel à l'écran. */
-export const PHRASE_DE_L_ESSAI = "Essai du Studio : vos fichiers portent un filigrane. La formule Multi-sites l'enlève et ajoute le fichier pour l'imprimeur, l'écran de la salle et la préparation dès la publication."
-export const REFUS_IMPRIMEUR_EN_ESSAI = "Le fichier pour l'imprimeur fait partie de la formule Multi-sites."
+export const PHRASE_DE_L_ESSAI = "Essai du Studio : vos fichiers portent un filigrane. La formule Établissement l'enlève et ajoute le fichier pour l'imprimeur, l'écran de la salle et la préparation dès la publication."
+export const REFUS_IMPRIMEUR_EN_ESSAI = "Le fichier pour l'imprimeur fait partie de la formule Établissement."

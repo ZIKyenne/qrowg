@@ -38,7 +38,7 @@ export function ArdoiseDuJour({ ardoise: depart, ecrire, enLigne, prixVoisin }: 
   const [lignes, setLignes] = useState<PlatSaisi[]>([VIDE])
   const [envoi, setEnvoi] = useState(false)
   const [refus, setRefus] = useState("")
-  // Studio QRowg (v534) : lien vers l'annonce « Menu du jour » proposée après ce geste (compte Multi-sites).
+  // Studio QRowg (v534) : lien vers l'annonce « Menu du jour » proposée après ce geste (compte Établissement).
   const [studio, setStudio] = useState<string | null>(null)
   const refPremier = useRef<HTMLInputElement>(null)
 

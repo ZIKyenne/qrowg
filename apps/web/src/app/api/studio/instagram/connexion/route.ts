@@ -2,7 +2,7 @@
 //
 // Éteint sans `STUDIO_PUBLICATION=1` et l'application Meta : la route répond
 // alors comme si elle n'existait pas. Session obligatoire (`getUser()` dans
-// `espaceStudio`), formule Multi-sites, et rôle propriétaire ou administrateur :
+// `espaceStudio`), formule Établissement, et rôle propriétaire ou administrateur :
 // relier un compte donne au Studio le droit de publier au nom du commerce.
 // L'« état » signé (dix minutes) lie le retour à CETTE personne et à CE compte.
 

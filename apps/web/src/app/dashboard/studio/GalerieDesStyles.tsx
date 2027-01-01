@@ -299,7 +299,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
       {ouvert && (
         <DetailDuStyle c={ouvert} identite={identite} couleursPage={auxCouleursDeLaPage} onCouleurs={setVue} raison={ouvert.id === saison?.id ? saison.raison : raisonDe.get(ouvert.id)} onClose={() => setOuvert(null)}
           etoile={<EtoileFavori c={ouvert} favori={favoris.includes(ouvert.id)} onBasculer={basculerFavori} />}
-          action={!peutChoisir ? <ButtonLink href="/upgrade?reason=studio">Créer avec ce style : formule Multi-sites</ButtonLink> : actuel?.id !== ouvert.id ? <Button loading={enCours === ouvert.id} onClick={() => choisir(ouvert)}>{auxCouleursDeLaPage && ouvert.ambiance ? "Utiliser à mes couleurs pour mes annonces" : "Utiliser pour mes prochaines annonces"}</Button> : <Badge tone="accent">Style par défaut</Badge>} />
+          action={!peutChoisir ? <ButtonLink href="/upgrade?reason=studio">Créer avec ce style : formule Établissement</ButtonLink> : actuel?.id !== ouvert.id ? <Button loading={enCours === ouvert.id} onClick={() => choisir(ouvert)}>{auxCouleursDeLaPage && ouvert.ambiance ? "Utiliser à mes couleurs pour mes annonces" : "Utiliser pour mes prochaines annonces"}</Button> : <Badge tone="accent">Style par défaut</Badge>} />
       )}
     </div>
   )
