@@ -33,23 +33,23 @@ export type RecentScan = {
 // -- Activity Log -------------------------------------------------------------
 
 // Config d'affichage par type d'evenement
-export const ACTIVITY_CFG: Record<ActivityEventType, { icon: any; color: string; bg: string }> = {
-  page_created:       { icon: FileEdit,  color: "var(--accent)",  bg: "color-mix(in srgb, var(--accent) 10%, transparent)"  },
-  page_published:     { icon: CheckCircle,color: "var(--success)", bg: "rgba(57,255,143,0.1)"  },
-  page_updated:       { icon: FileEdit,  color: "var(--accent)",  bg: "color-mix(in srgb, var(--accent) 10%, transparent)"  },
-  qr_created:         { icon: QrCode,    color: "var(--accent)",  bg: "color-mix(in srgb, var(--accent) 10%, transparent)"  },
-  qr_customized:      { icon: Settings,  color: "var(--accent)",  bg: "color-mix(in srgb, var(--accent) 10%, transparent)"  },
-  qr_scanned:         { icon: ScanLine,      color: "var(--success)",  bg: "rgba(57,255,143,0.1)"  },
-  qr_downloaded:      { icon: Download,  color: "var(--accent)",  bg: "color-mix(in srgb, var(--accent) 10%, transparent)"  },
-  plan_changed:       { icon: Activity,       color: "var(--accent)",  bg: "color-mix(in srgb, var(--accent) 10%, transparent)"  },
-  referral_validated: { icon: Award,     color: "var(--accent)",  bg: "color-mix(in srgb, var(--accent) 10%, transparent)"  },
-  profile_updated:    { icon: Settings,  color: "#A8A190",  bg: "rgba(138,132,120,0.1)" },
-  template_used:      { icon: Tag,       color: "var(--accent)",  bg: "color-mix(in srgb, var(--accent) 10%, transparent)"  },
-  api_key_created:    { icon: Key,       color: "var(--accent)",  bg: "color-mix(in srgb, var(--accent) 10%, transparent)"  },
-  export_done:        { icon: Download,  color: "var(--accent)",  bg: "color-mix(in srgb, var(--accent) 10%, transparent)"  },
-  page_deleted:       { icon: Trash2,    color: "#A8A190",  bg: "rgba(138,132,120,0.1)" },
-  domain_added:       { icon: Globe,     color: "var(--accent)",  bg: "color-mix(in srgb, var(--accent) 10%, transparent)"  },
-  avatar_updated:     { icon: User,      color: "#A8A190",  bg: "rgba(138,132,120,0.1)" },
+export const ACTIVITY_CFG: Record<ActivityEventType, { icon: any }> = {
+  page_created:       { icon: FileEdit },
+  page_published:     { icon: CheckCircle },
+  page_updated:       { icon: FileEdit },
+  qr_created:         { icon: QrCode },
+  qr_customized:      { icon: Settings },
+  qr_scanned:         { icon: ScanLine },
+  qr_downloaded:      { icon: Download },
+  plan_changed:       { icon: Activity },
+  referral_validated: { icon: Award },
+  profile_updated:    { icon: Settings },
+  template_used:      { icon: Tag },
+  api_key_created:    { icon: Key },
+  export_done:        { icon: Download },
+  page_deleted:       { icon: Trash2 },
+  domain_added:       { icon: Globe },
+  avatar_updated:     { icon: User },
 }
 
 export const ACTIVITY_FILTER_OPTS = [

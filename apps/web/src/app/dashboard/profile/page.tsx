@@ -1143,8 +1143,8 @@ export default function ProfilePage() {
                                     <div style={{ position:"absolute", left:15, top:34, bottom:-1, width:1, background:"rgba(255,255,255,0.06)", zIndex:0 }}/>
                                   )}
                                   {/* Icone */}
-                                  <div style={{ width:32, height:32, borderRadius:9, background:cfg.bg, border:`1px solid color-mix(in srgb, ${cfg.color} 15%, transparent)`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, zIndex:1, position:"relative" as const }}>
-                                    <Icon size={14} color={cfg.color}/>
+                                  <div style={{ width:32, height:32, borderRadius:9, background:"var(--surface-2)", border:"1px solid var(--line)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, zIndex:1, position:"relative" as const }}>
+                                    <Icon size={14} color="var(--muted)"/>
                                   </div>
                                   {/* Contenu */}
                                   <div style={{ flex:1, paddingTop:6, paddingBottom:isLast?0:10 }}>
@@ -1153,7 +1153,7 @@ export default function ProfilePage() {
                                         <p style={{ color:"var(--ink)", fontSize:12, fontWeight:600, margin:"0 0 2px", display:"flex", alignItems:"center", gap:6 }}>
                                           {evt.title}
                                           {evt.entity_label && (
-                                            <span style={{ color:cfg.color, fontSize:11.5, fontWeight:400, background:cfg.bg, padding:"1px 6px", borderRadius:4, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const, maxWidth:120 }}>
+                                            <span style={{ color:MUTED, fontSize:12, fontWeight:400, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const, maxWidth:120 }}>
                                               {evt.entity_label}
                                             </span>
                                           )}
@@ -1163,7 +1163,7 @@ export default function ProfilePage() {
                                         )}
                                       </div>
                                       <div style={{ display:"flex", alignItems:"center", gap:6, flexShrink:0 }}>
-                                        <span style={{ color:MUTED, fontSize:11, whiteSpace:"nowrap" as const }}>{timeAgo(evt.created_at)}</span>
+                                        <span style={{ color:MUTED, fontSize:12, whiteSpace:"nowrap" as const }}>{timeAgo(evt.created_at)}</span>
                                         {href && (
                                           <a href={href} style={{ color:MUTED, display:"flex", alignItems:"center" }}>
                                             <ExternalLink size={10}/>
@@ -1181,7 +1181,7 @@ export default function ProfilePage() {
 
                       {/* Pagination */}
                       {hasMore && (
-                        <Button type="button" onClick={() => setActivityPage(p => p + 1)} variant="ghost" size="sm">Voir plus ({filtered.length - paginated.length} evenements)</Button>
+                        <Button type="button" onClick={() => setActivityPage(p => p + 1)} variant="ghost" size="sm">Voir plus ({filtered.length - paginated.length} événements)</Button>
                       )}
                     </div>
                   )}
@@ -1301,11 +1301,11 @@ export default function ProfilePage() {
                       return (
                         <div key={r.id || i} style={{ display:"flex", alignItems:"center", gap:10, padding:"9px 0", borderBottom:isLast?"none":"1px solid rgba(255,255,255,0.04)" }}>
                           {/* Avatar initiales anonyme */}
-                          <div style={{ width:30, height:30, borderRadius:"50%", background:`color-mix(in srgb, ${scfg.color} 9%, transparent)`, border:`1px solid color-mix(in srgb, ${scfg.color} 19%, transparent)`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, fontSize:12 }}>
+                          <div style={{ width:30, height:30, borderRadius:"50%", background:"var(--surface-2)", border:"1px solid var(--line)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, fontSize:12 }}>
                             <User size={14} color="var(--muted)" aria-hidden="true" />
                           </div>
                           <div style={{ flex:1, minWidth:0 }}>
-                            <p style={{ color:"var(--ink)", fontSize:13, fontWeight:600, margin:"0 0 1px" }}>Filleul #{i+1}</p>
+                            <p style={{ color:"var(--ink)", fontSize:13, fontWeight:600, margin:"0 0 1px" }}>Filleul {i+1}</p>
                             <p style={{ color:MUTED, fontSize:12, margin:0 }}>{formatDate(r.created_at)}{r.reward_months ? ` · +${r.reward_months} mois offert${r.reward_months > 1 ? "s" : ""}` : ""}</p>
                           </div>
                           <span style={{ display:"inline-flex", alignItems:"center", gap:5, fontSize:12, color:scfg.color, fontWeight:600, flexShrink:0 }}>

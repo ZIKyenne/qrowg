@@ -10,7 +10,7 @@ import type { ReactNode, CSSProperties } from "react"
 export default function NextStepCard({
   icon, children, ctaLabel, href, onClick, animationDelay, ton = "primaire",
 }: {
-  icon: ReactNode           // emoji (string) ou icône lucide — les deux rendent dans la pastille
+  icon: ReactNode           // icône lucide, posée sans cadre (1er janv. : plus de carré d'icône)
   children: ReactNode
   ctaLabel: string
   href?: string
@@ -32,9 +32,9 @@ export default function NextStepCard({
       display: "flex", alignItems: "center", gap: 13, flexWrap: "wrap",
       padding: "14px 18px", borderRadius: 14, animationDelay,
       background: "var(--surface)",
-      border: "1px solid color-mix(in srgb, var(--accent) 22%, var(--surface-2))",
+      border: "1px solid var(--line-strong)",
     }}>
-      <span style={{ width: 36, height: 36, flexShrink: 0, borderRadius: 9, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 17, color: "var(--ink)", background: "var(--surface-2)", border: "1px solid var(--line-strong)" }}>{icon}</span>
+      <span aria-hidden style={{ flexShrink: 0, display: "inline-flex", color: "var(--muted)" }}>{icon}</span>
       <p style={{ flex: 1, minWidth: 160, margin: 0, color: "var(--muted)", fontSize: 14, lineHeight: 1.5 }}>{children}</p>
       {href
         ? <Link href={href} className={classeCta} style={cta}><span>{ctaLabel}</span> <ArrowRight className="da-ic da-ic-arrow" size={14} strokeWidth={2.5} /></Link>
