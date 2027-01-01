@@ -170,8 +170,8 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
       {planInfo.max !== -1 && planInfo.max > 0 && (
         <div style={{ marginBottom:16 }}>
           <div style={{ display:"flex", justifyContent:"space-between", marginBottom:5 }}>
-            <span style={{ color:MUTED, fontSize:11 }}>Utilisation</span>
-            <span style={{ color: atLimit ? "var(--danger)" : G, fontSize:11, fontWeight:700 }}>
+            <span style={{ color:MUTED, fontSize:12 }}>Utilisation</span>
+            <span style={{ color: atLimit ? "var(--danger)" : G, fontSize:12, fontWeight:700 }}>
               {domains.length}/{planInfo.max}
             </span>
           </div>
@@ -180,7 +180,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
           </div>
           {atLimit && (
             <div style={{ marginTop:8, display:"flex", alignItems:"center", gap:7, padding:"8px 12px", background: "var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:8 }}>
-              <span style={{ color:MUTED, fontSize:11 }}>
+              <span style={{ color:MUTED, fontSize:12 }}>
                 Limite atteinte · <a href="/upgrade" style={{ color:G, textDecoration:"none", fontWeight:600 }}>Passer à la formule {PLANS.business.label} pour des domaines illimités</a>
               </span>
             </div>

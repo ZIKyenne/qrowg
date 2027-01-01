@@ -258,8 +258,8 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
             </div>
             {sorted.slice(0, 8).map((row, i) => (
               <div key={row.type} className="az-ligne" style={{ display: "grid", gridTemplateColumns: "28px 1fr 60px 70px 70px 110px", gap: 8, alignItems: "center", padding: "9px 8px", background: i % 2 === 0 ? "rgba(255,255,255,0.02)" : "transparent", borderRadius: 8, marginTop: 2 }}>
-                <span style={{ color: MUTED, fontSize: 11, fontWeight: 600, textAlign: "center" }}>
-                  {"#" + (i + 1)}
+                <span style={{ color: MUTED, fontSize: 12, fontWeight: 600, textAlign: "center" }}>
+                  {i + 1}
                 </span>
                 <div style={{ display: "flex", alignItems: "center", gap: 7, overflow: "hidden" }}>
                   <span style={{ flexShrink: 0, display: "inline-flex", color: MUTED }}>{row.cfg.icon}</span>

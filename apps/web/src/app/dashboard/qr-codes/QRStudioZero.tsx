@@ -731,7 +731,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
               ) : (
                 <Button type="button" variant="secondary" onClick={() => logoInput.current?.click()} size="sm" fullWidth leftIcon={<Plus size={14} aria-hidden />}>Ajouter un logo</Button>
               )}
-              {logoErr && <p {...propsAnnonce("erreur")} style={{ margin: "6px 0 0", fontSize: 11, color: "var(--danger)" }}>{logoErr}</p>}
+              {logoErr && <p {...propsAnnonce("erreur")} style={{ margin: "6px 0 0", fontSize: 12, color: "var(--danger)" }}>{logoErr}</p>}
             </section>
 
             {/* AVANCÉ (drawer discret) */}
@@ -821,7 +821,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
               </div>
             )}
             {/* Vague 3 : la phrase dit ce qui se passe VRAIMENT — avant, rien n'était relu. */}
-            <p data-relecture={reluOk ? "ok" : ""} style={{ margin: "6px 0 0", fontSize: 11, color: "var(--success)", display: "flex", alignItems: "center", gap: 6 }}><Check size={13} /> {reluOk ? "Dernier fichier relu par un décodeur : il mène bien à votre QR." : "Chaque fichier est relu par un décodeur avant de partir."}</p>
+            <p data-relecture={reluOk ? "ok" : ""} style={{ margin: "6px 0 0", fontSize: 12, color: "var(--success)", display: "flex", alignItems: "center", gap: 6 }}><Check size={13} /> {reluOk ? "Dernier fichier relu par un décodeur : il mène bien à votre QR." : "Chaque fichier est relu par un décodeur avant de partir."}</p>
             <BoutonPlanche verrou={verrouDeLaPlanche} onOuvrir={() => { setDlOpen(false); setPlancheOuverte(true) }} />
           </div>
         </div>
