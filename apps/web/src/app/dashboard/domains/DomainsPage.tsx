@@ -315,9 +315,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
 
                       {/* Ligne principale */}
                       <div className="ligne-actions" style={{ display:"flex", alignItems:"center", gap:12, padding:"16px 18px" }}>
-                        <div style={{ width:36, height:36, background:"rgba(255,255,255,0.04)", borderRadius:9, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                          <Globe size={16} color={rec.verified?"var(--ink)":MUTED}/>
-                        </div>
+                        {/* Plus de globe en tête de chaque ligne : toutes les lignes sont des domaines, il n'apprenait rien. */}
                         <div className="ligne-actions__texte" style={{ flex:1, minWidth:0 }}>
                           {/* 1er janv. 2027 : le nom seul sur sa ligne, puis l'état en point + mot,
                               comme dans Mes pages — plus de pastilles empilées. */}
