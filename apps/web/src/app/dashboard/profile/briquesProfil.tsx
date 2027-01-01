@@ -8,18 +8,16 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import { dateLisible } from "@/lib/jourDuCommerce"
 import { largeurDuContenu } from "@/lib/largeurDesEcrans"
 
-const G     = "var(--accent)"
 const MUTED = "var(--muted)"
 const SURF  = "var(--surface)"
 const SURF2 = "var(--surface-2)"
 
 // SectionCard = primitive partagée (components/ui/SettingsSection). `color` n'est plus
 // lu : l'icône est grise, l'or reste aux actions (maquette « nouvelle direction »).
-export function SectionCard({ title, icon: Icon, color: _color = G, children, action, tag }: {
-  title: string; icon: any; color?: string; children: React.ReactNode
+export function SectionCard({ title, icon: Icon, children, action, tag }: {
+  title: string; icon: any; children: React.ReactNode
   action?: React.ReactNode; tag?: string
 }) {
-  void _color
   return <SettingsSection title={title} icon={<Icon size={15} />} action={action} tag={tag} gap={0}>{children}</SettingsSection>
 }
 

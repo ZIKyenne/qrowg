@@ -882,7 +882,7 @@ export default function ProfilePage() {
 
           {/* 1. IDENTITE */}
           {ptab === "identite" && (
-          <SectionCard title="Photo et nom" icon={User} color={G}
+          <SectionCard title="Photo et nom" icon={User}
             >
             <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
 
@@ -1045,7 +1045,7 @@ export default function ProfilePage() {
 
           {/* 2. ACTIVITE RECENTE */}
           {ptab === "identite" && (
-          <SectionCard title="Activité récente" icon={Clock} color="var(--accent)"
+          <SectionCard title="Activité récente" icon={Clock}
             action={
               <a href="/dashboard/analytics" style={{ color:MUTED, fontSize:11, display:"flex", alignItems:"center", gap:3, textDecoration:"none" }}>
                 Tout voir <ChevronRight size={12}/>
@@ -1193,7 +1193,7 @@ export default function ProfilePage() {
 
           {/* 3. PARRAINAGE */}
           {ptab === "parrainage" && (
-          <SectionCard title="Programme de parrainage" icon={Gift} color="var(--accent)">
+          <SectionCard title="Programme de parrainage" icon={Gift}>
             <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
 
               {/* Etapes visuelles */}
@@ -1351,7 +1351,7 @@ export default function ProfilePage() {
               suppression du compte vivent dans Paramètres — un seul endroit pour le compte.
               Le Profil garde ce qui dit QUI vous êtes : identité, parrainage, consommation, API. */}
           {ptab === "abonnement" && (
-          <SectionCard title="Votre formule" icon={CreditCard} color={pc}>
+          <SectionCard title="Votre formule" icon={CreditCard}>
             <p style={{ color:MUTED, fontSize:13, margin:"0 0 12px", lineHeight:1.5 }}>Formule {getPlan(currentPlan).label}. Factures, moyen de paiement, changement de formule et résiliation se gèrent dans Compte, rubrique Facturation.</p>
             <a href="/dashboard/settings" className="da-btn-ghost da-btn-ghost--sm" style={{ justifyContent:"center" }}><CreditCard size={13}/> <span>Gérer l&apos;abonnement</span></a>
           </SectionCard>
@@ -1359,7 +1359,7 @@ export default function ProfilePage() {
 
           {/* CONSOMMATION */}
           {ptab === "abonnement" && (
-          <SectionCard title="Consommation" icon={TrendingUp} color="var(--accent)">
+          <SectionCard title="Consommation" icon={TrendingUp}>
             {statsLoading ? (
               <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
                 {[...Array(3)].map((_,i) => (
@@ -1381,7 +1381,7 @@ export default function ProfilePage() {
 
           {/* 8. API BUSINESS */}
           {ptab === "abonnement" && (
-          <SectionCard title="API" icon={Code} color="var(--accent)"
+          <SectionCard title="API" icon={Code}
             tag={currentPlan === "free" || currentPlan === "starter" ? PLANS.pro.label : undefined}>
             {/* v1326 : plus de lien « Docs » — docs.qrowg.com n'existe pas (domaine inconnu) : une porte vers le vide. */}
             {currentPlan === "free" || currentPlan === "starter" ? (
@@ -1637,7 +1637,7 @@ export default function ProfilePage() {
 
           {/* 10. PREFERENCES */}
           {ptab === "preferences" && (
-          <SectionCard title="Apparence" icon={Settings} color="var(--accent)"
+          <SectionCard title="Apparence" icon={Settings}
             action={
               <div style={{ display:"flex", alignItems:"center", gap:8 }}>
                 {prefsSaving && (
