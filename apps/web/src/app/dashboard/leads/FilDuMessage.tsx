@@ -8,14 +8,9 @@ import { useState } from "react"
 import { Send } from "lucide-react"
 import { useToast } from "@/components/Toast"
 import { REPONSE_MAX, type Reponse } from "@/lib/reponseAuMessage"
-import { dateLisible } from "@/lib/jourDuCommerce"
+import { dateDuMessage } from "@/lib/dateDuMessage"
 import { messageDeRoute } from "@/lib/messageDeRoute"
 
-function quand(iso: string) {
-  const d = new Date(iso)
-  const h = dateLisible(d, { hour: "2-digit", minute: "2-digit" }).replace(/^0(\d)/, "$1").replace(":", "\u00a0h\u00a0")
-  return dateLisible(d, { day: "numeric", month: "short" }) + " à " + h
-}
 
 /** Les réponses déjà parties. Rien quand il n'y en a pas. */
 export function ReponsesDuMessage({ reponses }: { reponses: readonly Reponse[] }) {
@@ -24,7 +19,7 @@ export function ReponsesDuMessage({ reponses }: { reponses: readonly Reponse[] }
     <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 12 }}>
       {reponses.map(r => (
         <div key={r.id} data-reponse={r.id} style={{ borderLeft: "2px solid var(--line-strong)", paddingLeft: 12 }}>
-          <p style={{ margin: 0, color: "var(--muted)", fontSize: 12 }}>Votre réponse · {quand(r.created_at)}</p>
+          <p style={{ margin: 0, color: "var(--muted)", fontSize: 12 }}>Votre réponse · {dateDuMessage(r.created_at)}</p>
           <p style={{ margin: "3px 0 0", color: "var(--ink)", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{r.corps}</p>
         </div>
       ))}

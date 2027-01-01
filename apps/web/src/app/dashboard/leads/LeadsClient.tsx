@@ -18,6 +18,7 @@ import { detailsDuMessage, phraseDuDetail } from "@/lib/detailsDuMessage"
 import { correspondAuxChamps } from "@/lib/rechercheSouple"
 import { phraseAucunResultat } from "@/lib/rechercheSouple"
 import { dateLisible } from "@/lib/jourDuCommerce"
+import { dateDuMessage, heureFr } from "@/lib/dateDuMessage"
 import { lienEmail, lienTelephone } from "@/lib/lienDeContact"
 import { largeurAvecGouttiere } from "@/lib/largeurDesEcrans"
 
@@ -44,26 +45,9 @@ const TYPE_LABELS: Record<string, string> = {
   serveur: "Appel en salle",
 }
 
-/** L'heure à la française : « 4 h 57 », pas « 04:57 ». */
-function heure(d: Date) {
-  return dateLisible(d, { hour: "2-digit", minute: "2-digit" }).replace(/^0(\d)/, "$1").replace(":", "\u00a0h\u00a0")
-}
-
-/** Au téléphone, la date tient sur une ligne : l'année ne sert qu'à l'export. */
-function fmtDateCourte(iso: string) {
-  const d = new Date(iso)
-  return dateLisible(d, { day: "numeric", month: "short" }) + " à " + heure(d)
-}
-
-/** À l'écran, l'année n'est écrite que si ce n'est pas l'année en cours (comme au téléphone, 26 déc.). */
-function dateALEcran(iso: string) {
-  const d = new Date(iso)
-  return dateLisible(d, { year: "numeric" }) === dateLisible(new Date(), { year: "numeric" }) ? fmtDateCourte(iso) : fmtDate(iso)
-}
-
 function fmtDate(iso: string) {
   const d = new Date(iso)
-  return dateLisible(d, { day: "numeric", month: "short", year: "numeric" }) + " à " + heure(d)
+  return dateLisible(d, { day: "numeric", month: "short", year: "numeric" }) + " à " + heureFr(d)
 }
 
 export default function LeadsClient({ leads: initialLeads, pages, setupNeeded, reponses: initialReponses = [], repondreDispo = false }: { leads: Lead[]; pages: Page[]; setupNeeded?: boolean; reponses?: Reponse[]; repondreDispo?: boolean }) {
@@ -236,7 +220,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded, r
                   <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
                     {!l.is_read && <span role="img" aria-label="Non lu" style={{ width: 8, height: 8, borderRadius: "50%", background: tc, flexShrink: 0 }} />}
                     <p style={{ flex: 1, minWidth: 0, margin: 0, color: TEXT, fontSize: 15, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.name || l.email || l.phone || "Sans nom"}</p>
-                    <span style={{ color: MUTED, fontSize: 12, flexShrink: 0 }}>{dateALEcran(l.created_at)}</span>
+                    <span style={{ color: MUTED, fontSize: 12, flexShrink: 0 }}>{dateDuMessage(l.created_at)}</span>
                     <button title="Supprimer" aria-label="Supprimer ce message" className="msg-cible" onClick={() => remove(l.id)} style={{ background: "transparent", border: "none", cursor: "pointer", color: MUTED, width: 32, height: 32, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 8, flexShrink: 0, marginRight: -6 }}><Trash2 size={15} /></button>
                   </div>
                   <p style={{ margin: "0 0 0", color: MUTED, fontSize: 13 }}>{TYPE_LABELS[l.type] || l.type} · {pageTitle(l.page_id)}</p>
@@ -322,7 +306,7 @@ function CarteMessage({ l, page, onActions, fil, onRepondre, redaction }: { l: L
       <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
         {!l.is_read && <span role="img" aria-label="Non lu" style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--accent)", flexShrink: 0, alignSelf: "center" }} />}
         <p style={{ flex: 1, minWidth: 0, margin: 0, color: TEXT, fontSize: 15, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.name || l.email || l.phone || "Sans nom"}</p>
-        <span style={{ color: MUTED, fontSize: 12, flexShrink: 0 }}>{fmtDateCourte(l.created_at)}</span>
+        <span style={{ color: MUTED, fontSize: 12, flexShrink: 0 }}>{dateDuMessage(l.created_at, { annee: false })}</span>
       </div>
       <p style={{ margin: "2px 0 0", color: MUTED, fontSize: 13, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{TYPE_LABELS[l.type] || l.type} · {page}</p>
       {l.message && <p style={{ margin: "8px 0 0", color: TEXT, fontSize: 14, lineHeight: 1.45, whiteSpace: "pre-wrap" }}>{l.message}</p>}
