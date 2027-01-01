@@ -6,7 +6,6 @@ import { prochaineDate } from "./prochaineDate"
 import type { PageTheme } from "./types"
 import { avecMoyenDeJoindre } from "./blocJoindre"
 import { STUDIO_TEMPLATES, STUDIO_THEMES } from "./templatesStudio"
-import { illustrationDePlat as plat } from "./templateArt"
 
 export type PageTemplate = {
   key: string
@@ -44,10 +43,10 @@ const social = (extra: Record<string, string> = {}) => ({ instagram: "https://in
 
 
 // ── Cartes des modèles fast-food (Carte illustrée, 18 nov.) ───────────────────
-// Des produits plausibles, des prix ordinaires, des ILLUSTRATIONS (pas des
-// photos). Aucun badge ne prétend un fait mesuré : « N°1 des ventes » est un
+// Des produits plausibles, des prix ordinaires, sans image : ni photo
+// empruntée ni émoji dessiné (1er janv.) — le commerçant ajoute les siennes. Aucun badge ne prétend un fait mesuré : « N°1 des ventes » est un
 // choix du commerçant, qu'il garde ou retire.
-type ProduitDeModele = { nom: string; prix: string; cat: string; desc?: string; badge?: string; extras?: string; allergenes?: string; emoji?: string }
+type ProduitDeModele = { nom: string; prix: string; cat: string; desc?: string; badge?: string; extras?: string; allergenes?: string }
 function carte(produits: ProduitDeModele[], reglages: Record<string, string> = {}): Record<string, string> {
   const c: Record<string, string> = { show_search: "Oui", allergen_note: "Oui", layout: "Liste", ...reglages }
   produits.forEach((p, k) => {
@@ -57,51 +56,50 @@ function carte(produits: ProduitDeModele[], reglages: Record<string, string> = {
     if (p.badge) c[`p${i}_badge`] = p.badge
     if (p.extras) c[`p${i}_extras`] = p.extras
     if (p.allergenes) c[`p${i}_allergens`] = p.allergenes
-    if (p.emoji) c[`p${i}_image`] = plat(p.emoji, k)
   })
   return c
 }
 
 const CARTE_KEBAB = carte([
-  { nom: "Sandwich grec", prix: "8,50 €", cat: "Sandwiches", badge: "N°1 des ventes", emoji: "🥙", desc: "Viande grillée à la broche, salade, tomate, oignon, sauce au choix", extras: "Fromage 1 €, Frites dans le pain 1,50 €", allergenes: "gluten, lait, sésame" },
-  { nom: "Galette kebab", prix: "9,00 €", cat: "Sandwiches", emoji: "🌯", desc: "Pain galette roulé, viande, crudités, sauce blanche", extras: "Fromage 1 €", allergenes: "gluten, lait" },
-  { nom: "Falafel", prix: "7,50 €", cat: "Sandwiches", badge: "Végétarien", emoji: "🧆", desc: "Falafels maison, houmous, crudités", allergenes: "gluten, sésame" },
-  { nom: "Assiette grecque", prix: "14,00 €", cat: "Assiettes", badge: "Fait maison", emoji: "🍽️", desc: "Viande grillée, frites, riz, salade, deux sauces" },
-  { nom: "Assiette mixte", prix: "17,00 €", cat: "Assiettes", emoji: "🍖", desc: "Brochettes, kefta et viande grillée, accompagnements au choix" },
-  { nom: "Frites maison", prix: "3,00 €", cat: "Accompagnements", emoji: "🍟" },
-  { nom: "Baklava", prix: "3,50 €", cat: "Desserts", emoji: "🍯", allergenes: "fruits à coque, gluten" },
+  { nom: "Sandwich grec", prix: "8,50 €", cat: "Sandwiches", badge: "N°1 des ventes", desc: "Viande grillée à la broche, salade, tomate, oignon, sauce au choix", extras: "Fromage 1 €, Frites dans le pain 1,50 €", allergenes: "gluten, lait, sésame" },
+  { nom: "Galette kebab", prix: "9,00 €", cat: "Sandwiches", desc: "Pain galette roulé, viande, crudités, sauce blanche", extras: "Fromage 1 €", allergenes: "gluten, lait" },
+  { nom: "Falafel", prix: "7,50 €", cat: "Sandwiches", badge: "Végétarien", desc: "Falafels maison, houmous, crudités", allergenes: "gluten, sésame" },
+  { nom: "Assiette grecque", prix: "14,00 €", cat: "Assiettes", badge: "Fait maison", desc: "Viande grillée, frites, riz, salade, deux sauces" },
+  { nom: "Assiette mixte", prix: "17,00 €", cat: "Assiettes", desc: "Brochettes, kefta et viande grillée, accompagnements au choix" },
+  { nom: "Frites maison", prix: "3,00 €", cat: "Accompagnements" },
+  { nom: "Baklava", prix: "3,50 €", cat: "Desserts", allergenes: "fruits à coque, gluten" },
   { nom: "Ayran", prix: "2,00 €", cat: "Boissons", allergenes: "lait" },
   { nom: "Soda 33 cl", prix: "2,00 €", cat: "Boissons" },
 ])
 
 const CARTE_BURGER = carte([
-  { nom: "Le Smash Classic", prix: "9,90 €", cat: "Burgers", badge: "N°1 des ventes", emoji: "🍔", desc: "Steak smashé, cheddar, oignons grillés, sauce maison", extras: "Bacon 1,50 €, Double steak 3 €", allergenes: "gluten, lait, moutarde" },
-  { nom: "Double Cheese", prix: "12,50 €", cat: "Burgers", emoji: "🍔", desc: "Deux steaks, double cheddar, cornichons", allergenes: "gluten, lait" },
-  { nom: "Le Spicy", prix: "11,00 €", cat: "Burgers", badge: "Épicé", emoji: "🌶️", desc: "Poulet croustillant, jalapeños, sauce piquante" },
-  { nom: "Le Veggie", prix: "10,50 €", cat: "Burgers", badge: "Végétarien", emoji: "🥬", desc: "Galette de légumes, avocat, sauce yaourt" },
-  { nom: "Frites maison", prix: "3,50 €", cat: "Accompagnements", emoji: "🍟" },
-  { nom: "Onion rings", prix: "4,50 €", cat: "Accompagnements", emoji: "🧅" },
-  { nom: "Milkshake vanille", prix: "4,90 €", cat: "Desserts", badge: "Nouveau", emoji: "🥤", allergenes: "lait" },
+  { nom: "Le Smash Classic", prix: "9,90 €", cat: "Burgers", badge: "N°1 des ventes", desc: "Steak smashé, cheddar, oignons grillés, sauce maison", extras: "Bacon 1,50 €, Double steak 3 €", allergenes: "gluten, lait, moutarde" },
+  { nom: "Double Cheese", prix: "12,50 €", cat: "Burgers", desc: "Deux steaks, double cheddar, cornichons", allergenes: "gluten, lait" },
+  { nom: "Le Spicy", prix: "11,00 €", cat: "Burgers", badge: "Épicé", desc: "Poulet croustillant, jalapeños, sauce piquante" },
+  { nom: "Le Veggie", prix: "10,50 €", cat: "Burgers", badge: "Végétarien", desc: "Galette de légumes, avocat, sauce yaourt" },
+  { nom: "Frites maison", prix: "3,50 €", cat: "Accompagnements" },
+  { nom: "Onion rings", prix: "4,50 €", cat: "Accompagnements" },
+  { nom: "Milkshake vanille", prix: "4,90 €", cat: "Desserts", badge: "Nouveau", allergenes: "lait" },
   { nom: "Soda 33 cl", prix: "2,00 €", cat: "Boissons" },
 ], { layout: "Grille" })
 
 const CARTE_TACOS = carte([
-  { nom: "Tacos M", prix: "7,50 €", cat: "Tacos", emoji: "🌮", desc: "1 viande, frites, sauce fromagère maison", extras: "Viande en plus 2 €, Cordon bleu 2 €", allergenes: "gluten, lait" },
-  { nom: "Tacos L", prix: "9,50 €", cat: "Tacos", badge: "N°1 des ventes", emoji: "🌮", desc: "2 viandes au choix, frites, sauce fromagère", extras: "Viande en plus 2 €", allergenes: "gluten, lait" },
-  { nom: "Tacos XL", prix: "12,00 €", cat: "Tacos", badge: "Épicé", emoji: "🌮", desc: "3 viandes, frites, sauce samouraï", allergenes: "gluten, lait, moutarde" },
-  { nom: "Wrap poulet", prix: "7,00 €", cat: "Wraps", emoji: "🌯", desc: "Poulet mariné, crudités, sauce blanche" },
-  { nom: "Wrap végé", prix: "6,50 €", cat: "Wraps", badge: "Végétarien", emoji: "🥗", desc: "Falafels, avocat, crudités" },
-  { nom: "Potatoes", prix: "3,50 €", cat: "Accompagnements", emoji: "🥔" },
+  { nom: "Tacos M", prix: "7,50 €", cat: "Tacos", desc: "1 viande, frites, sauce fromagère maison", extras: "Viande en plus 2 €, Cordon bleu 2 €", allergenes: "gluten, lait" },
+  { nom: "Tacos L", prix: "9,50 €", cat: "Tacos", badge: "N°1 des ventes", desc: "2 viandes au choix, frites, sauce fromagère", extras: "Viande en plus 2 €", allergenes: "gluten, lait" },
+  { nom: "Tacos XL", prix: "12,00 €", cat: "Tacos", badge: "Épicé", desc: "3 viandes, frites, sauce samouraï", allergenes: "gluten, lait, moutarde" },
+  { nom: "Wrap poulet", prix: "7,00 €", cat: "Wraps", desc: "Poulet mariné, crudités, sauce blanche" },
+  { nom: "Wrap végé", prix: "6,50 €", cat: "Wraps", badge: "Végétarien", desc: "Falafels, avocat, crudités" },
+  { nom: "Potatoes", prix: "3,50 €", cat: "Accompagnements" },
   { nom: "Soda 33 cl", prix: "2,00 €", cat: "Boissons" },
 ])
 
 const CARTE_PIZZA = carte([
-  { nom: "Margherita", prix: "10,00 €", cat: "Base tomate", badge: "N°1 des ventes", emoji: "🍕", desc: "Tomate, mozzarella, basilic frais", extras: "Burrata 3 €, Jambon cru 2,50 €", allergenes: "gluten, lait" },
-  { nom: "Regina", prix: "12,50 €", cat: "Base tomate", emoji: "🍕", desc: "Tomate, mozzarella, jambon, champignons", allergenes: "gluten, lait" },
-  { nom: "Diavola", prix: "13,00 €", cat: "Base tomate", badge: "Épicé", emoji: "🌶️", desc: "Tomate, mozzarella, salami piquant", allergenes: "gluten, lait" },
-  { nom: "Quatre fromages", prix: "14,00 €", cat: "Base crème", badge: "Choix du chef", emoji: "🧀", desc: "Crème, mozzarella, gorgonzola, chèvre, parmesan", allergenes: "gluten, lait" },
-  { nom: "Végétarienne", prix: "12,00 €", cat: "Base crème", badge: "Végétarien", emoji: "🥦", desc: "Crème, légumes grillés, mozzarella", allergenes: "gluten, lait" },
-  { nom: "Tiramisu maison", prix: "5,50 €", cat: "Desserts", badge: "Fait maison", emoji: "🍰", allergenes: "lait, œuf, gluten" },
+  { nom: "Margherita", prix: "10,00 €", cat: "Base tomate", badge: "N°1 des ventes", desc: "Tomate, mozzarella, basilic frais", extras: "Burrata 3 €, Jambon cru 2,50 €", allergenes: "gluten, lait" },
+  { nom: "Regina", prix: "12,50 €", cat: "Base tomate", desc: "Tomate, mozzarella, jambon, champignons", allergenes: "gluten, lait" },
+  { nom: "Diavola", prix: "13,00 €", cat: "Base tomate", badge: "Épicé", desc: "Tomate, mozzarella, salami piquant", allergenes: "gluten, lait" },
+  { nom: "Quatre fromages", prix: "14,00 €", cat: "Base crème", badge: "Choix du chef", desc: "Crème, mozzarella, gorgonzola, chèvre, parmesan", allergenes: "gluten, lait" },
+  { nom: "Végétarienne", prix: "12,00 €", cat: "Base crème", badge: "Végétarien", desc: "Crème, légumes grillés, mozzarella", allergenes: "gluten, lait" },
+  { nom: "Tiramisu maison", prix: "5,50 €", cat: "Desserts", badge: "Fait maison", allergenes: "lait, œuf, gluten" },
   { nom: "Limonade artisanale", prix: "3,50 €", cat: "Boissons" },
 ])
 

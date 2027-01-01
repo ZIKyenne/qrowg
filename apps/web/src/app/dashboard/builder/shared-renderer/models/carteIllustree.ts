@@ -30,15 +30,17 @@ export const BADGES_DE_CARTE = [
 ] as const
 export type BadgeDeCarte = typeof BADGES_DE_CARTE[number]
 
-/** Un repère court et une teinte de SENS (le rendu la rend lisible sur le thème). */
-export const STYLE_DES_BADGES: Record<BadgeDeCarte, { icone: string; teinte: string }> = {
-  "N°1 des ventes": { icone: "🏆", teinte: "#E8B931" },
-  "Nouveau": { icone: "✨", teinte: "#5AA9FF" },
-  "Épicé": { icone: "🌶️", teinte: "#FF5A4E" },
-  "Végétarien": { icone: "🌿", teinte: "#3CCB7F" },
-  "Halal": { icone: "☪️", teinte: "#3CCB7F" },
-  "Fait maison": { icone: "🏠", teinte: "#C9A84C" },
-  "Choix du chef": { icone: "👨‍🍳", teinte: "#C9A84C" },
+/** Une teinte de SENS (le rendu la rend lisible sur le thème). Sans teinte :
+ *  la couleur du thème du commerçant (« Fait maison », « Choix du chef » étaient
+ *  dorés — l'or de QRowg n'a pas à paraître sur sa page). Plus d'émoji. */
+export const STYLE_DES_BADGES: Record<BadgeDeCarte, { teinte?: string }> = {
+  "N°1 des ventes": {},
+  "Nouveau": { teinte: "#5AA9FF" },
+  "Épicé": { teinte: "#FF5A4E" },
+  "Végétarien": { teinte: "#3CCB7F" },
+  "Halal": { teinte: "#3CCB7F" },
+  "Fait maison": {},
+  "Choix du chef": {},
 }
 
 export type Supplement = { nom: string; prix: string }

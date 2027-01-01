@@ -31,13 +31,13 @@ const px = (u: UnifiedCtx, n: number) => Math.round(n * u.scale)
 
 function Badge({ badge, u, petit, L }: { badge: ProduitDeCarte["badge"]; u: UnifiedCtx; petit?: boolean; L: L }) {
   if (!badge) return null
-  const s = STYLE_DES_BADGES[badge]
-  const teinte = u.lisible(s.teinte, 4.5)
+  const fond = STYLE_DES_BADGES[badge].teinte ?? u.G
+  const teinte = u.lisible(fond, 4.5)
   return (
     <span style={{
       display: "inline-flex", alignItems: "center", gap: px(u, 4), whiteSpace: "nowrap",
       padding: `${px(u, 2)}px ${px(u, petit ? 7 : 9)}px`, borderRadius: 999,
-      background: `color-mix(in srgb, ${s.teinte} 14%, transparent)`, border: `1px solid color-mix(in srgb, ${s.teinte} 38%, transparent)`,
+      background: `color-mix(in srgb, ${fond} 14%, transparent)`, border: `1px solid color-mix(in srgb, ${fond} 38%, transparent)`,
       color: teinte, fontSize: px(u, petit ? 11 : 12), fontWeight: 700, fontFamily: u.FONT_B, lineHeight: 1.3,
     }}>
       {L.badges[badge]}

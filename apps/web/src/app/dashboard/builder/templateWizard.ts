@@ -138,7 +138,7 @@ function sharedMapAt(blocks: WizardBlock[], idx: number): Partial<Record<string,
 const SHARED_STEPS: Record<SharedVar, { group: StepGroup; label: string; kind: WizardStep["kind"]; hint?: string; required?: boolean }> = {
   businessName: { group: "identite", label: "Quel est le nom de votre établissement ?", kind: "text", required: true, hint: "Il sera repris partout : titre, carte, bannière." },
   tagline:      { group: "identite", label: "En une phrase, que faites-vous ?", kind: "text", hint: "C'est la ligne juste sous votre nom." },
-  badge:        { group: "identite", label: "Un petit badge à mettre en avant ?", kind: "text", hint: "Court, avec un emoji si vous voulez. Ex. « 🌿 Fait maison »." },
+  badge:        { group: "identite", label: "Un petit badge à mettre en avant ?", kind: "text", hint: "Court. Ex. « Fait maison »." },
   bio:          { group: "identite", label: "Présentez-vous en deux ou trois phrases", kind: "textarea" },
   address:      { group: "contact", label: "Votre adresse complète", kind: "text", hint: "Numéro, rue, code postal et ville : elle sert à placer la carte." },
   phone:        { group: "contact", label: "Votre numéro de téléphone", kind: "tel" },

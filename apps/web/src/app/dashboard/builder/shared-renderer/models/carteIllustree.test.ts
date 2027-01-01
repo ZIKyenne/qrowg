@@ -76,3 +76,26 @@ describe("la carte illustrée", () => {
     expect(aUneFiche(produits[1])).toBe(false)   // nom + prix seulement
   })
 })
+
+// 1er janv. : plus d'émoji sur la carte illustrée, ni dans les badges ni en
+// guise de photo des produits des modèles ; et aucun badge doré (l'or de QRowg
+// ne paraît pas sur la page d'un commerçant : sans teinte, c'est son thème).
+describe("carte illustrée sobre", () => {
+  const EMOJI = /\p{Extended_Pictographic}/u
+  it("aucun badge ne porte d'émoji ni l'or de QRowg", () => {
+    for (const b of BADGES_DE_CARTE) {
+      const s = STYLE_DES_BADGES[b] as Record<string, unknown>
+      expect(s.icone, b).toBeUndefined()
+      expect(String(s.teinte ?? "").toUpperCase(), b).not.toMatch(/C9A84C|E8B931/)
+    }
+  })
+  it("les produits des modèles n'ont ni émoji ni image dessinée", async () => {
+    const { PAGE_TEMPLATES } = await import("../../page-templates")
+    const cartes = PAGE_TEMPLATES.flatMap(t => t.blocks.filter(b => b.type === "carte_illustree"))
+    expect(cartes.length).toBeGreaterThan(0)
+    for (const c of cartes) for (const [k, v] of Object.entries(c.content)) {
+      expect(/_image$/.test(k) && String(v).startsWith("data:image/svg"), k).toBe(false)
+      expect(EMOJI.test(String(v)), `${k} = ${v}`).toBe(false)
+    }
+  })
+})
