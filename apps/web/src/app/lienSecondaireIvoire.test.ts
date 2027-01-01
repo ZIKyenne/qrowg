@@ -13,7 +13,7 @@ const RACINE = __dirname
 const EXCLUS = ["dashboard", "[slug]", "e2e-harness", "api", "studio"]
 
 function fichiers(dir: string): string[] {
-  return readdirSync(dir).flatMap(n => {
+  return readdirSync(dir).sort().flatMap(n => {
     const p = join(dir, n)
     if (statSync(p).isDirectory()) return EXCLUS.includes(n) ? [] : fichiers(p)
     return /\.tsx$/.test(n) && !/\.test\./.test(n) ? [p] : []
