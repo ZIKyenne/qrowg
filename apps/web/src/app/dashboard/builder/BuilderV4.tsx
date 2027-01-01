@@ -1489,7 +1489,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                 {favorites.length > 0 && (
                   <button onClick={() => { setDrawerCategory("favorites"); setActiveCategory("favorites") }}
                     title={`Favoris (${favorites.length})`} aria-label={`Blocs favoris (${favorites.length})`}
-                    style={{ width: 44, height: 36, display: "flex", alignItems: "center", justifyContent: "center", background: (drawerCategory==="favorites" || activeCategory==="favorites") ? "#FFD70018" : "transparent", border: `1px solid ${(drawerCategory==="favorites" || activeCategory==="favorites") ? "#FFD70040" : "transparent"}`, borderRadius: 8, cursor: "pointer", fontSize: 16, transition: "all 0.15s" }}>
+                    style={{ width: 44, height: 36, display: "flex", alignItems: "center", justifyContent: "center", background: (drawerCategory==="favorites" || activeCategory==="favorites") ? "var(--surface-2)" : "transparent", border: `1px solid ${(drawerCategory==="favorites" || activeCategory==="favorites") ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "transparent"}`, borderRadius: 8, cursor: "pointer", fontSize: 16, transition: "all 0.15s" }}>
                     <IconeDeBloc glyphe="⭐" taille={17} />
                   </button>
                 )}

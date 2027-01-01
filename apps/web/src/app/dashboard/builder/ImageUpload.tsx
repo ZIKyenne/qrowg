@@ -226,8 +226,8 @@ export default function ImageUpload({ value, onChange, label, nom, hint, cropAsp
                         onMouseLeave={e => { const b = e.currentTarget.querySelector(".del") as HTMLElement; if (b) b.style.opacity = "0" }}>
                         <Button onClick={() => { onChange(a.url); setLibOpen(false) }} title={a.name} variant="ghost" fullWidth><Vignette src={a.url} alt="" sizes="110px" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /></Button>
                         <button onClick={e => { e.stopPropagation(); toggleFav(a.url) }} aria-label={favs.has(a.url) ? "Retirer des favoris" : "Ajouter aux favoris"} title={favs.has(a.url) ? "Retirer des favoris" : "Favori"}
-                          style={{ position: "absolute", top: 4, left: 4, background: "rgba(8,8,8,0.82)", border: "none", borderRadius: 6, width: 24, height: 24, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: favs.has(a.url) ? "#FFD700" : "rgba(255,255,255,0.6)" }}>
-                          <Star size={12} fill={favs.has(a.url) ? "#FFD700" : "none"} />
+                          style={{ position: "absolute", top: 4, left: 4, background: "rgba(8,8,8,0.82)", border: "none", borderRadius: 6, width: 24, height: 24, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: favs.has(a.url) ? "var(--ink)" : "rgba(255,255,255,0.6)" }}>
+                          <Star size={12} fill={favs.has(a.url) ? "var(--ink)" : "none"} />
                         </button>
                         <button className="del" onClick={e => { e.stopPropagation(); removeAsset(a) }} aria-label="Supprimer"
                           style={{ position: "absolute", top: 4, right: 4, opacity: 0, transition: "opacity .15s", background: "rgba(8,8,8,0.82)", border: "none", borderRadius: 6, width: 24, height: 24, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "var(--danger)" }}>

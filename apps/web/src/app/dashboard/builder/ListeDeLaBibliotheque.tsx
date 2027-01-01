@@ -110,7 +110,7 @@ export function ListeDeLaBibliotheque({
                 <span role="button" tabIndex={0} onClick={e => { e.stopPropagation(); toggleFav(type) }}
                   onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); toggleFav(type) } }}
                   title={isFav(type) ? "Retirer des favoris" : "Ajouter aux favoris"} aria-pressed={isFav(type)}
-                  style={{ width: 32, height: 32, margin: "-5px -5px -5px 0", display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", flexShrink: 0, fontSize: 14, opacity: isFav(type) ? 1 : 0, color: isFav(type) ? "#FFD700" : MUTED }}
+                  style={{ width: 32, height: 32, margin: "-5px -5px -5px 0", display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", flexShrink: 0, fontSize: 14, opacity: isFav(type) ? 1 : 0, color: isFav(type) ? "var(--ink)" : MUTED }}
                   className="fav-star">
                   <Star size={14} fill={isFav(type) ? "currentColor" : "none"} aria-hidden="true" />
                 </span>
@@ -130,7 +130,7 @@ export function ListeDeLaBibliotheque({
                 <span role="button" tabIndex={0} onClick={e => { e.stopPropagation(); toggleFav(type) }}
                   onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); toggleFav(type) } }}
                   title={isFav(type) ? "Retirer des favoris" : "Ajouter aux favoris"} aria-pressed={isFav(type)}
-                  style={{ width: 32, height: 32, margin: "-5px -5px -5px 0", display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", flexShrink: 0, fontSize: 14, opacity: isFav(type) ? 1 : 0, color: isFav(type) ? "#FFD700" : MUTED }}
+                  style={{ width: 32, height: 32, margin: "-5px -5px -5px 0", display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", flexShrink: 0, fontSize: 14, opacity: isFav(type) ? 1 : 0, color: isFav(type) ? "var(--ink)" : MUTED }}
                   className="fav-star">
                   <Star size={14} fill={isFav(type) ? "currentColor" : "none"} aria-hidden="true" />
                 </span>
@@ -140,7 +140,7 @@ export function ListeDeLaBibliotheque({
             {activeCategory==="favorites" && favorites.length > 0 && filteredBlocks.map(([type, def]) => (
               <button key={type} onClick={() => addBlock(type)}
                 style={{ width: "100%", display: "flex", alignItems: "center", gap: 9, padding: "8px 9px", background: "transparent", border: "1px solid transparent", borderRadius: 8, color: MUTED, fontSize: 12, cursor: "pointer", textAlign: "left" as const, marginBottom: 2 }}
-                onMouseEnter={e => { const el = e.currentTarget; el.style.background = "#FFD70010"; el.style.color = "var(--ink)" }}
+                onMouseEnter={e => { const el = e.currentTarget; el.style.background = "var(--surface-2)"; el.style.color = "var(--ink)" }}
                 onMouseLeave={e => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = MUTED }}>
                 <div style={{ width: 30, height: 30, borderRadius: 8, background: "var(--surface-2)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><IconeDeBloc glyphe={def.icon} taille={14} /></div>
                 <div style={{ flex: 1, minWidth: 0 }}>
@@ -150,7 +150,7 @@ export function ListeDeLaBibliotheque({
                 <span role="button" tabIndex={0} onClick={e => { e.stopPropagation(); toggleFav(type) }}
                   onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); toggleFav(type) } }}
                   title="Retirer des favoris" aria-pressed
-                  style={{ width: 22, height: 22, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", flexShrink: 0, fontSize: 13, opacity: 1, color: "#FFD700" }}
+                  style={{ width: 22, height: 22, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", flexShrink: 0, fontSize: 13, opacity: 1, color: "var(--ink)" }}
                   className="fav-star"><Star size={13} fill="currentColor" aria-hidden="true" /></span>
               </button>
             ))}
@@ -190,7 +190,7 @@ export function ListeDeLaBibliotheque({
                       <span role="button" tabIndex={0} onClick={e => { e.stopPropagation(); toggleFav(type) }}
                         onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); toggleFav(type) } }}
                         title={isFav(type) ? "Retirer des favoris" : "Ajouter aux favoris"} aria-pressed={isFav(type)}
-                        style={{ width: 22, height: 22, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", flexShrink: 0, fontSize: 13, opacity: isFav(type) ? 1 : 0, transition: "opacity 0.15s", color: isFav(type) ? "#FFD700" : MUTED }}
+                        style={{ width: 22, height: 22, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", flexShrink: 0, fontSize: 13, opacity: isFav(type) ? 1 : 0, transition: "opacity 0.15s", color: isFav(type) ? "var(--ink)" : MUTED }}
                         className="fav-star">
                         <Star size={14} fill={isFav(type) ? "currentColor" : "none"} aria-hidden="true" />
                       </span>
