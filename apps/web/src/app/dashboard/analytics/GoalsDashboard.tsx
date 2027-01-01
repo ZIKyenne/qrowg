@@ -315,9 +315,6 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 22, gap: 16, flexWrap: "wrap", paddingTop: 8 }}>
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-            <span style={{ width: 34, height: 34, borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--line-strong)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-              <Target size={18} color="var(--muted)" />
-            </span>
             <h2 style={{ fontSize: 19, fontWeight: 700, margin: 0 }}>Objectifs</h2>
           </div>
           <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>
@@ -380,8 +377,8 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 10 }}>
               {Object.entries(GOAL_TYPES).map(([key, cfg]) => (
                 <button key={key} type="button" onClick={() => selectType(key)}
-                  style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 14px", background: fType === key ? `color-mix(in srgb, ${cfg.color} 12%, ${PANEL})` : PANEL, border: fType === key ? `1px solid color-mix(in srgb, ${cfg.color} 33%, transparent)` : `1px solid ${BORDER}`, borderRadius: 12, color: TEXT, cursor: "pointer", textAlign: "left", transition: "border-color .15s, background .15s" }}>
-                  <span style={{ width: 38, height: 38, borderRadius: 10, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", color: cfg.color, background: `color-mix(in srgb, ${cfg.color} 14%, transparent)`, border: `1px solid color-mix(in srgb, ${cfg.color} 30%, transparent)` }}>{cfg.icon}</span>
+                  style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 14px", background: fType === key ? "var(--surface-2)" : PANEL, border: fType === key ? "1px solid color-mix(in srgb, var(--ink) 45%, transparent)" : `1px solid ${BORDER}`, borderRadius: 12, color: TEXT, cursor: "pointer", textAlign: "left", transition: "border-color .15s, background .15s" }}>
+                  <span aria-hidden style={{ flexShrink: 0, display: "inline-flex", color: MUTED }}>{cfg.icon}</span>
                   <span style={{ minWidth: 0, flex: 1 }}>
                     <span style={{ display: "block", fontSize: 13, fontWeight: 700, marginBottom: 2 }}>{cfg.label}</span>
                     <span style={{ display: "block", color: MUTED, fontSize: 12, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{cfg.matchHint}</span>
@@ -400,7 +397,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                 {!editId && (
                   <Button type="button" onClick={() => setStep(1)} variant="secondary" size="sm"><ArrowLeft size={13} /> Changer</Button>
                 )}
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 12px", borderRadius: 9, background: `color-mix(in srgb, ${GOAL_TYPES[fType]?.color ?? G} 12%, transparent)`, border: `1px solid color-mix(in srgb, ${GOAL_TYPES[fType]?.color ?? G} 30%, transparent)`, color: GOAL_TYPES[fType]?.color ?? G, fontSize: 13, fontWeight: 700 }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 8, color: TEXT, fontSize: 13, fontWeight: 700 }}>
                   {GOAL_TYPES[fType]?.icon} {GOAL_TYPES[fType]?.label}
                 </span>
               </div>
@@ -510,7 +507,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
               return (
                 <button key={key} type="button" onClick={() => startWith(key)}
                   style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "9px 14px", borderRadius: 10, background: PANEL, border: `1px solid ${BORDER}`, color: TEXT, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "border-color .15s" }}>
-                  <span style={{ color: cfg.color, display: "inline-flex" }}>{cfg.icon}</span>
+                  <span aria-hidden style={{ color: MUTED, display: "inline-flex" }}>{cfg.icon}</span>
                   {cfg.label}
                   <Plus size={13} color={MUTED} />
                 </button>
@@ -529,14 +526,11 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
             const periodeRognee = phrasePeriodeTronquee(goal.period_days)
 
             return (
-              <div key={goal.id} style={{ background: CARD, border: `1px solid color-mix(in srgb, ${goal.color} 22%, ${BORDER})`, borderRadius: 16, padding: 20 }}>
+              <div key={goal.id} style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, padding: 20 }}>
                 <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 14, marginBottom: 16 }}>
 
                   {/* Identité */}
                   <div style={{ display: "flex", gap: 12, flex: 1, minWidth: 0 }}>
-                    <div style={{ width: 44, height: 44, background: `color-mix(in srgb, ${goal.color} 14%, transparent)`, border: `1.5px solid color-mix(in srgb, ${goal.color} 32%, transparent)`, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", color: goal.color, flexShrink: 0 }}>
-                      {cfg.icon}
-                    </div>
                     <div style={{ minWidth: 0 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3, flexWrap: "wrap" }}>
                         <h3 style={{ color: TEXT, fontSize: 14.5, fontWeight: 700, margin: 0 }}>{goal.name}</h3>
@@ -552,11 +546,11 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                         )}
                       </div>
                       {/* Résumé en une ligne */}
-                      <p style={{ color: MUTED, fontSize: 11.5, margin: 0 }}>
+                      <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>
                         {cfg.label} · {goal.period_days} j · {pageName}
                       </p>
                       {(pageAbsente || periodeRognee) && (
-                        <p style={{ color: "var(--warning)", fontSize: 11.5, margin: "4px 0 0", lineHeight: 1.45 }}>
+                        <p style={{ color: "var(--warning)", fontSize: 12, margin: "4px 0 0", lineHeight: 1.45 }}>
                           {pageAbsente
                             ? "Cette page n'existe plus : les chiffres ci-dessous sont ceux d'un objectif sans page."
                             : periodeRognee}
@@ -594,8 +588,8 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                 {stats.progress !== null && (
                   <div style={{ marginBottom: 16 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-                      <span style={{ color: MUTED, fontSize: 11 }}>Progression vers l'objectif</span>
-                      <span style={{ color: goal.color, fontSize: 11, fontWeight: 700 }}>{stats.progress}&nbsp;%</span>
+                      <span style={{ color: MUTED, fontSize: 12 }}>Progression vers l'objectif</span>
+                      <span style={{ color: goal.color, fontSize: 12, fontWeight: 700 }}>{stats.progress}&nbsp;%</span>
                     </div>
                     <div style={{ position: "relative", height: 9, background: "rgba(255,255,255,0.06)", borderRadius: 5, overflow: "visible" }}>
                       <div style={{ height: "100%", width: stats.progress + "%", background: `linear-gradient(90deg, ${goal.color}, color-mix(in srgb, ${goal.color} 70%, #000))`, borderRadius: 5, transition: "width 0.8s ease" }} />
