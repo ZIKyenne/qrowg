@@ -12,7 +12,7 @@ import { FilDAriane } from "@/components/FilDAriane"
 import { Icone } from "@/components/ui/Icone"
 
 const APP = process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com"
-const G = "#C9A84C", INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "var(--line-strong)"
+const INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "var(--line-strong)"
 const URL = `${APP}/outils`
 
 export const metadata: Metadata = {

@@ -12,7 +12,7 @@ import { ogFor } from "@/lib/seoMeta"
 import { FilDAriane } from "@/components/FilDAriane"
 
 const APP = process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com"
-const G = "#C9A84C", INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "var(--line-strong)"
+const INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "var(--line-strong)"
 const URL = `${APP}/outils/testeur-qr-code`
 
 export const metadata: Metadata = {
@@ -147,11 +147,11 @@ export default function TesteurPage() {
         <section style={{ textAlign: "center" }}>
           <p style={{ color: MUT, fontSize: 14, lineHeight: 1.8, margin: "0 auto", maxWidth: "var(--mesure-texte)" }}>
             {typoFr("À lire aussi :")}{" "}
-            <Link href="/guides/qr-code-scannable" style={{ color: G }}>rendre un QR code scannable</Link>{" · "}
-            <Link href="/guides/taille-qr-code-impression" style={{ color: G }}>quelle taille pour l&apos;impression</Link>{" · "}
-            <Link href="/guides/qr-code-ne-fonctionne-pas" style={{ color: G }}>mon QR code ne fonctionne pas</Link>{" · "}
-            <Link href="/outils/taille-qr-code" style={{ color: G }}>quelle taille imprimer</Link>{" · "}
-            <Link href="/generateur-qr-code" style={{ color: G }}>générateur de QR code gratuit</Link>
+            <Link href="/guides/qr-code-scannable" style={{ color: INK }}>rendre un QR code scannable</Link>{" · "}
+            <Link href="/guides/taille-qr-code-impression" style={{ color: INK }}>quelle taille pour l&apos;impression</Link>{" · "}
+            <Link href="/guides/qr-code-ne-fonctionne-pas" style={{ color: INK }}>mon QR code ne fonctionne pas</Link>{" · "}
+            <Link href="/outils/taille-qr-code" style={{ color: INK }}>quelle taille imprimer</Link>{" · "}
+            <Link href="/generateur-qr-code" style={{ color: INK }}>générateur de QR code gratuit</Link>
           </p>
         </section>
       </main>

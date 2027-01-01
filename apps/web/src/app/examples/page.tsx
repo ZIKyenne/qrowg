@@ -23,7 +23,6 @@ import { creerUrl, creerUrlModele, SECTEUR_PAR_MODELE } from "../creer/entry"
 import { Icone } from "@/components/ui/Icone"
 import { ChevronDown, ChevronUp } from "lucide-react"
 
-const G = "#C9A84C"
 const INK = "#F5F0E8"
 const MUT = "var(--texte-discret)"
 const BG = "#080808"

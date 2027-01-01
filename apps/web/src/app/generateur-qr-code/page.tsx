@@ -141,7 +141,7 @@ export default async function GeneratorPage() {
 
         {/* Maillage : usages */}
         <section>
-          <p style={{ textAlign: "center", color: "var(--muted)", fontSize: 14, margin: "0 0 28px" }}>{typoFr("Autres outils : ")}<a href="/generateur-qr-code-wifi" style={{ color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: 3 }}>QR code Wi-Fi</a> · <a href="/outils/testeur-qr-code" style={{ color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: 3 }}>tester un QR code avant l&apos;impression</a></p>
+          <p style={{ textAlign: "center", color: "var(--muted)", fontSize: 14, margin: "0 0 28px" }}>{typoFr("Autres outils : ")}<a href="/generateur-qr-code-wifi" style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3 }}>QR code Wi-Fi</a> · <a href="/outils/testeur-qr-code" style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3 }}>tester un QR code avant l&apos;impression</a></p>
           <h2 style={{ color: "var(--ink)", fontSize: 16, fontWeight: 650, textAlign: "center", margin: "0 0 14px" }}>QR codes par usage</h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
             {usages.map(v => (

@@ -134,9 +134,9 @@ export default function TaillePage() {
         <section style={{ textAlign: "center" }}>
           <p style={{ color: MUT, fontSize: 14, lineHeight: 1.8, margin: "0 auto", maxWidth: "var(--mesure-texte)" }}>
             {typoFr("À lire aussi :")}{" "}
-            <Link href="/guides/taille-qr-code-impression" style={{ color: G }}>le guide complet de l&apos;impression</Link>{" · "}
-            <Link href="/guides/qr-code-scannable" style={{ color: G }}>rendre un QR code scannable</Link>{" · "}
-            <Link href="/generateur-qr-code" style={{ color: G }}>générateur de QR code gratuit</Link>
+            <Link href="/guides/taille-qr-code-impression" style={{ color: INK }}>le guide complet de l&apos;impression</Link>{" · "}
+            <Link href="/guides/qr-code-scannable" style={{ color: INK }}>rendre un QR code scannable</Link>{" · "}
+            <Link href="/generateur-qr-code" style={{ color: INK }}>générateur de QR code gratuit</Link>
           </p>
         </section>
       </main>

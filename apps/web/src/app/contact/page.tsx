@@ -16,7 +16,6 @@ import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
 import { typoFr } from "@/lib/typographieFr"
 import { ADRESSE_DE_CONTACT } from "@/lib/adresseDeContact"
 
-const G   = "#C9A84C"
 const INK = "#F5F0E8"
 const MUT = "var(--texte-discret)"
 const BG  = "#080808"
@@ -285,7 +284,7 @@ export default function ContactPage() {
                     )
                   })}
                   <div style={{ padding:"4px 18px",borderTop:"1px solid rgba(255,255,255,0.05)" }}>
-                    <Link href="/#faq" style={{color:G,fontSize:14,textDecoration:"underline",textUnderlineOffset:3,display:"flex",alignItems:"center",minHeight:"var(--cible-pouce)"}}>
+                    <Link href="/#faq" style={{color:INK,fontSize:14,textDecoration:"underline",textUnderlineOffset:3,display:"flex",alignItems:"center",minHeight:"var(--cible-pouce)"}}>
                       Voir toutes les questions
                     </Link>
                   </div>
@@ -293,7 +292,7 @@ export default function ContactPage() {
 
                 <p style={{ color:MUT,fontSize:14,margin:0 }}>
                   {typoFr("Pas encore de compte ?")}{" "}
-                  <Link href={creerUrl()} style={{ color:G,textDecoration:"underline",textUnderlineOffset:3 }}>Composer ma page</Link>
+                  <Link href={creerUrl()} style={{ color:INK,textDecoration:"underline",textUnderlineOffset:3 }}>Composer ma page</Link>
                 </p>
 
               </div>

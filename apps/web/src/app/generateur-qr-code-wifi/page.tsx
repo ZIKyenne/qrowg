@@ -13,7 +13,7 @@ import { ogFor } from "@/lib/seoMeta"
 import { FilDAriane } from "@/components/FilDAriane"
 import { Icone } from "@/components/ui/Icone"
 
-const G = "#C9A84C", INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "rgba(255,255,255,0.1)"
+const INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "rgba(255,255,255,0.1)"
 const URL = `${APP}/generateur-qr-code-wifi`
 
 export const metadata: Metadata = {
