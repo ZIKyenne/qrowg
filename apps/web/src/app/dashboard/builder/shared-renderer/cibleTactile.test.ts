@@ -25,6 +25,7 @@ describe("avecCibleTactile", () => {
   it("un bouton pleine largeur le reste ; les autres restent dans le flux", () => {
     expect(avecCibleTactile({ display: "block" }).display).toBe("flex")
     expect(avecCibleTactile({ width: "100%" }).display).toBe("flex")
+    expect(avecCibleTactile({ display: "flex" }).display, "flex occupe déjà toute la ligne").toBe("flex")
     expect(avecCibleTactile({ display: "inline-block" }).display).toBe("inline-flex")
     expect(avecCibleTactile({}).display).toBe("inline-flex")
   })

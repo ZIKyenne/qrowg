@@ -24,7 +24,10 @@ import { destinationUtile } from "../../types"
 export const CIBLE_TACTILE_MIN = 44
 
 export function avecCibleTactile(style: CSSProperties): CSSProperties {
-  const pleineLargeur = style.display === "block" || style.width === "100%"
+  // v1541 — « flex » est un affichage de bloc : il prend toute la ligne. Le lire
+  // comme un bouton en ligne réduisait « Appeler », « Itinéraire » et la carte
+  // Google Maps à la largeur de leur texte, à côté de « Réserver » pleine largeur.
+  const pleineLargeur = style.display === "block" || style.display === "flex" || style.width === "100%"
   const horizontal = style.justifyContent
     ?? (style.textAlign === "left" || style.textAlign === "start" ? "flex-start"
       : style.textAlign === "right" || style.textAlign === "end" ? "flex-end"
