@@ -24,7 +24,7 @@
 //    `instagram_feed` avait deja la bonne regle ; elle vaut maintenant pour
 //    toute la famille — ces blocs existent pour envoyer quelque part.
 
-import { destinationUtile, socialHref, SOCIAL_NETWORKS_MAP } from "../../types"
+import { destinationUtile, socialHref, SOCIAL_NETWORKS, SOCIAL_NETWORKS_MAP } from "../../types"
 
 const txt = (v: unknown): string => (typeof v === "string" ? v.trim() : "")
 
@@ -98,9 +98,14 @@ export function reseauVedette(c: Record<string, any> | null | undefined): Reseau
   const cle = txt(src.network)
   const href = destinationUtile(socialHref(cle, txt(src.url)))
   if (!href) return null
-  const n = SOCIAL_NETWORKS_MAP[cle] ?? { icon: "🔗", color: "#C9A84C", label: "Réseau" }
+  // Réseau inconnu : pas de couleur de marque, le rendu prend celle du thème
+  // (c'était l'or de QRowg, qui n'a pas à paraître sur la page d'un commerçant).
+  const n = SOCIAL_NETWORKS_MAP[cle] ?? { icon: "🔗", color: "", label: "Réseau" }
+  // Site web, blog, portfolio n'ont pas de couleur de marque : leur « or » en
+  // table est celui de QRowg, le rendu prend donc celle du thème.
+  const generique = (SOCIAL_NETWORKS.find(r => r.key === cle) as { group?: string } | undefined)?.group === "generic"
   return {
-    icone: n.icon, couleur: n.color, libelleReseau: n.label,
+    icone: n.icon, couleur: generique ? "" : n.color, libelleReseau: n.label,
     // « Suivez-moi » et « Suivre » nomment le meuble, pas l'entreprise : ce
     // sont des étiquettes, pas des affirmations. Elles restent.
     titre: txt(src.title) || "Suivez-moi",

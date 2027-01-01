@@ -19,7 +19,8 @@ import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, typ
 import { IconeTrait } from "../../views/IconeTrait"
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
-  const r = reseauVedette(c)!
+  const v = reseauVedette(c)!
+  const r = { ...v, couleur: v.couleur || u.G }
   const photo = sharedImageModel(r.image, { decorative: true })
   const styleImg = { width: "100%", height: sz(u, 130), objectFit: "cover" as const, display: "block" }
   const dedans = (
