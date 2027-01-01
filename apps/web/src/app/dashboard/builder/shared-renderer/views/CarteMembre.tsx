@@ -14,6 +14,7 @@ import { EditorSharedImage } from "../primitives/EditorImage"
 import { SmartCta } from "../primitives/LayoutSurface"
 import { sz, type UnifiedCtx } from "../renderTypes"
 import { entierDuContenu } from "@/lib/nombreDuContenu"
+import { IconeTrait } from "./IconeTrait"
 
 export function Avatar({ u, photo, nom, taille, accent }: { u: UnifiedCtx; photo: string; nom: string; taille: number; accent: string }) {
   const cote = sz(u, taille)
@@ -42,7 +43,7 @@ export function BoutonsJointure({ u, jointures, centre }: { u: UnifiedCtx; joint
         // appartient au lien. (Vague 26.)
         <SmartCta key={k} u={u} href={j.lien.href} external={j.lien.external} trackTarget={j.lien.trackTarget}
           nomAccessible={j.libelle}
-          label={<span aria-hidden style={{ fontSize: sz(u, 14) }}>{j.icone}</span>}
+          label={<span aria-hidden style={{ fontSize: sz(u, 14) }}><IconeTrait emoji={j.icone} taille={sz(u, 14)} style={{ verticalAlign: "middle" }} /></span>}
           style={{ width: cote, height: cote, minHeight: cote, borderRadius: sz(u, 8), background: `${u.G}12`, border: `1px solid ${u.G}25`, display: "inline-flex", alignItems: "center", justifyContent: "center", textDecoration: "none", flexShrink: 0 }} />
       ))}
     </div>

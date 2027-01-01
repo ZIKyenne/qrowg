@@ -9,6 +9,7 @@ import { Check } from "lucide-react"
 import type { Certification } from "../models/logosEtTableaux"
 import { TitreSection, pagePad } from "./TitreSection"
 import { sz, type UnifiedCtx } from "../renderTypes"
+import { IconeTrait } from "./IconeTrait"
 
 export function ListeCertifications({ u, titre, certs, fond, bord, margeTitre }: {
   u: UnifiedCtx
@@ -28,7 +29,7 @@ export function ListeCertifications({ u, titre, certs, fond, bord, margeTitre }:
             background: fond, border: `1px solid ${bord}`, borderRadius: sz(u, 12),
             padding: `${sz(u, 11)}px ${sz(u, 13)}px`,
           }}>
-            {ct.icon && <span style={{ fontSize: sz(u, 21), flexShrink: 0 }} aria-hidden>{ct.icon}</span>}
+            {ct.icon && <span style={{ fontSize: sz(u, 21), flexShrink: 0 }} aria-hidden><IconeTrait emoji={ct.icon} taille={sz(u, 21)} style={{ verticalAlign: "middle" }} /></span>}
             <div style={{ flex: 1, minWidth: 0 }}>
               <p style={{ color: u.TEXT, fontSize: sz(u, 13), fontWeight: 700, margin: 0, fontFamily: u.FONT_B }}>{ct.name}</p>
               {(ct.org || ct.year) && <p style={{ color: u.MUTED, fontSize: sz(u, 11), margin: 0 }}>{ct.org}{ct.year ? (ct.org ? ` · ${ct.year}` : ct.year) : ""}</p>}
