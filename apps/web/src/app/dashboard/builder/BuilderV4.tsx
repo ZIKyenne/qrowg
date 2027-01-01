@@ -82,7 +82,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
     static getDerivedStateFromError() { return { failed: true } }
     componentDidUpdate(prev: { children: React.ReactNode }) { if (prev.children !== this.props.children && this.state.failed) this.setState({ failed: false }) }
     render() { return this.state.failed
-      ? <div style={{ padding: "12px 16px", textAlign: "center", color: "var(--muted)", fontSize: 11 }}>Aperçu indisponible pour ce bloc</div>
+      ? <div style={{ padding: "12px 16px", textAlign: "center", color: "var(--muted)", fontSize: 12 }}>Aperçu indisponible pour ce bloc</div>
       : this.props.children }
   }
 
@@ -1325,17 +1325,17 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
           {BUILDER_REDESIGN ? (
             <BuilderStatus mobile={isMobile} saving={saving} saved={saved} saveError={saveError} saveErrorMsg={saveErrorMsg} hasUnsaved={hasUnsaved} onSave={saveNow} onRetry={() => sauvegarde.retry()} />
           ) : <EtatDeSauvegarde isMobile={isMobile} saving={saving} saved={saved} hasUnsaved={hasUnsaved} saveError={saveError} saveErrorMsg={saveErrorMsg} onSave={saveNow} onRetry={() => sauvegarde.retry()} />}
-          {pageId && !IS_UUID(pageId) && !liveId && !bootstrapError && <span style={{ color: MUTED, fontSize: 11 }}>Création de la page…</span>}
-          {bootstrapError && <span style={{ color: "var(--danger)", fontSize: 11, display: "flex", alignItems: "center", gap: 3 }} title={bootstrapError}><AlertTriangle size={11} /> {bootstrapError}</span>}
+          {pageId && !IS_UUID(pageId) && !liveId && !bootstrapError && <span style={{ color: MUTED, fontSize: 12 }}>Création de la page…</span>}
+          {bootstrapError && <span style={{ color: "var(--danger)", fontSize: 12, display: "flex", alignItems: "center", gap: 3 }} title={bootstrapError}><AlertTriangle size={11} /> {bootstrapError}</span>}
           {/* Invité : « Mode démo » laissait croire que rien n'est gardé. C'est faux
               depuis qu'on écrit un brouillon local — on dit ce qui se passe vraiment. */}
           {/* Sur mobile, la barre du haut n'a pas la place : le logo passait à la ligne
               et le nom de la page se coupait au milieu d'un mot. Le bandeau du canvas,
               juste en dessous, porte déjà la même information — celle-ci est en trop. */}
-          {guest && !isMobile && draftState === "saved" && <span style={{ color: MUTED, fontSize: 11, display: "flex", alignItems: "center", gap: 3, whiteSpace: "nowrap" }}><Check size={10} /> Brouillon gardé</span>}
-          {guest && draftState === "too_big" && <span style={{ color: "var(--warning)", fontSize: 11, whiteSpace: "nowrap" }} title="Le brouillon dépasse ce que le navigateur peut garder : créez un compte pour ne rien perdre.">{isMobile ? "Trop lourd" : "Brouillon trop lourd"}</span>}
-          {guest && draftState === "unavailable" && <span style={{ color: "var(--warning)", fontSize: 11, whiteSpace: "nowrap" }} title="Ce navigateur refuse d'enregistrer (navigation privée ?). Créez un compte pour garder votre page.">{isMobile ? "Non gardé" : "Rien ne peut être gardé ici"}</span>}
-          {!guest && !pageId && !isMobile && <span style={{ color: "var(--muted)", fontSize: 11 }}>Mode démo</span>}
+          {guest && !isMobile && draftState === "saved" && <span style={{ color: MUTED, fontSize: 12, display: "flex", alignItems: "center", gap: 3, whiteSpace: "nowrap" }}><Check size={10} /> Brouillon gardé</span>}
+          {guest && draftState === "too_big" && <span style={{ color: "var(--warning)", fontSize: 12, whiteSpace: "nowrap" }} title="Le brouillon dépasse ce que le navigateur peut garder : créez un compte pour ne rien perdre.">{isMobile ? "Trop lourd" : "Brouillon trop lourd"}</span>}
+          {guest && draftState === "unavailable" && <span style={{ color: "var(--warning)", fontSize: 12, whiteSpace: "nowrap" }} title="Ce navigateur refuse d'enregistrer (navigation privée ?). Créez un compte pour garder votre page.">{isMobile ? "Non gardé" : "Rien ne peut être gardé ici"}</span>}
+          {!guest && !pageId && !isMobile && <span style={{ color: "var(--muted)", fontSize: 12 }}>Mode démo</span>}
           {/* Ce vide extensible partageait la place restante avec le champ du nom :
               mesure au navigateur sur un ecran de 360 px, le nom de la page tombait
               a 33 px de large — trois lettres. Sur telephone, la place va au nom. */}
@@ -1454,7 +1454,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                       style={{ display: "flex", flexDirection: "row" as const, alignItems: "center", gap: isMobile ? 3 : 5, minWidth: 0, background: activeCategory==="favorites" ? "var(--surface-2)" : "transparent", border: `1px solid ${activeCategory==="favorites" ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "var(--line)"}`, borderRadius: 9, padding: isMobile ? "0 13px" : "8px 8px", color: activeCategory==="favorites" ? "var(--ink)" : MUTED, fontSize: 12, fontWeight: activeCategory==="favorites" ? 600 : 500, cursor: "pointer", transition: "all 0.15s", textAlign: "left" as const }}>
                       <span aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0 }}><IconeDeBloc glyphe="⭐" taille={15} /></span>
                       <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const, fontSize: isMobile ? 13.5 : undefined }}>Favoris</span>
-                      <span style={{ display: isMobile ? "none" : undefined, marginLeft: "auto", flexShrink: 0, background: "rgba(255,215,0,0.15)", borderRadius: 10, padding: "0px 6px", fontSize: 11.5, fontWeight: 700 }}>{favorites.length}</span>
+                      <span style={{ display: isMobile ? "none" : undefined, marginLeft: "auto", flexShrink: 0, color: MUTED, fontSize: 12, fontWeight: 500, fontVariantNumeric: "tabular-nums" }}>{favorites.length}</span>
                     </button>
                   )}
                   {BLOCK_CATEGORIES.map(cat => (
@@ -1464,14 +1464,14 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                       <span aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0 }}><IconeDeBloc glyphe={cat.icon} taille={15} /></span>
                       <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const, fontSize: isMobile ? 13.5 : undefined }}>{cat.label}</span>
                       {search && searchCounts ? (
-                      <span style={{ display: isMobile ? "none" : undefined, marginLeft: "auto", flexShrink: 0, background: "var(--surface)", color: activeCategory===cat.id ? "var(--ink)" : MUTED, borderRadius: 999, padding: "0px 7px", fontSize: 11.5, fontWeight: 700, lineHeight: "17px" }}>
+                      <span style={{ display: isMobile ? "none" : undefined, marginLeft: "auto", flexShrink: 0, color: MUTED, fontSize: 12, fontWeight: 500, fontVariantNumeric: "tabular-nums" }}>
                         {searchCounts[cat.id] || 0}
                       </span>
                       ) : null}
                     </button>
                   ))}
                 </div>
-                {!(isMobile && activeCategory==="essentials") && <p style={{ color: MUTED, fontSize: 11.5, margin: "6px 0 0", paddingLeft: 2 }}>
+                {!(isMobile && activeCategory==="essentials") && <p style={{ color: MUTED, fontSize: 12, margin: "6px 0 0", paddingLeft: 2 }}>
                   {activeCategory==="essentials" ? (metier === "default" ? "Les blocs les plus utiles pour démarrer" : "Choisis d'après les blocs de votre page") + " : parcourez les catégories pour tout voir." : activeCategory==="recents" ? `${recentBlocks.length} bloc${recentBlocks.length>1?"s":""} récent${recentBlocks.length>1?"s":""}` : activeCategory==="favorites" ? `${favorites.length} bloc${favorites.length>1?"s":""} favori${favorites.length>1?"s":""}` : BLOCK_CATEGORIES.find(c => c.id===activeCategory)?.desc}
                 </p>}
               </div>
@@ -1542,9 +1542,9 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               <div style={{ padding: "10px 12px", borderBottom: "1px solid rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
                   <span style={{ display: "inline-flex" }}><IconeDeBloc glyphe={drawerCategory==="recents" ? "🕐" : drawerCategory==="favorites" ? "⭐" : BLOCK_CATEGORIES.find(c => c.id===drawerCategory)?.icon} taille={14} /></span>
-                  <span style={{ color: drawerCategory==="recents" ? "var(--action)" : drawerCategory==="favorites" ? "#FFD700" : "var(--ink)", fontSize: 12, fontWeight: 700 }}>{drawerCategory==="recents" ? `Récents (${recentBlocks.length})` : drawerCategory==="favorites" ? `Favoris (${favorites.length})` : BLOCK_CATEGORIES.find(c => c.id===drawerCategory)?.label}</span>
+                  <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700 }}>{drawerCategory==="recents" ? `Récents (${recentBlocks.length})` : drawerCategory==="favorites" ? `Favoris (${favorites.length})` : BLOCK_CATEGORIES.find(c => c.id===drawerCategory)?.label}</span>
                   {drawerCategory!=="recents" && drawerCategory!=="favorites" && (
-                    <span style={{ background: "rgba(255,255,255,0.07)", color: MUTED, borderRadius: 10, padding: "1px 7px", fontSize: 11, fontWeight: 700, marginLeft: 4 }}>
+                    <span style={{ color: MUTED, fontSize: 12, fontWeight: 500, marginLeft: 2, fontVariantNumeric: "tabular-nums" }}>
                       {catCounts[drawerCategory||""] || 0}
                     </span>
                   )}
@@ -1605,7 +1605,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
             })()}
             {BUILDER_REDESIGN && !isMobile && canvasMode === "preview" && (
               <div data-barre-collante="" style={{ position: "sticky", top: 0, zIndex: 25, marginBottom: 12, display: "flex", alignItems: "center", gap: 10, padding: "7px 12px", background: "rgba(12,12,12,0.92)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 10 }}>
-                <span style={{ fontSize: 11, color: "var(--muted)", fontWeight: 700 }}>Aperçu</span>
+                <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700 }}>Aperçu</span>
                 <div style={{ flex: 1 }} />
                 <Button onClick={() => setCanvasMode("edit")} variant="ghost" size="sm">Quitter l&apos;aperçu</Button>
               </div>
@@ -1628,8 +1628,8 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                     · {blocks.filter(b => b.draft).length} brouillon{blocks.filter(b => b.draft).length > 1 ? "s" : ""}
                   </span>
                 )}
-                {guest && isMobile && draftState === "saved" && <span style={{ color: MUTED, fontSize: 11, marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 4 }}><Check size={11} /> Brouillon gardé</span>}
-                {!guest && !pageId && <span style={{ color: "var(--muted)", fontSize: 11, marginLeft: "auto" }}>Mode démo</span>}
+                {guest && isMobile && draftState === "saved" && <span style={{ color: MUTED, fontSize: 12, marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 4 }}><Check size={11} /> Brouillon gardé</span>}
+                {!guest && !pageId && <span style={{ color: "var(--muted)", fontSize: 12, marginLeft: "auto" }}>Mode démo</span>}
               </div>}
 
               <div style={{ ...bgStyle(), borderRadius: 20, overflow: "hidden", minHeight: 200, position: "relative", boxShadow: "0 24px 60px -30px rgba(0,0,0,0.8)", border: "1px solid var(--line-strong)" }}>
@@ -1863,7 +1863,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                         <div style={{ minWidth: 0 }}>
                           {!isMobile && <p style={{ color: "var(--muted)", fontSize: 13, fontWeight: 700, margin: "0 0 3px" }}>Propriétés</p>}
                           <p style={{ color: "var(--ink)", fontSize: 16, fontWeight: 600, margin: 0, letterSpacing: "-.01em" }}><span aria-hidden="true" style={{ marginRight: 8, display: "inline-flex", verticalAlign: "-2px" }}><IconeDeBloc glyphe={BLOCK_DEFS[selectedBlock.type]?.icon} taille={17} /></span>{BLOCK_DEFS[selectedBlock.type]?.label}</p>
-                          {!isMobile && <p style={{ color: MUTED, fontSize: 11, margin: "2px 0 0" }}>{BLOCK_DEFS[selectedBlock.type]?.description}</p>}
+                          {!isMobile && <p style={{ color: MUTED, fontSize: 12, margin: "2px 0 0" }}>{BLOCK_DEFS[selectedBlock.type]?.description}</p>}
                         </div>
                         <div style={{ marginLeft: "auto", display: "flex", gap: 4 }}>
                           {/* #11 : une seule action "..." -> meme bottom sheet que l'overlay (dup/masquer/verrouiller/brouillon/supprimer) */}
@@ -1987,7 +1987,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(255,255,255,0.07)", display: "flex", alignItems: "center", gap: 10 }}>
                 <div style={{ flex: 1 }}>
                   <p style={{ margin: 0, color: "var(--ink)", fontSize: 15, fontWeight: 700 }}>Modèles de page</p>
-                  <p style={{ margin: 0, color: MUTED, fontSize: 11 }}>Une page complète, que vous modifiez ensuite.</p>
+                  <p style={{ margin: 0, color: MUTED, fontSize: 12 }}>Une page complète, que vous modifiez ensuite.</p>
                 </div>
                 <button onClick={() => setShowTemplates(false)} aria-label="Fermer" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, color: MUTED, cursor: "pointer", width: 30, height: 30, fontSize: 16 }}><X size={16} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
               </div>
@@ -2024,7 +2024,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                       <div style={{ padding: "11px 12px", flex: 1, display: "flex", flexDirection: "column" }}>
                         <p style={{ margin: "0 0 2px", color: "var(--ink)", fontSize: 13, fontWeight: 700 }}>{tpl.label}</p>
                         <p style={{ margin: "0 0 8px", color: MUTED, fontSize: 12, lineHeight: 1.4 }}>{tpl.desc}</p>
-                        <p style={{ margin: "0 0 10px", color: "var(--faint)", fontSize: 11.5 }}>{tpl.blocks.length} sections · {(BLOCK_DEFS[tpl.blocks[0]?.type]?.label) || ""}…</p>
+                        <p style={{ margin: "0 0 10px", color: "var(--faint)", fontSize: 12 }}>{tpl.blocks.length} sections · {(BLOCK_DEFS[tpl.blocks[0]?.type]?.label) || ""}…</p>
                         <Button onClick={() => applyPageTemplate(tpl)} variant="secondary" size="sm" fullWidth>Utiliser ce modèle</Button>
                       </div>
                     </div>

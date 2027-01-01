@@ -176,7 +176,7 @@ Tiramisu;6,50€;Fait maison`
               <button type="button" onClick={doImport} disabled={!text.trim()} className="da-btn-primary da-btn-primary--sm">
                 <Plus size={15} /> <span>{carte ? "Ajouter les produits" : "Importer les produits"}</span>
               </button>
-              {msg && <span {...propsAnnonce("info")} style={{ color: msgOk ? "var(--success)" : "var(--warning)", fontSize: 11.5, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>{msgOk && <Check size={13} strokeWidth={2.4} aria-hidden />}{msg}</span>}
+              {msg && <span {...propsAnnonce("info")} style={{ color: msgOk ? "var(--success)" : "var(--warning)", fontSize: 12, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>{msgOk && <Check size={13} strokeWidth={2.4} aria-hidden />}{msg}</span>}
             </div>
           </div>
         )}
@@ -1030,7 +1030,7 @@ Tiramisu;6,50€;Fait maison`
                         <button type="button" onClick={() => setOpenNetGroup(open ? null : g)}
                           style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, minHeight: 46, padding: "10px 12px", borderRadius: 10, border: `1px solid ${open ? "color-mix(in srgb, var(--accent) 40%, transparent)" : "rgba(255,255,255,0.08)"}`, background: open ? "color-mix(in srgb, var(--accent) 6%, transparent)" : "rgba(255,255,255,0.02)", color: "var(--ink)", cursor: "pointer", textAlign: "left" }}>
                           <span style={{ flex: 1, fontSize: 13, fontWeight: 600 }}>{GROUP_LABELS[g] || g}</span>
-                          <span style={{ fontSize: 11, color: MUTED }}>{nets.length}</span>
+                          <span style={{ fontSize: 12, color: MUTED }}>{nets.length}</span>
                           <ChevronDown size={16} color={MUTED} style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform .2s", flexShrink: 0 }} />
                         </button>
                         {open && (
@@ -1185,7 +1185,7 @@ Tiramisu;6,50€;Fait maison`
             {/* Suggestions curées — pour ne jamais partir d'un champ vide */}
             {(field as any).suggestions && ((field as any).suggestionsMode === "append" || (block.content[field.key] || "").trim() === "") && (
               <div className="exemples-rangee" style={{ display: "flex", flexWrap: "wrap", gap: 5, marginTop: 6 }}>
-                <span style={{ color: MUTED, fontSize: 11, alignSelf: "center", marginRight: 1, flexShrink: 0 }}>Exemples&nbsp;:</span>
+                <span style={{ color: MUTED, fontSize: 12, alignSelf: "center", marginRight: 1, flexShrink: 0 }}>Exemples&nbsp;:</span>
                 {((field as any).suggestions as string[]).map(sug => {
                   const append = (field as any).suggestionsMode === "append"
                   const parts = (block.content[field.key] || "").split(/[,\n]/).map((s: string) => s.trim()).filter(Boolean)
@@ -1465,8 +1465,9 @@ Tiramisu;6,50€;Fait maison`
                     <span style={{ fontSize: 12, color: MUTED }}>{hint}</span>
                     {/* Badge contraste */}
                     {(key === "text" || key === "muted") && (
-                      <span style={{ background: wcag==="AAA" ? "color-mix(in srgb, var(--success) 15%, transparent)" : wcag==="AA" ? "color-mix(in srgb, var(--warning) 15%, transparent)" : "color-mix(in srgb, var(--danger) 15%, transparent)", border: `1px solid ${wcag==="AAA" ? "color-mix(in srgb, var(--success) 30%, transparent)" : wcag==="AA" ? "color-mix(in srgb, var(--warning) 30%, transparent)" : "color-mix(in srgb, var(--danger) 30%, transparent)"}`, borderRadius: 6, padding: "1px 6px", fontSize: 11, fontWeight: 700, color: wcag==="AAA" ? "var(--success)" : wcag==="AA" ? "var(--warning)" : "var(--danger)" }}>
-                        {wcag} {ratio.toFixed(1)}:1
+                      <span title={`Contraste ${ratio.toFixed(1)}:1 (${wcag})`} style={{ display: "inline-flex", alignItems: "center", gap: 5, flexShrink: 0, fontSize: 12, fontWeight: 600, color: wcag==="AAA" ? "var(--success)" : wcag==="AA" ? "var(--warning)" : "var(--danger)" }}>
+                        <span aria-hidden style={{ width: 6, height: 6, borderRadius: 999, background: "currentColor" }} />
+                        {wcag==="AAA" ? "Très lisible" : wcag==="AA" ? "Lisible" : "Peu lisible"}
                       </span>
                     )}
                   </div>
@@ -2109,7 +2110,7 @@ Tiramisu;6,50€;Fait maison`
               {hasStyle && (
                 <Button onClick={clearBS} variant="ghost" size="sm" leftIcon={<RotateCcw size={14} aria-hidden />}>Réinitialiser le style des blocs</Button>
               )}
-              <p style={{ color: "var(--faint)", fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>
+              <p style={{ color: "var(--faint)", fontSize: 12, margin: 0, lineHeight: 1.5 }}>
                 Astuce : posez ici l&apos;ambiance générale (coins, ombre, animation), puis affinez au cas par cas dans chaque bloc.
               </p>
             </div>
@@ -2129,7 +2130,7 @@ Tiramisu;6,50€;Fait maison`
           if (!canIntro) return (
             <div style={{ padding: "22px 16px", textAlign: "center", border: "1px solid var(--line-strong)", borderRadius: 12, background: "var(--surface-2)" }}>
               <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: "0 0 5px" }}>Animation d&apos;entrée</p>
-              <p style={{ color: MUTED, fontSize: 11.5, margin: "0 0 14px", lineHeight: 1.5 }}>Une courte animation aux couleurs de votre page accueille vos visiteurs. Réservé à la formule <b style={{ color: "var(--ink)" }}>{PLANS.pro.label}</b> et au-dessus.</p>
+              <p style={{ color: MUTED, fontSize: 12, margin: "0 0 14px", lineHeight: 1.5 }}>Une courte animation aux couleurs de votre page accueille vos visiteurs. Réservé à la formule <b style={{ color: "var(--ink)" }}>{PLANS.pro.label}</b> et au-dessus.</p>
               <ButtonLink href={`/upgrade?plan=${PLANS.pro.id}`} variant="secondary" size="sm">Voir la formule {PLANS.pro.label}</ButtonLink>
             </div>
           )
@@ -2186,7 +2187,7 @@ Tiramisu;6,50€;Fait maison`
                     />
                   </div>
                 </div>
-                <p style={{ color: "var(--faint)", fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>
+                <p style={{ color: "var(--faint)", fontSize: 12, margin: 0, lineHeight: 1.5 }}>
                   L&apos;animation reprend l&apos;accent, le fond et le nom de votre page. Elle ne joue qu&apos;une fois par session visiteur et se passe au toucher.
                 </p>
               </>)}
