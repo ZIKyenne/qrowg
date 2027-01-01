@@ -549,12 +549,12 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3, flexWrap: "wrap" }}>
                         <h3 style={{ color: TEXT, fontSize: 14.5, fontWeight: 700, margin: 0 }}>{goal.name}</h3>
                         {stats.pace === "ahead" && (
-                          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "color-mix(in srgb, var(--success) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 30%, transparent)", borderRadius: 6, padding: "2px 8px", fontSize: 11.5, color: "var(--success)", fontWeight: 700 }}>
+                          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, color: "var(--success)", fontWeight: 600 }}>
                             <TrendingUp size={11} /> En bonne voie
                           </span>
                         )}
                         {stats.pace === "behind" && (
-                          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "color-mix(in srgb, var(--warning) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--warning) 30%, transparent)", borderRadius: 6, padding: "2px 8px", fontSize: 11.5, color: "var(--warning)", fontWeight: 700 }}>
+                          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, color: "var(--warning)", fontWeight: 600 }}>
                             <TrendingDown size={11} /> En retard
                           </span>
                         )}

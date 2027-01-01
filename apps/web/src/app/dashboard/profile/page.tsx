@@ -1306,10 +1306,10 @@ export default function ProfilePage() {
                           </div>
                           <div style={{ flex:1, minWidth:0 }}>
                             <p style={{ color:"var(--ink)", fontSize:11, fontWeight:600, margin:"0 0 1px" }}>Filleul #{i+1}</p>
-                            <p style={{ color:MUTED, fontSize:11, margin:0 }}>{formatDate(r.created_at)}{r.reward_months ? ` . +${r.reward_months} mois Pro` : ""}</p>
+                            <p style={{ color:MUTED, fontSize:11, margin:0 }}>{formatDate(r.created_at)}{r.reward_months ? ` · +${r.reward_months} mois offert${r.reward_months > 1 ? "s" : ""}` : ""}</p>
                           </div>
-                          <span style={{ background:scfg.bg, border:`1px solid color-mix(in srgb, ${scfg.color} 19%, transparent)`, borderRadius:5, padding:"2px 8px", fontSize:11, color:scfg.color, fontWeight:700, flexShrink:0 }}>
-                            {scfg.label}
+                          <span style={{ display:"inline-flex", alignItems:"center", gap:5, fontSize:12, color:scfg.color, fontWeight:600, flexShrink:0 }}>
+                            <span aria-hidden="true" style={{ width:6, height:6, borderRadius:999, background:"currentColor" }} />{scfg.label}
                           </span>
                         </div>
                       )
