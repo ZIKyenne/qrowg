@@ -57,7 +57,7 @@ export default function LegalPage() {
       </div>
       <div className="ls">
         <h2>Propriété intellectuelle</h2>
-        <p>L’ensemble du contenu de QRowg est protégé par le droit de la propriété intellectuelle. Toute reproduction sans autorisation écrite est interdite.</p>
+        <p>L'ensemble du contenu de QRowg est protégé par le droit de la propriété intellectuelle. Toute reproduction sans autorisation écrite est interdite.</p>
       </div>
       <div className="ls">
         <h2>Cookies</h2>

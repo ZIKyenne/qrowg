@@ -47,7 +47,7 @@ export default function GuidesHub() {
 
         <section style={{ textAlign: "center", maxWidth: 680, margin: "0 auto 40px" }}>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,48px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>Tout comprendre sur les QR codes</h1>
-          <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 600 }}>{typoFr("Créer, imprimer et suivre un QR code : les réponses aux questions qu’on se pose vraiment.")}</p>
+          <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 600 }}>{typoFr("Créer, imprimer et suivre un QR code : les réponses aux questions qu'on se pose vraiment.")}</p>
         </section>
 
         <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 14 }}>

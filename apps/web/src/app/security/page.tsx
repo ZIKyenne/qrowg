@@ -25,7 +25,7 @@ const UPDATED = REVISIONS.security
 // DONNÉES. Écrite en toutes lettres, parce que la garde SEO mesure sa longueur
 // dans le fichier ; une garde voisine vérifie qu’elle dit la même chose que
 // `reassuranceHebergement()` (confianceQuiSeVerifie.test.ts).
-const DESC = "Comment QRowg protège vos données : connexions chiffrées, chaque compte isolé, paiements par Stripe, données hébergées dans l’UE, export et suppression."
+const DESC = "Comment QRowg protège vos données : connexions chiffrées, chaque compte isolé, paiements par Stripe, données hébergées dans l'UE, export et suppression."
 
 export const metadata: Metadata = {
   title: "Sécurité et confidentialité",
