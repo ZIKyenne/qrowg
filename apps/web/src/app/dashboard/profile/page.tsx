@@ -926,7 +926,7 @@ export default function ProfilePage() {
                     {/* v1327 : seule porte vers l'atelier d'avatar (le bandeau « Composer » est retiré). */}
                     <ButtonLink href="/dashboard/avatar" size="sm" variant="ghost">Créer un avatar</ButtonLink>
                   </div>
-                  <p style={{ color:"var(--muted)", fontSize:11, margin:"6px 0 0" }}>PNG, JPG, WEBP · 5 Mo maximum · recadrage automatique 400 × 400</p>
+                  <p style={{ color:"var(--muted)", fontSize:12, margin:"6px 0 0" }}>PNG, JPG, WEBP · 5 Mo maximum · recadrage automatique 400 × 400</p>
                 </div>
               </div>
 
@@ -940,7 +940,7 @@ export default function ProfilePage() {
                     <div style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:16, marginBottom:18 }}>
                       <img src={cropSrc} alt="preview" style={{ width:120, height:120, objectFit:"cover", borderRadius:"50%", border:"2px solid color-mix(in srgb, var(--accent) 30%, transparent)" }}/>
                       <div>
-                        <p style={{ color:"var(--muted)", fontSize:11, margin:"0 0 6px" }}>L'image sera recadrée<br/>en carré de 400 × 400 px.</p>
+                        <p style={{ color:"var(--muted)", fontSize:12, margin:"0 0 6px" }}>L'image sera recadrée<br/>en carré de 400 × 400 px.</p>
                         <p style={{ color:"var(--muted)", fontSize:11.5, margin:0 }}>Format: JPEG 92%</p>
                       </div>
                     </div>
@@ -960,14 +960,14 @@ export default function ProfilePage() {
               <div className="rcols-2" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:13 }}>
               {/* Nom complet */}
               <div>
-                <Reglage nom="Nom complet" style={{ color:"var(--muted)", fontSize:11, display:"block", marginBottom:5, fontWeight:500 }}>{id => <input id={id} value={form.full_name} onChange={e => setForm(f => ({ ...f, full_name: e.target.value }))}
+                <Reglage nom="Nom complet" style={{ color:"var(--muted)", fontSize:12, display:"block", marginBottom:5, fontWeight:500 }}>{id => <input id={id} value={form.full_name} onChange={e => setForm(f => ({ ...f, full_name: e.target.value }))}
                   placeholder="Jean Dupont"
                   style={{ width:"100%", background:"var(--surface)", border:"1px solid var(--line)", borderRadius:9, padding:"10px 13px", color:"var(--ink)", fontSize:13, outline:"none", boxSizing:"border-box" as const }}/>}</Reglage>
               </div>
 
               {/* Username avec validation live */}
               <div>
-                <label style={{ color:"var(--muted)", fontSize:11, display:"block", marginBottom:5, fontWeight:500 }}>Nom d'utilisateur</label>
+                <label style={{ color:"var(--muted)", fontSize:12, display:"block", marginBottom:5, fontWeight:500 }}>Nom d'utilisateur</label>
                 <div style={{ position:"relative" }}>
                   <span style={{ position:"absolute", left:12, top:"50%", transform:"translateY(-50%)", color:"var(--muted)", fontSize:13 }}>@</span>
                   <input value={form.username}
@@ -1010,7 +1010,7 @@ export default function ProfilePage() {
 
               {/* Bio */}
               <div>
-                <Reglage nom="Bio" style={{ color:"var(--muted)", fontSize:11, display:"block", marginBottom:5, fontWeight:500 }}>{id => <textarea id={id} value={form.bio} onChange={e => setForm(f => ({ ...f, bio: e.target.value }))}
+                <Reglage nom="Bio" style={{ color:"var(--muted)", fontSize:12, display:"block", marginBottom:5, fontWeight:500 }}>{id => <textarea id={id} value={form.bio} onChange={e => setForm(f => ({ ...f, bio: e.target.value }))}
                   placeholder="Décrivez-vous en quelques mots…" rows={2}
                   style={{ width:"100%", background:"var(--surface)", border:"1px solid var(--line)", borderRadius:9, padding:"10px 13px", color:"var(--ink)", fontSize:13, outline:"none", boxSizing:"border-box" as const, resize:"vertical" as const, lineHeight:1.6 }}/>}</Reglage>
                 <p style={{ color:"var(--muted)", fontSize:11.5, margin:"3px 0 0" }}>{form.bio.length}/160</p>
@@ -1018,7 +1018,7 @@ export default function ProfilePage() {
 
               {/* Site web */}
               <div>
-                <Reglage nom="Site web" style={{ color:"var(--muted)", fontSize:11, display:"block", marginBottom:5, fontWeight:500 }}>{id => <input id={id} value={form.website} onChange={e => setForm(f => ({ ...f, website: e.target.value }))}
+                <Reglage nom="Site web" style={{ color:"var(--muted)", fontSize:12, display:"block", marginBottom:5, fontWeight:500 }}>{id => <input id={id} value={form.website} onChange={e => setForm(f => ({ ...f, website: e.target.value }))}
                   placeholder="https://mon-site.com"
                   style={{ width:"100%", background:"var(--surface)", border:"1px solid var(--line)", borderRadius:9, padding:"10px 13px", color:"var(--ink)", fontSize:13, outline:"none", boxSizing:"border-box" as const }}/>}</Reglage>
               </div>
@@ -1106,7 +1106,7 @@ export default function ProfilePage() {
                     <div style={{ textAlign:"center" as const, padding:"24px 0" }}>
                       <Clock size={28} color={MUTED} style={{ marginBottom:10 }}/>
                       <p style={{ color:"var(--ink)", fontSize:13, fontWeight:600, margin:"0 0 4px" }}>Aucune activité</p>
-                      <p style={{ color:MUTED, fontSize:11, margin:0, lineHeight:1.5 }}>
+                      <p style={{ color:MUTED, fontSize:12, margin:0, lineHeight:1.5 }}>
                         {activityFilter === "all"
                           ? "Vos actions apparaîtront ici au fur et à mesure."
                           : "Aucun événement de ce type"}
@@ -1224,7 +1224,7 @@ export default function ProfilePage() {
                 ] as const).map((k, i) => (
                   <div key={i} style={{ background:SURF2, border:"1px solid var(--line)", borderRadius:9, padding:"10px 8px", textAlign:"center" as const }}>
                     <p style={{ color:k.color, fontSize:20, fontWeight:600, margin:0, lineHeight:1 }}>{k.value}</p>
-                    <p style={{ color:MUTED, fontSize:11, margin:"3px 0 0", lineHeight:1.3 }}>{k.label}</p>
+                    <p style={{ color:MUTED, fontSize:12, margin:"3px 0 0", lineHeight:1.3 }}>{k.label}</p>
                   </div>
                 ))}
               </div>
@@ -1305,8 +1305,8 @@ export default function ProfilePage() {
                             <User size={14} color="var(--muted)" aria-hidden="true" />
                           </div>
                           <div style={{ flex:1, minWidth:0 }}>
-                            <p style={{ color:"var(--ink)", fontSize:11, fontWeight:600, margin:"0 0 1px" }}>Filleul #{i+1}</p>
-                            <p style={{ color:MUTED, fontSize:11, margin:0 }}>{formatDate(r.created_at)}{r.reward_months ? ` · +${r.reward_months} mois offert${r.reward_months > 1 ? "s" : ""}` : ""}</p>
+                            <p style={{ color:"var(--ink)", fontSize:13, fontWeight:600, margin:"0 0 1px" }}>Filleul #{i+1}</p>
+                            <p style={{ color:MUTED, fontSize:12, margin:0 }}>{formatDate(r.created_at)}{r.reward_months ? ` · +${r.reward_months} mois offert${r.reward_months > 1 ? "s" : ""}` : ""}</p>
                           </div>
                           <span style={{ display:"inline-flex", alignItems:"center", gap:5, fontSize:12, color:scfg.color, fontWeight:600, flexShrink:0 }}>
                             <span aria-hidden="true" style={{ width:6, height:6, borderRadius:999, background:"currentColor" }} />{scfg.label}
@@ -1391,7 +1391,7 @@ export default function ProfilePage() {
                   <Lock size={20} color="var(--muted)"/>
                 </div>
                 <p style={{ color:"var(--ink)", fontSize:13, fontWeight:600, margin:"0 0 5px" }}>Accès API</p>
-                <p style={{ color:MUTED, fontSize:11, margin:"0 0 14px", lineHeight:1.5 }}>
+                <p style={{ color:MUTED, fontSize:12, margin:"0 0 14px", lineHeight:1.5 }}>
                   Pilotez vos pages et vos QR codes depuis<br/>votre propre logiciel.
                 </p>
                 <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginBottom:16, textAlign:"left" as const }}>
@@ -1682,7 +1682,7 @@ export default function ProfilePage() {
                   
                   <code style={{ color:prefs.accent_color, fontSize:11.5, fontFamily:"monospace", flexShrink:0 }}>{prefs.accent_color}</code>
                 </div>
-                <p style={{ color:MUTED, fontSize:11, margin:"6px 0 0" }}>
+                <p style={{ color:MUTED, fontSize:12, margin:"6px 0 0" }}>
                   S'applique tout de suite au tableau de bord (menu, logo, éléments actifs).
                 </p>
               </div>
