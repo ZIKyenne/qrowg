@@ -138,7 +138,7 @@ export function UseCasesSection() {
                     cursor:pointer; border:1px solid; transition:all 0.2s ease; font-size:13px; font-weight:500;
                     background:transparent; white-space:nowrap; }
         .uc-tab:focus-visible{ outline:2px solid rgba(201,168,76,0.6); outline-offset:3px; border-radius:999px; }
-        .uc-blocks{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+        .uc-blocks{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:28px; }
         @media(max-width:640px){
           .uc-tabs { gap:8px!important; }
           .uc-tab  { padding:0 14px!important; font-size:13px!important; }
@@ -219,7 +219,7 @@ export function UseCasesSection() {
         }} className="uc-content">
           {/* Une colonne : la carte de gauche ne colle plus. Restée « sticky », elle
               glissait par-dessus la liste des blocs au défilement (26 déc., 390 px). */}
-          <style>{`@media(max-width:800px){.uc-content{grid-template-columns:1fr!important;}.uc-info{position:static!important;}.uc-blocks{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}`}</style>
+          <style>{`@media(max-width:800px){.uc-content{grid-template-columns:1fr!important;}.uc-info{position:static!important;}.uc-blocks{grid-template-columns:1fr!important;}}`}</style>
 
           {/* Info gauche */}
           <div className="uc-info" style={{
@@ -229,14 +229,8 @@ export function UseCasesSection() {
             position: "sticky", top: 88,
           }}>
             {/* Header card */}
-            <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
-              <div style={{
-                width: 52, height: 52, borderRadius: 14,
-                background: "var(--surface-2)",
-                border: "1px solid var(--line-strong)",
-                display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: 24,
-              }}><Icone nom={uc.icon} taille={19} /></div>
+            {/* L'icône du métier est déjà dans l'onglet choisi : plus de carré qui la répète. */}
+            <div style={{ marginBottom: 16 }}>
               <div>
                 <h3 style={{ color: "#F5F0E8", fontSize: 16, fontWeight: 700,
                   margin: 0, lineHeight: 1.3 }}>{uc.title}</h3>
@@ -257,19 +251,20 @@ export function UseCasesSection() {
               Blocs inclus dans ce modèle
             </p>
             <div className="uc-blocks">
+              {/* 1er janv. 2027 : six petites cartes encadrées, chacune son icône en tête,
+                  lisaient comme un gabarit ; une liste à filets, lue d'un coup d'œil. */}
               {uc.blocks.map((block, i) => (
                 <div key={block.label} style={{
-                  background: "rgba(255,255,255,0.025)",
-                  border: "1px solid rgba(255,255,255,0.07)",
-                  borderRadius: 12, padding: "14px 14px",
-                  display: "flex", flexDirection: "column", gap: 6,
+                  borderTop: "1px solid var(--line)", padding: "12px 0",
+                  display: "flex", alignItems: "flex-start", gap: 12,
                   animationDelay: i * 0.04 + "s",
                   animation: "ucFade 0.35s ease both",
                 }}>
-                  {/* v1336 : plus de survol doré — la carte n'est pas cliquable, le survol le laissait croire. */}
-                  <Icone nom={block.icon} taille={18} />
-                  <p style={{ color: "#F5F0E8", fontSize: 12, fontWeight: 700, margin: 0 }}>{block.label}</p>
-                  <p style={{ color: "var(--texte-discret)", fontSize: 11, margin: 0, lineHeight: 1.4 }}>{block.note}</p>
+                  <span aria-hidden="true" style={{ flexShrink: 0, marginTop: 2, color: "var(--muted)", display: "inline-flex" }}><Icone nom={block.icon} taille={16} couleur="var(--muted)" /></span>
+                  <div style={{ minWidth: 0 }}>
+                    <p style={{ color: "#F5F0E8", fontSize: 14, fontWeight: 600, margin: 0 }}>{block.label}</p>
+                    <p style={{ color: "var(--muted)", fontSize: 13, margin: "2px 0 0", lineHeight: 1.45 }}>{block.note}</p>
+                  </div>
                 </div>
               ))}
             </div>
