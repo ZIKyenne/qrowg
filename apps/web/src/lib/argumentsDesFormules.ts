@@ -3,7 +3,6 @@
 // /upgrade déroulait seize lignes par carte, l'accueil six, et pas les mêmes).
 // Le détail complet vit dans le comparatif (PLAN_COMPARISON, lib/plans).
 
-import { detailMesure } from "./ceQueMesureLeProduit"
 
 // Bénéfices orientés résultat (Pb 12) — on vend ce que ça apporte, pas une liste de specs.
 //
@@ -50,9 +49,11 @@ export const ARGUMENTS_DES_FORMULES: Record<string, { text: string; ok: boolean;
   pro: [
     { text: "10 pages avec leur QR", ok: true, preuve: "limits.pages" },
     { text: "20 QR vers un lien modifiables après impression", ok: true, preuve: "limits.dyn" },
-    // Q20 — « Voyez qui scanne » : le produit ne sait pas qui. Il sait d'où,
-    // quand et avec quoi. C'est déjà ce que la capacité recouvre.
-    { text: detailMesure(), ok: true, preuve: "caps.dynStatsDetaillees" },
+    // 1er janv. 2027 : la même ligne que celle qu'Essentiel barre. Avant, la carte
+    // disait « Scans et vues par jour, source, appareil, ville et pays » — une mesure
+    // que TOUTES les formules ont pour les pages ; ce qui s'ajoute ici, ce sont les
+    // statistiques des QR vers un lien (caps.dynStatsDetaillees) et les exports.
+    { text: "Statistiques des QR vers un lien et exports", ok: true, preuve: "caps.dynStatsDetaillees" },
     { text: "Fichiers prêts pour l’imprimeur : PDF, SVG, PNG transparent", ok: true, preuve: "caps.exportFormats" },
     { text: "Votre propre nom de domaine", ok: true, preuve: "caps.dynDomaineMarque" },
     { text: "Tout ce que comprend Essentiel", ok: true, preuve: "caps.removeBranding" },
