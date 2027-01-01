@@ -291,13 +291,13 @@ export default function UpgradePage() {
 
                   <div style={{ display: "flex", alignItems: "baseline", gap: 4, margin: "18px 0 20px" }}>
                     <span style={{ color: "var(--ink)", fontSize: 36, fontWeight: 600, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" }}>{/* v903 : « Gratuit » répétait le nom de la formule juste au-dessus. */}{price + " €"}</span>
-                    <span style={{ color: MUTED, fontSize: 13 }}>{price === "0" ? DUREE_DE_L_ESSAI : "/mois"}</span>
+                    <span style={{ color: MUTED, fontSize: 13 }}>{price === "0" ? DUREE_DE_L_ESSAI : "/ mois"}</span>
                   </div>
 
                   {/* Le total annuel est écrit tel qu'il sera facturé (revue du 9 septembre). */}
                   {annual && price !== "0" && (
                     <p style={{ color: MUTED, fontSize: 13, margin: "-14px 0 16px", fontWeight: 500, lineHeight: 1.5 }}>
-                      <span style={{ color: "var(--ink)", fontWeight: 600 }}>{price} €/mois, facturé {fmtEuros(plan.totalAnnuel)} €/an</span>
+                      <span style={{ color: "var(--ink)", fontWeight: 600 }}>{price} € / mois, facturé {fmtEuros(plan.totalAnnuel)} € / an</span>
                       {" · "}<span style={{ color: "var(--ink)", fontWeight: 600 }}>vous économisez {fmtEuros(economieAnnuelle(plan.rawMonthly, plan.totalAnnuel))} € ({remisePourcent(plan.rawMonthly, plan.totalAnnuel)} %)</span>
                     </p>
                   )}

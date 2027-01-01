@@ -24,7 +24,7 @@ describe("tarification", () => {
     // Il l'était… en le RECALCULANT (12,42 × 12 = 149,04, affiché « 149 » ici et
     // « 149,04 » sur l'accueil). Le montant facturé est maintenant lu, pas refait
     // — voir lib/tarifs.ts et Q06.
-    expect(up).toContain("{price} €/mois, facturé {fmtEuros(plan.totalAnnuel)} €/an")
+    expect(up).toContain("{price} € / mois, facturé {fmtEuros(plan.totalAnnuel)} € / an")
     expect(up).not.toContain("plan.rawAnnual * 12")
   })
   it("les avantages sont regroupés par thème, dans le même ordre sur chaque carte", () => {
