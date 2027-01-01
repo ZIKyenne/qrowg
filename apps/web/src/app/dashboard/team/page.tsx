@@ -32,11 +32,10 @@ export type TeamData = {
 const ROLE_LABEL: Record<Role, string> = { owner: "Propriétaire", admin: "Administrateur", editor: "Éditeur", viewer: "Lecture" }
 
 function RoleBadge({ role }: { role: Role }) {
-  // v1050 : une étiquette neutre — le rôle est une information, pas un statut à colorer
+  // v1050 : une étiquette neutre ; v1576 : du texte simple, sans cadre, comme partout ailleurs — le rôle est une information, pas un statut à colorer
   // (le vert dit « réussi », l'or dit « agir » ; ni l'un ni l'autre ici).
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", fontSize: 12, fontWeight: 600,
-      padding: "3px 10px", borderRadius: 20, background: "var(--surface-2)", border: "1px solid var(--line-strong)", color: "var(--muted)" }}>
+    <span style={{ fontSize: 12, fontWeight: 600, color: "var(--muted)", whiteSpace: "nowrap" }}>
       {ROLE_LABEL[role]}
     </span>
   )
