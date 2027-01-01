@@ -50,7 +50,9 @@ export type Disponibilite = {
 /** Couleur du point quand aucun statut n'est choisi : neutre, sans affirmation. */
 const NEUTRE = "#8A8478"
 
-export function disponibilite(c: Record<string, any> | null | undefined): Disponibilite | null {
+/** `couleurDuTheme` : « Ouvert aux collaborations » n'a pas de couleur de sens —
+ *  elle prend celle de la page (c'était l'or de QRowg, 1er janv. 2027). */
+export function disponibilite(c: Record<string, any> | null | undefined, couleurDuTheme = NEUTRE): Disponibilite | null {
   const src = c || {}
   const cle = txt(src.status), message = txt(src.message), ctaLabel = txt(src.cta_label)
   if (!cle && !message && !ctaLabel) return null
@@ -58,7 +60,7 @@ export function disponibilite(c: Record<string, any> | null | undefined): Dispon
   // sur « Disponible », le premier de la liste.
   const trouve = cle ? AVAILABILITY_STATUSES.find(s => s.key === cle) : undefined
   const perso = txt(src.dot_color)
-  const couleur = /^#[0-9a-fA-F]{6}$/.test(perso) ? perso : (trouve?.color ?? NEUTRE)
+  const couleur = /^#[0-9a-fA-F]{6}$/.test(perso) ? perso : trouve?.key === "collab" ? couleurDuTheme : (trouve?.color ?? NEUTRE)
   const href = destinationUtile(txt(src.cta_url))
   return {
     label: trouve?.label ?? "",

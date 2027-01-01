@@ -11,7 +11,7 @@ import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockE
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
-  const d = disponibilite(c)!
+  const d = disponibilite(c, u.G)!
   const styleCta = { display: "block", background: u.G, borderRadius: 10, padding: `${sz(u, 11)}px`, textAlign: "center" as const, fontSize: sz(u, 14), fontWeight: 700, color: encreSur(u.G), textDecoration: "none", fontFamily: u.FONT_B }
   return (
     <div style={{ padding: `${sz(u, 8)}px ${sz(u, 24)}px ${sz(u, 12)}px`, fontFamily: u.FONT_B }}>

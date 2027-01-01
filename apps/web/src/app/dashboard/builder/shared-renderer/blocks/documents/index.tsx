@@ -11,7 +11,9 @@ import { FileText, Download } from "lucide-react"
 function Ligne({ u, d }: { u: UnifiedCtx; d: Document }) {
   const corps = (
     <>
-      <div aria-hidden style={{ width: sz(u, 42), height: sz(u, 42), borderRadius: sz(u, 10), background: `${d.couleur}14`, border: `1px solid ${d.couleur}30`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: d.couleur }}><FileText aria-hidden size={sz(u, 19)} strokeWidth={1.6} /></div>
+      {/* 1er janv. 2027 : plus de carré coloré par type (orange, bleu, violet, rose,
+          or…) répété sur chaque ligne — une couleur sans sens. L'icône au trait, discrète. */}
+      <FileText aria-hidden size={sz(u, 20)} strokeWidth={1.6} style={{ flexShrink: 0, color: u.MUTED }} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <p style={{ color: u.TEXT, fontSize: sz(u, 13.5), fontWeight: 700, margin: `0 0 ${sz(u, 1)}px`, fontFamily: u.FONT_B, overflowWrap: "anywhere" }}>{d.nom}</p>
         {d.desc && <p style={{ color: u.MUTED, fontSize: sz(u, 13.5), margin: 0, lineHeight: 1.4, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{d.desc}</p>}

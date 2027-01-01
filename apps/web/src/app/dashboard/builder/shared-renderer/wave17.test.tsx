@@ -218,3 +218,15 @@ describe("vague 17 - activation", () => {
     for (const t of ["about", "availability", "announcement", "faq"]) expect(SHARED_RENDERER_BLOCKS.has(t)).toBe(true)
   })
 })
+
+// 1er janv. 2027 : « Ouvert aux collaborations » prend la couleur du thème,
+// plus l'or de QRowg ; les statuts à sens (disponible, fermé…) gardent la leur.
+describe("disponibilité sans l'or de QRowg", () => {
+  it("collaborations = couleur du thème", () => {
+    expect(disponibilite({ status: "collab" }, "#A78BFA")!.couleur).toBe("#A78BFA")
+    expect(disponibilite({ status: "collab" })!.couleur.toUpperCase()).not.toBe("#C9A84C")
+  })
+  it("un statut à sens garde sa couleur", () => {
+    expect(disponibilite({ status: "closed" }, "#A78BFA")!.couleur).toBe("#EF4444")
+  })
+})
