@@ -20,10 +20,10 @@ import { sourceParDefaut, SOUS_DOMAINE_QROWG } from "./dashboard/redirects/sourc
 const lire = (p: string) => readFileSync(join(__dirname, p), "utf8")
 
 describe("les trois écrans que la règle n'avait jamais visités", () => {
-  it("Domaines : les numéros d'étape du guide sont lus, donc ≥ 11 px", () => {
+  it("Domaines : les étapes du guide sont une liste numérotée lue à 13 px", () => {
     const d = lire("dashboard/domains/DomainsPage.tsx")
-    expect(d).toContain('fontSize:11.5, fontWeight:700, width:20, height:20, borderRadius:"50%"')
-    expect(d).toContain('["1", "Ajoutez votre domaine et sélectionnez la page à associer"]')
+    expect(d).toContain('<ol style={{ margin:0, paddingLeft:20, display:"flex", flexDirection:"column", gap:6, color:MUTED, fontSize:13')
+    expect(d).toContain('<li>{"Ajoutez votre domaine et sélectionnez la page à associer"}</li>')
   })
   it("Domaines : ouvrir le site et « Vérifier DNS » font leur hauteur", () => {
     const d = lire("dashboard/domains/DomainsPage.tsx")

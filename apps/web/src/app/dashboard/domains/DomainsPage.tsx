@@ -481,25 +481,18 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
 
             {/* Guide rapide */}
             <div style={{ marginTop:24, background:"var(--surface)", border:"1px solid var(--line)", borderRadius:12, padding:"16px 18px" }}>
-              <p style={{ color:"var(--ink)", fontSize:12, fontWeight:700, margin:"0 0 10px" }}>Comment ça fonctionne ?</p>
-              <div style={{ display:"flex", flexDirection:"column", gap:7 }}>
-                {[
-                  ["1", "Ajoutez votre domaine et sélectionnez la page à associer"],
-                  ["2", "Recopiez les lignes affichées dans l'espace client de votre fournisseur de nom de domaine (OVH, Gandi…), rubrique « Zone DNS »"],
-                  ["3", "Revenez ici et choisissez « Vérifier le branchement » : la mise en route peut prendre jusqu'à 48 h chez certains hébergeurs"],
-                  ["4", "Votre domaine ouvre alors votre page QRowg"],
-                ].map(([step, text]) => (
-                  <div key={step} style={{ display:"flex", gap:10, alignItems:"flex-start" }}>
-                    <span style={{ background:"var(--surface-2)", color:"var(--muted)", fontSize:11.5, fontWeight:700, width:20, height:20, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>{step}</span>
-                    <span style={{ color:MUTED, fontSize:13, lineHeight:1.5 }}>{text}</span>
-                  </div>
-                ))}
-              </div>
+              <p style={{ color:"var(--ink)", fontSize:14, fontWeight:600, margin:"0 0 8px" }}>Comment ça fonctionne ?</p>
+              {/* Liste numérotée simple (1er janv. : plus de ronds gris autour des chiffres). */}
+              <ol style={{ margin:0, paddingLeft:20, display:"flex", flexDirection:"column", gap:6, color:MUTED, fontSize:13, lineHeight:1.5 }}>
+                <li>{"Ajoutez votre domaine et sélectionnez la page à associer"}</li>
+                <li>{"Recopiez les lignes affichées dans l'espace client de votre fournisseur de nom de domaine (OVH, Gandi…), rubrique « Zone DNS »"}</li>
+                <li>{"Revenez ici et choisissez « Vérifier le branchement » : la mise en route peut prendre jusqu'à 48 h chez certains hébergeurs"}</li>
+                <li>{"Votre domaine ouvre alors votre page QRowg"}</li>
+              </ol>
             </div>
           </div>
         )}
       </div>
-      <style>{``}</style>
     </div>
   )
 }

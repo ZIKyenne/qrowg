@@ -44,7 +44,7 @@ export function ConsommationDuPlan({ plan, qrActifs, pages, vues }: { plan: stri
       {j?.pleine && (
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", padding: "12px 14px", background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 10 }}>
           <p style={{ color: "var(--ink)", fontSize: 12.5, lineHeight: 1.5, margin: 0, flex: "1 1 200px" }}>
-            Toutes vos places sont prises. Pour activer un autre QR, mettez-en un en pause{suivant ? ` ou passez à ${suivant.label} (${fmtPrice(suivant.priceMonthly)} €/mois)` : ""}.
+            Toutes vos places sont prises. Pour activer un autre QR, mettez-en un en pause{suivant ? ` ou passez à ${suivant.label} (${fmtPrice(suivant.priceMonthly)} € / mois)` : ""}.
           </p>
           {suivant && <a href="/upgrade" className="da-btn-ghost da-btn-ghost--sm" style={{ flexShrink: 0 }}><Activity size={12} aria-hidden /> <span>Voir les formules</span></a>}
         </div>
