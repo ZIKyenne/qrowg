@@ -274,7 +274,7 @@ export function MobileBuilderShell(p: MobileBuilderShellProps) {
             {p.publishError && <p data-testid="publish-error" style={{ margin: 0, fontSize: 12, color: "var(--danger)" }}>{p.publishError}</p>}
             {/* Le QR de la page : sur téléphone, il n'avait aucune porte. */}
             {p.renderQr && <div style={{ paddingTop: 4 }}>{p.renderQr()}</div>}
-            {p.publicUrl && <a href={p.publicUrl} target="_blank" rel="noopener noreferrer" style={{ textAlign: "center", fontSize: 13, color: "var(--accent)", minHeight: 44, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, textDecoration: "none" }}>Ouvrir la page <ExternalLink size={14} aria-hidden /></a>}
+            {p.publicUrl && <a href={p.publicUrl} target="_blank" rel="noopener noreferrer" style={{ textAlign: "center", fontSize: 13, color: "var(--ink)", minHeight: 44, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, textDecoration: "none" }}>Ouvrir la page <ExternalLink size={14} aria-hidden /></a>}
           </div>
         )}
       </MobileBottomSheet>

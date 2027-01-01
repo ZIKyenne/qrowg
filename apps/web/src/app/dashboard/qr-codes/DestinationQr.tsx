@@ -92,7 +92,7 @@ export default function DestinationQr({ open, onClose, qrId, nomDeLaPage, urlDeL
         <div style={{ padding: "12px 14px", border: `1px solid ${LINE}`, borderRadius: 12, background: "rgba(255,255,255,0.03)" }}>
           <p style={{ margin: "0 0 4px", fontSize: 12, color: MUTED }}>{actuelle ? "Redirigé vers" : "Mène à votre page"}</p>
           <p style={{ margin: 0, fontSize: 15, fontWeight: 600, color: "var(--ink)" }}>{actuelle ? libelleDeDestination(actuelle) : nomDeLaPage}</p>
-          <a href={urlActuelle} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 5, marginTop: 4, fontSize: 13, color: "var(--accent)", maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          <a href={urlActuelle} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 5, marginTop: 4, fontSize: 13, color: "var(--ink)", maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{urlActuelle}</span><ExternalLink size={12} style={{ flexShrink: 0 }} />
           </a>
           {mode === "voir" && (
