@@ -120,7 +120,7 @@ export function ListeDeLaBibliotheque({
             {activeCategory==="recents" && recentBlocks.length > 0 && filteredBlocks.map(([type, def]) => (
               <button key={type} onClick={() => addBlock(type)}
                 style={{ width: "100%", display: "flex", alignItems: "center", gap: 9, padding: "8px 9px", background: "transparent", border: "1px solid transparent", borderRadius: 8, color: MUTED, fontSize: 12, cursor: "pointer", textAlign: "left" as const, marginBottom: 2 }}
-                onMouseEnter={e => { const el = e.currentTarget; el.style.background = "color-mix(in srgb, var(--action) 6%, transparent)"; el.style.color = "var(--ink)" }}
+                onMouseEnter={e => { const el = e.currentTarget; el.style.background = "var(--surface-2)"; el.style.color = "var(--ink)" }}
                 onMouseLeave={e => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = MUTED }}>
                 <div style={{ width: 30, height: 30, borderRadius: 8, background: "var(--surface-2)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><IconeDeBloc glyphe={def.icon} taille={14} /></div>
                 <div style={{ flex: 1, minWidth: 0 }}>

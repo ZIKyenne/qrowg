@@ -19,34 +19,15 @@ interface Props {
 }
 
 // ── Config ────────────────────────────────────────────────────────────────────
-const DEVICE_CFG: Record<string, { label: string; icon: React.ReactNode; color: string }> = {
-  mobile:  { label: "Mobile",  icon: <Smartphone size={14} />, color: "var(--accent)" },
-  tablet:  { label: "Tablette",icon: <Tablet size={14} />,     color: "#7B61FF" },
-  desktop: { label: "Ordinateur", icon: <Monitor size={14} />,    color: "var(--success)" },
-  unknown: { label: "Inconnu", icon: <Cpu size={14} />,        color: "var(--muted)" },
-}
-
-const OS_COLORS: Record<string, string> = {
-  ios:       "var(--accent)",
-  android:   "var(--success)",
-  windows:   "var(--action)",
-  macos:     "#A78BFA",
-  linux:     "#F97316",
-  other:     "#A8A190",
-}
-
-const BROWSER_COLORS: Record<string, string> = {
-  chrome:  "#F97316",
-  safari:  "var(--action)",
-  firefox: "var(--danger)",
-  edge:    "#4ADE80",
-  samsung: "var(--accent)",
-  other:   "#A8A190",
+const DEVICE_CFG: Record<string, { label: string; icon: React.ReactNode }> = {
+  mobile:  { label: "Mobile",  icon: <Smartphone size={14} /> },
+  tablet:  { label: "Tablette",icon: <Tablet size={14} /> },
+  desktop: { label: "Ordinateur", icon: <Monitor size={14} /> },
+  unknown: { label: "Inconnu", icon: <Cpu size={14} /> },
 }
 
 const PERIODS = [{ v: 7, l: "7\u00a0j" }, { v: 30, l: "30\u00a0j" }, { v: 90, l: "90\u00a0j" }]
 
-const G     = "var(--accent)"
 const MUTED = "var(--muted)"
 
 // Normalise OS/browser vers une clé propre
@@ -106,7 +87,6 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
       .map(([key, count]) => ({
         key, count,
         name:  DEVICE_CFG[key]?.label ?? key,
-        color: DEVICE_CFG[key]?.color ?? MUTED,
         icon:  DEVICE_CFG[key]?.icon,
       }))
       .sort((a, b) => b.count - a.count)
@@ -128,7 +108,6 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
         key: k, count,
         pct:   Math.round((count / t) * 100),
         name:  OS_LABELS[k] ?? k,
-        color: OS_COLORS[k] ?? MUTED,
       }))
       .sort((a, b) => b.count - a.count)
   }, [fScans])
@@ -146,7 +125,6 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
         key: k, count,
         pct:   Math.round((count / t) * 100),
         name:  BROWSER_LABELS[k] ?? k,
-        color: BROWSER_COLORS[k] ?? MUTED,
       }))
       .sort((a, b) => b.count - a.count)
   }, [fScans])
