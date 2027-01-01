@@ -9,7 +9,7 @@ import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
 } from "recharts"
-import { QrCode, Eye, TrendingUp, Globe, BarChart2, ChevronDown, Layers, Users, Printer, Calendar, FileText } from "lucide-react"
+import { QrCode, Eye, Globe, BarChart2, ChevronDown, Layers, Users, Printer, Calendar } from "lucide-react"
 import { ListeClassee } from "./ListeClassee"
 import TopLinksPanel from "./TopLinksPanel"
 import BlockPerformancePanel from "./BlockPerformancePanel"
@@ -344,12 +344,12 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
         // faisaient défiler deux écrans avant la courbe.
         <div className="az-kpis az-deux" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(150px, 100%), 1fr))", gap: 10, marginBottom: 22 }}>
           {[
-            { icon: <QrCode size={18} />, label: `Scans sur ${period} jours`, value: totalScans30, color: "var(--muted)" },
-            { icon: <Eye size={18} />, label: `Vues sur ${period} jours`, value: totalViews30, color: "var(--muted)" },
-            { icon: <FileText size={18} />, label: "Pages en ligne", value: pages.filter(p => p.status === "published").length, color: "var(--muted)" },
+            { label: `Scans sur ${period} jours`, value: totalScans30 },
+            { label: `Vues sur ${period} jours`, value: totalViews30 },
+            { label: "Pages en ligne", value: pages.filter(p => p.status === "published").length },
             // Les quatre tuiles parlent de la MÊME période (30 déc. : « Scans depuis le début »
             // en mêlait une autre au milieu de « sur 30 jours »).
-            { icon: <TrendingUp size={18} />, label: `Clics sur ${period} jours`, value: clicsDeLaPeriode, color: "var(--muted)" },
+            { label: `Clics sur ${period} jours`, value: clicsDeLaPeriode },
           ].map((kpi, i) => (
             <div key={i} className="az az-card" style={{
               animationDelay: `${120 + i * 60}ms`,
@@ -357,11 +357,8 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
               borderRadius: 13, padding: "16px 18px",
               display: "flex", alignItems: "center", gap: 14, position: "relative", overflow: "hidden"
             }}>
-              <div className="az-kpi-ico" style={{ color: kpi.color, background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 9, padding: 10, display: "flex" }}>
-                {kpi.icon}
-              </div>
               <div>
-                <p style={{ color: "var(--muted)", fontSize: 11.5, margin: 0, fontWeight: 500 }}>{kpi.label}</p>
+                <p style={{ color: "var(--muted)", fontSize: 12, margin: "0 0 2px", fontWeight: 500 }}>{kpi.label}</p>
                 <p style={{ color: "var(--ink)", fontSize: 26, fontWeight: 600, margin: 0, lineHeight: 1.1, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" }}>{(kpi.value as number).toLocaleString("fr-FR")}</p>
               </div>
               {/* v1009 : plus de mini-histogramme sans échelle — le graphique juste dessous montre la même série. */}

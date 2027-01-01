@@ -192,7 +192,7 @@ describe("aucune cible sous le plancher de sa zone", () => {
   })
   it("statistiques : période et légende", () => {
     expect(lire("dashboard/analytics/AnalyticsClient.tsx")).toContain('style={{ minHeight: 32, padding: "0 13px", borderRadius: 7,')
-    expect((lire("dashboard/analytics/OverviewCards.tsx").match(/minHeight: 32, padding: "0 12px", borderRadius: 999,/g) ?? []).length).toBe(2)
+    expect((lire("dashboard/analytics/OverviewCards.tsx").match(/minHeight: 32, padding: "0 6px", borderRadius: 8,/g) ?? []).length).toBe(2)
   })
   it("atelier d'impression : « Créez-en un » et les réglages avancés", () => {
     const ps = lire("dashboard/print-studio/PrintStudioClient.tsx")

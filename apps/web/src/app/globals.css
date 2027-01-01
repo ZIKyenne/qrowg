@@ -1477,7 +1477,7 @@ img, video, canvas { max-width: 100%; }
 
 /* Statistiques au téléphone (20 nov.) : cartes de chiffres sur deux colonnes ;
    l'icône et la mini-courbe ne tiennent pas dans 165 px, le chiffre si. */
-@media (max-width: 640px) { .az-kpi-ico { display: none !important; } .az-kpis .az-card { padding: 12px 14px !important; } }
+@media (max-width: 640px) { .az-kpis .az-card { padding: 12px 14px !important; } }
 /* Le glossaire des statistiques, replié : un chevron qui tourne à l'ouverture. */
 .definitions-volet summary::-webkit-details-marker { display: none; }
 .definitions-chevron { transition: transform .2s ease; }

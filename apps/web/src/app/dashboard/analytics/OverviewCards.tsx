@@ -68,9 +68,11 @@ export function OverviewChart({ daily, rangeLabel = "30 derniers jours" }: { dai
   const showPeak = showScans && hover === null && picLisible(g.scans)
   const noViews = showViews && !g.anyViews
 
+  // Légende cliquable : point + mot + nombre, sans cadre (1er janv. : les deux
+  // pastilles arrondies faisaient « badge »). Éteinte, la série passe en discret.
   const chip = (active: boolean): CSSProperties => active
-    ? { background: "var(--surface-2)", border: "1px solid var(--line-strong)", color: "var(--ink)", fontWeight: 600 }
-    : { background: "transparent", border: `1px solid var(--line-strong)`, color: T3, fontWeight: 500 }
+    ? { background: "transparent", border: "none", color: "var(--ink)", fontWeight: 600 }
+    : { background: "transparent", border: "none", color: T3, fontWeight: 500, textDecoration: "line-through" }
 
   const hvX = hover === null ? "0%" : `${(hover / (g.n - 1)) * 100}%`
   const hvY = hover === null ? "0%" : `${(g.py(g.scans[hover]) / g.H) * 100}%`
@@ -86,12 +88,12 @@ export function OverviewChart({ daily, rangeLabel = "30 derniers jours" }: { dai
         </span>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <button type="button" className="stat-cible" aria-pressed={showScans} onClick={() => setShowScans(v => !v)}
-            style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 32, padding: "0 12px", borderRadius: 999, cursor: "pointer", fontSize: 12, whiteSpace: "nowrap", transition: "background .2s ease, border-color .2s ease, color .2s ease", ...chip(showScans) }}>
+            style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 32, padding: "0 6px", borderRadius: 8, cursor: "pointer", fontSize: 12, whiteSpace: "nowrap", transition: "background .2s ease, border-color .2s ease, color .2s ease", ...chip(showScans) }}>
             <span aria-hidden style={{ width: 9, height: 9, borderRadius: "50%", background: showScans ? GOLD : "#3a332a" }} />
             Scans QR <span style={{ color: T3 }}>{nombreFr(totalScans)}</span>
           </button>
           <button type="button" className="stat-cible" aria-pressed={showViews} onClick={() => setShowViews(v => !v)}
-            style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 32, padding: "0 12px", borderRadius: 999, cursor: "pointer", fontSize: 12, whiteSpace: "nowrap", transition: "background .2s ease, border-color .2s ease, color .2s ease", ...chip(showViews) }}>
+            style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 32, padding: "0 6px", borderRadius: 8, cursor: "pointer", fontSize: 12, whiteSpace: "nowrap", transition: "background .2s ease, border-color .2s ease, color .2s ease", ...chip(showViews) }}>
             <span aria-hidden style={{ width: 9, height: 9, borderRadius: "50%", background: showViews ? GREEN : "#3a332a" }} />
             Vues <span style={{ color: T3 }}>{nombreFr(totalViews)}</span>
           </button>
