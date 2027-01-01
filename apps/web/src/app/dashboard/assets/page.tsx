@@ -126,7 +126,7 @@ export default function AssetsPage() {
       {dragOver && (
         <div style={{ position: "absolute", inset: 12, zIndex: 20, background: "var(--surface-2)", border: `2px dashed ${G}`, borderRadius: 14, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, pointerEvents: "none" }}>
           <Upload size={28} color="var(--muted)" />
-          <p style={{ color: G, fontSize: 15, fontWeight: 700, margin: 0 }}>Déposez vos fichiers pour les importer</p>
+          <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Déposez vos fichiers pour les importer</p>
         </div>
       )}
       <PageHeader title="Médias" gap={20}

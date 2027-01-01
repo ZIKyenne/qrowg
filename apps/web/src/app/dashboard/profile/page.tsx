@@ -1244,10 +1244,10 @@ export default function ProfilePage() {
                 {/* Boutons de partage */}
                 <div className="rcols-4" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:6 }}>
                   {([
-                    { id:"whatsapp" as const, label:"WhatsApp", color:"var(--accent)", Icone: MessageCircle },
-                    { id:"email"    as const, label:"E-mail",    color:"var(--accent)", Icone: Mail },
-                    { id:"twitter"  as const, label:"X / Twitter", color:"var(--accent)", Icone: Twitter },
-                    { id:"linkedin" as const, label:"LinkedIn", color:"var(--accent)", Icone: Linkedin },
+                    { id:"whatsapp" as const, label:"WhatsApp", Icone: MessageCircle },
+                    { id:"email"    as const, label:"E-mail", Icone: Mail },
+                    { id:"twitter"  as const, label:"X / Twitter", Icone: Twitter },
+                    { id:"linkedin" as const, label:"LinkedIn", Icone: Linkedin },
                   ]).map(btn => (
                     <button key={btn.id} type="button" onClick={() => shareRef(btn.id)}
                       style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:4, padding:"8px 4px", minHeight:44, background:"transparent", border:"1px solid var(--line)", borderRadius:9, cursor:"pointer" }}>
