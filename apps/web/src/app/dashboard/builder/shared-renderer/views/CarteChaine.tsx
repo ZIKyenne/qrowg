@@ -7,7 +7,7 @@ import { PublicCtaLink, EditorCtaShell } from "../primitives/BlockCtaLink"
 import { sz, type UnifiedCtx } from "../renderTypes"
 import type { Chaine } from "../models/chaines"
 import type { CSSProperties } from "react"
-import { Gamepad2 } from "lucide-react"
+import { Gamepad2, Send } from "lucide-react"
 
 export function BoutonChaine({ u, ch, style }: { u: UnifiedCtx; ch: Chaine; style: CSSProperties }) {
   return u.mode === "public"
@@ -24,7 +24,7 @@ export function CarteChaine({ u, ch, icone, fond, bordure, rayonIcone, fondIcone
     <div style={{ padding: `${sz(u, 10)}px ${sz(u, 24)}px ${sz(u, 12)}px`, fontFamily: u.FONT_B }}>
       <div style={{ background: fond, border: `1.5px solid ${bordure}`, borderRadius: 13, padding: sz(u, 15) }}>
         <div style={{ display: "flex", alignItems: "center", gap: sz(u, 11), marginBottom: sz(u, 11) }}>
-          <div aria-hidden style={{ width: sz(u, 44), height: sz(u, 44), borderRadius: rayonIcone, background: fondIcone, display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 23), flexShrink: 0 }}>{icone === "🎮" ? <Gamepad2 aria-hidden size={sz(u, 21)} strokeWidth={1.6} /> : icone}</div>
+          <div aria-hidden style={{ width: sz(u, 44), height: sz(u, 44), borderRadius: rayonIcone, background: fondIcone, display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 23), flexShrink: 0 }}>{icone === "🎮" ? <Gamepad2 aria-hidden size={sz(u, 21)} strokeWidth={1.6} /> : icone === "✈️" ? <Send aria-hidden size={sz(u, 20)} strokeWidth={1.6} /> : icone}</div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: sz(u, 7) }}>
               {ch.nom && <p style={{ color: u.TEXT, fontSize: sz(u, 14), fontWeight: 700, margin: 0, fontFamily: u.FONT_B }}>{ch.nom}</p>}
