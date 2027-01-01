@@ -1,5 +1,6 @@
 "use client"
 
+import { PLANS } from "@/lib/plans"
 import { typoFr } from "@/lib/typographieFr"
 import { promesseMesure, detailMesure, limiteMesure } from "@/lib/ceQueMesureLeProduit"
 import { useInView } from "../homeUi"
@@ -51,7 +52,9 @@ const FEATURES = [
     icon: "annonce",
     tag: "Réseaux et écran TV",
     title: "Vos visuels et votre écran TV",
-    desc: "Une soirée ajoutée à la page devient story, post, affiche, et passe sur l'écran du bar. Formule Multi-sites.",
+    desc: "Une soirée ajoutée à la page devient story, post, affiche, et passe sur l'écran du bar.",
+    // Insécable : « Multi-sites » se coupait au trait d'union (« Multi- / sites »), en téléphone comme en bureau.
+    formule: PLANS.business.label,
   },
 ] as const
 
@@ -132,7 +135,7 @@ export function FeaturesSection() {
                     comme surtitre, là où il n'y a pas de doublon. */}
               </div>
               <h3 style={{ color: "#F5F0E8", fontSize: 16, fontWeight: 700, margin: 0, lineHeight: 1.3, textWrap: "balance" as const }}>{typoFr(f.title)}</h3>
-              <p style={{ color: "var(--muted)", fontSize: 14, margin: 0, lineHeight: 1.6 }}>{typoFr(f.desc)}</p>
+              <p style={{ color: "var(--muted)", fontSize: 14, margin: 0, lineHeight: 1.6 }}>{typoFr(f.desc)}{"formule" in f && <> <span style={{ whiteSpace: "nowrap" }}>Formule {f.formule}.</span></>}</p>
             </div>
           )
         })}
