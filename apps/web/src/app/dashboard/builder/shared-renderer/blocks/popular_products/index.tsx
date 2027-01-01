@@ -6,7 +6,6 @@ import { produitsPopulaires, type ProduitPopulaire } from "../../models/affichag
 import { TitreSection, pagePad } from "../../views/TitreSection"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
-import { Trophy } from "lucide-react"
 import { prixAffiche } from "@/lib/prixAffiche"
 
 function Ligne({ u, p, premier }: { u: UnifiedCtx; p: ProduitPopulaire; premier: boolean }) {
@@ -14,12 +13,12 @@ function Ligne({ u, p, premier }: { u: UnifiedCtx; p: ProduitPopulaire; premier:
   const corps = (
     <>
       {p.rang && <span aria-hidden style={{ fontSize: sz(u, 19), flexShrink: 0 }}>{p.rang}</span>}
-      {p.img
-        ? <SmartImage onError={e => { e.currentTarget.style.display = "none" }} src={p.img} alt="" width={88} height={88} sizes="44px" style={{ width: cote, height: cote, objectFit: "cover", borderRadius: sz(u, 8), flexShrink: 0 }} />
-        : <div aria-hidden style={{ width: cote, height: cote, background: `${u.G}10`, borderRadius: sz(u, 8), display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 21), flexShrink: 0 }}><Trophy aria-hidden size={sz(u, 17)} strokeWidth={1.6} /></div>}
+      {/* Sans photo, rien : la coupe dessinée dans un carré se répétait sur
+          chaque ligne (1er janv. 2027) — un décor, pas une information. */}
+      {p.img && <SmartImage onError={e => { e.currentTarget.style.display = "none" }} src={p.img} alt="" width={88} height={88} sizes="44px" style={{ width: cote, height: cote, objectFit: "cover", borderRadius: sz(u, 8), flexShrink: 0 }} />}
       <div style={{ flex: 1, minWidth: 0 }}>
         <p style={{ color: u.TEXT, fontSize: sz(u, 13), fontWeight: 700, margin: `0 0 ${sz(u, 1)}px`, fontFamily: u.FONT_B, overflowWrap: "anywhere" }}>{p.nom}</p>
-        {p.ventes && <p style={{ color: u.MUTED, fontSize: sz(u, 11), margin: 0 }}>{p.ventes}</p>}
+        {p.ventes && <p style={{ color: u.MUTED, fontSize: sz(u, 12), margin: 0 }}>{p.ventes}</p>}
       </div>
       {p.prix && <span style={{ color: u.G, fontSize: sz(u, 14), fontWeight: 700, flexShrink: 0, maxWidth: "50%", overflowWrap: "anywhere", textAlign: "right" }}>{prixAffiche(p.prix)}</span>}
     </>
