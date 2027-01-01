@@ -50,11 +50,11 @@ interface Props {
 // palier viennent désormais de lib/plans — le même contrôle que /api/domains.
 const PALIER_DOMAINE = minPlanFor("dynDomaineMarque")
 
-const STATUS_CFG: Record<string, { label: string; color: string; icon: React.ReactNode }> = {
-  pending: { label: "En attente",   color: "var(--warning)", icon: <Clock size={13}/> },
-  active:  { label: "Actif",        color: "var(--success)", icon: <CheckCircle size={13}/> },
-  verified:{ label: "Vérifié",      color: "var(--success)", icon: <CheckCircle size={13}/> },
-  error:   { label: "Erreur",       color: "var(--danger)", icon: <AlertCircle size={13}/> },
+const STATUS_CFG: Record<string, { label: string; color: string }> = {
+  pending: { label: "En attente",   color: "var(--warning)" },
+  active:  { label: "Actif",        color: "var(--success)" },
+  verified:{ label: "Vérifié",      color: "var(--success)" },
+  error:   { label: "Erreur",       color: "var(--danger)" },
 }
 
 const G     = "var(--accent)"
@@ -319,16 +319,19 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                           <Globe size={16} color={rec.verified?"var(--ink)":MUTED}/>
                         </div>
                         <div className="ligne-actions__texte" style={{ flex:1, minWidth:0 }}>
-                          <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:2, flexWrap:"wrap" }}>
-                            <span style={{ color:"var(--ink)", fontSize:14, fontWeight:700 }}>{rec.domain}</span>
-                            <span style={{ display:"flex", alignItems:"center", gap:4, background:`color-mix(in srgb, ${statusCfg.color} 8%, transparent)`, border:`1px solid color-mix(in srgb, ${statusCfg.color} 19%, transparent)`, borderRadius:6, padding:"2px 8px", fontSize:11.5, color:statusCfg.color, fontWeight:600 }}>
-                              {statusCfg.icon}{statusCfg.label}
+                          {/* 1er janv. 2027 : le nom seul sur sa ligne, puis l'état en point + mot,
+                              comme dans Mes pages — plus de pastilles empilées. */}
+                          <p style={{ color:"var(--ink)", fontSize:14, fontWeight:700, margin:"0 0 3px", overflowWrap:"anywhere" }}>{rec.domain}</p>
+                          <div style={{ display:"flex", gap:6, flexWrap:"wrap", alignItems:"center", fontSize:12, color:MUTED }}>
+                            <span style={{ display:"inline-flex", alignItems:"center", gap:5, fontWeight:600, color:statusCfg.color }}>
+                              <span aria-hidden="true" style={{ width:6, height:6, borderRadius:999, background:"currentColor" }} />{statusCfg.label}
                             </span>
-                            {rec.is_primary && <span style={{ display:"flex", alignItems:"center", gap:4, background:"var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:6, padding:"2px 8px", fontSize:12, color:"var(--ink)", fontWeight:600 }}>Principal</span>}
+                            {rec.is_primary && <><span aria-hidden="true" className="qd-sep">·</span><span style={{ color:"var(--ink)", fontWeight:600 }}>Principal</span></>}
+                            <span aria-hidden="true" className="qd-sep">·</span>
+                            <span>Page : {rec.pages?.title ?? pages.find(p => p.id === rec.page_id)?.title ?? "Page non liée"}</span>
+                            <span aria-hidden="true" className="qd-sep">·</span>
+                            <span>Ajouté le {formatDate(rec.created_at)}</span>
                           </div>
-                          <p style={{ color:MUTED, fontSize:11, margin:0 }}>
-                            Page : {rec.pages?.title ?? pages.find(p => p.id === rec.page_id)?.title ?? "Page non liée"} · Ajouté le {formatDate(rec.created_at)}
-                          </p>
                         </div>
                         <div className="ligne-actions__actions" style={{ display:"flex", gap:6, alignItems:"center", flexShrink:0 }}>
                           {rec.verified && (
