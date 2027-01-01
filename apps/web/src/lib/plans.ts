@@ -221,7 +221,7 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
     limits: { pages: 10, views: null, qr: null, dyn: 20, team: null },
     caps: { printStudio: true, qrStudioAdvanced: true, ai: true, removeBranding: true, pageIntro: true, exportFormats: ["png", "png-t", "webp", "svg", "pdf"],
             dynStatsDetaillees: true, dynDomaineMarque: true, dynSecuriteLien: true, dynEnMasse: false, apiAppelsMois: 1000 },
-    features: ["10 QR de page actifs", "QR vers un lien : illimités, dont 20 modifiables après impression", "Sans mention QRowg", "Votre nom de domaine", "Statistiques des QR, export et rapports", "QR personnalisé : couleurs, formes, logo"],
+    features: ["10 QR de page actifs", "QR vers un lien : illimités, dont 20 modifiables après impression", "Sans mention QRowg", "Votre propre nom de domaine", "Statistiques des QR, export et rapports", "QR personnalisé : couleurs, formes, logo"],
     perks: [
       { text: "10 QR de page actifs, de quoi couvrir un commerce entier", included: true, preuve: "limits.pages", groupe: "Pages" },
       { text: "Vues illimitées", included: true, preuve: "limits.views", groupe: "Pages" },
@@ -233,7 +233,7 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
       { text: "Statistiques des QR vers un lien, export et rapports", included: true, preuve: "caps.dynStatsDetaillees", groupe: "Statistiques" },
       { text: "Mot de passe et expiration sur un lien", included: true, preuve: "caps.dynSecuriteLien", groupe: "QR codes" },
       { text: "Mention QRowg retirée", included: true, preuve: "caps.removeBranding", groupe: "Image de marque" },
-      { text: "Votre nom de domaine", included: true, preuve: "caps.dynDomaineMarque", groupe: "Image de marque" },
+      { text: "Votre propre nom de domaine", included: true, preuve: "caps.dynDomaineMarque", groupe: "Image de marque" },
       { text: "QR personnalisé : couleurs, formes, logo", included: true, preuve: "caps.qrStudioAdvanced", groupe: "Outils" },
       { text: "Atelier d'impression", included: true, preuve: "caps.printStudio", groupe: "Outils" },
       { text: "Tous les modèles", included: true, preuve: "produit:app/dashboard/templates/page.tsx", groupe: "Pages" },

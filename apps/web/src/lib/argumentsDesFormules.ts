@@ -25,8 +25,8 @@ export const ARGUMENTS_DES_FORMULES: Record<string, { text: string; ok: boolean;
     // L'atelier d'impression est gratuit pour tous : il était vendu dans la
     // colonne payante, à un commerçant qui l'avait déjà (lot v130).
     { text: "Imprimez vos QR : chevalets, affiches, autocollants", ok: true, preuve: "caps.printStudio" },
-    { text: "Retrait de la mention QRowg", ok: false },
-    { text: "Votre nom de domaine", ok: false },
+    { text: "Votre page sans la mention QRowg", ok: false },
+    { text: "Votre propre nom de domaine", ok: false },
   ],
   // Starter vend UNE chose, et la grille doit la dire en premier : la page cesse
   // de porter le nom d'un autre. Le reste du palier est un confort ; c'est cette
