@@ -174,7 +174,12 @@ export function genererPageRestaurant(profil: ProfilRestaurant): PageGeneree | n
           // Aucun plat relevé : la section reste VIDE et annoncée comme telle.
           // Le produit sait masquer un bloc vide (`isBlockEmpty`) ; on ne le
           // remplit donc pas « pour faire joli ».
-          if (!aCompleter.includes("votre carte")) aCompleter.push("votre carte")
+          // Une section suivante, alors que la première a reçu les plats relevés :
+          // le bandeau disait « les prix manquants de la carte, votre carte » —
+          // deux fois la carte, la seconde comme si rien n'était rempli (v1540).
+          const ditDejaLaCarte = aCompleter.some(x => x.includes("carte"))
+          if (menuDejaRempli) { if (!ditDejaLaCarte) aCompleter.push("la suite de votre carte") }
+          else if (!ditDejaLaCarte) aCompleter.push("votre carte")
           break
         }
         menuDejaRempli = true

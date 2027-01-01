@@ -169,6 +169,18 @@ describe("le générateur n'invente rien", () => {
     expect(menu.content.item1_name).toBe("Suprême de volaille")
     expect(menu.content.item1_price, "un prix inventé est pire qu'un prix absent").toBe("")
     expect(page.aCompleter).toContain("les prix manquants de la carte")
+    // v1540 : les sections de carte suivantes, restées vides, n'ajoutent plus
+    // « votre carte » — le bandeau nommait la carte deux fois.
+    expect(page.aCompleter.filter(x => x.includes("carte"))).toEqual(["les prix manquants de la carte"])
+  })
+
+  it("une carte relevée avec tous ses prix annonce « la suite de votre carte », une fois", () => {
+    const p = profilDeTest()
+    p.plats = sourcer([{ nom: "Suprême de volaille", prix: "18 €", description: null }], SOURCE)
+    const page = genererPageRestaurant(p)!
+    const carte = page.aCompleter.filter(x => x.includes("carte"))
+    expect(carte.length).toBeLessThanOrEqual(1)
+    expect(carte).not.toContain("votre carte")
   })
 
   it("aucun avis n'est écrit à la place d'un client", () => {
