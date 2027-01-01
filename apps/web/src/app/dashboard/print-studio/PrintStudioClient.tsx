@@ -931,12 +931,11 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
       <button key={it.id} className="ps2-card" onClick={() => { openItem(it.id); setPhase("modele") }} style={{ position: "relative", textAlign: "left", display: "flex", flexDirection: "column", background: "var(--surface)", border: "1px solid var(--surface-2)", borderRadius: 12, overflow: "hidden", cursor: "pointer", color: "var(--ink)", padding: 0 }}>
         {/* 30 déc. : 128 px sur ordinateur (un roll-up ou un marque-page tenait en un trait) ; 92 sur téléphone. */}
         <div style={{ position: "relative", height: isMobile ? 92 : 128, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--surface-2)", borderBottom: "1px solid var(--line)" }}>
-          {top && <span style={{ position: "absolute", top: 6, left: 6, zIndex: 1, padding: "2px 7px", borderRadius: 999, background: "var(--accent)", color: "#1a1408", fontSize: 13, fontWeight: 700, whiteSpace: "nowrap" }}>{top}</span>}
           <MiniSupport item={it} style={STYLE_BY_ID[it.pal]} cadre={isMobile ? { l: 128, h: 92 } : { l: 176, h: 116 }} />
         </div>
         <div style={{ padding: "8px 10px 10px", display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
           <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: "-.01em", lineHeight: 1.25 }}>{it.name}</span>
-          <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", fontVariantNumeric: "tabular-nums" }}>{it.size}</span>
+          <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", fontVariantNumeric: "tabular-nums" }}>{top ? `${top} · ${it.size}` : it.size}</span>
           <span className="ps2-desc" style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.4, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" as any }}>{it.plain}</span>
         </div>
       </button>
@@ -975,10 +974,10 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
 
             {hasFilter && (
               <div style={{ display: "flex", alignItems: "center", gap: 10, paddingTop: 12, borderTop: "1px solid #1c1917", flexWrap: "wrap" }}>
-                <span style={{ fontSize: 11.5, color: "var(--muted)", whiteSpace: "nowrap" }}>Filtres actifs</span>
+                <span style={{ fontSize: 12, color: "var(--muted)", whiteSpace: "nowrap" }}>Filtres actifs</span>
                 {metier !== "Tout" && <ActiveChip label={metier} onClear={() => setMetier("Tout")} />}
                 {objectif !== "Tout" && <ActiveChip label={objectif} onClear={() => setObjectif("Tout")} />}
-                <button type="button" onClick={() => { setMetier("Tout"); setObjectif("Tout") }} style={{ marginLeft: "auto", background: "none", border: "none", color: "var(--muted)", fontSize: 11.5, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" }}>Tout effacer</button>
+                <button type="button" onClick={() => { setMetier("Tout"); setObjectif("Tout") }} style={{ marginLeft: "auto", background: "none", border: "none", color: "var(--muted)", fontSize: 12, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" }}>Tout effacer</button>
               </div>
             )}
           </div>
@@ -1287,15 +1286,15 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
           {/* Bascule « Aperçu / Édition libre » retirée : en Studio, l'édition libre est active d'office. */}
           {!showFlat && (!isMobile || legendeVisible(bandeApercu)) && (isMobile
             ? <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, margin: "6px 0 0" }}>
-                <span style={{ color: C.fgMuted, fontSize: 11.5, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{supportHint(item)} · {qrReady ? "votre QR est en place" : "ajoutez votre QR"}</span>
+                <span style={{ color: C.fgMuted, fontSize: 12, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{supportHint(item)} · {qrReady ? "votre QR est en place" : "ajoutez votre QR"}</span>
               </div>
-            : <p style={{ textAlign: "center", color: C.fgMuted, fontSize: 11.5, margin: "8px 0 0" }}>{supportHint(item)} · {qrReady ? "votre QR est en place" : "ajoutez votre QR"}</p>)}
-          {!showFlat && !isMobile && <p style={{ textAlign: "center", color: C.fgFaint, fontSize: 11, margin: "4px 0 0" }}>Cliquez le titre, le QR ou le fond de l'aperçu pour le régler directement.</p>}
+            : <p style={{ textAlign: "center", color: C.fgMuted, fontSize: 12, margin: "8px 0 0" }}>{supportHint(item)} · {qrReady ? "votre QR est en place" : "ajoutez votre QR"}</p>)}
+          {!showFlat && !isMobile && <p style={{ textAlign: "center", color: C.fgFaint, fontSize: 12, margin: "4px 0 0" }}>Cliquez le titre, le QR ou le fond de l'aperçu pour le régler directement.</p>}
           {showFlat && <>
-            <p style={{ textAlign: "center", color: C.fgFaint, fontSize: 11, margin: "8px 0 0" }}>{isMobile ? "Touchez un objet pour le régler · glissez pour le placer." : "Cliquez un objet pour le régler · glissez pour le placer · double-clic pour écrire."}</p>
+            <p style={{ textAlign: "center", color: C.fgFaint, fontSize: 12, margin: "8px 0 0" }}>{isMobile ? "Touchez un objet pour le régler · glissez pour le placer." : "Cliquez un objet pour le régler · glissez pour le placer · double-clic pour écrire."}</p>
             {sel && (isMobile
               ? <div style={{ display: "flex", justifyContent: "center", marginTop: 10 }}><button onClick={() => setSheetOpen(true)} style={chipStyle(true)}>Modifier l'élément</button></div>
-              : <p style={{ textAlign: "center", color: C.fgMuted, fontSize: 11, margin: "10px 0 0" }}>Élément sélectionné : réglages dans l'onglet « Sélection », à droite.</p>)}
+              : <p style={{ textAlign: "center", color: C.fgMuted, fontSize: 12, margin: "10px 0 0" }}>Élément sélectionné : réglages dans l'onglet « Sélection », à droite.</p>)}
           </>}
         </div>
 
@@ -1346,11 +1345,11 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 <div style={{ flex: 1 }}><Seg value={String(sel.weight)} options={["400", "700", "800"]} onPick={v => updateEl(sel.id, { weight: Number(v) })} labels={["Fin", "Gras", "Extra"]} /></div>
               </div>}
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                <button onClick={() => centerEl(sel.id, "x")} style={{ ...chipStyle(false), fontSize: 11.5 }}>Centrer en largeur</button>
-                <button onClick={() => centerEl(sel.id, "y")} style={{ ...chipStyle(false), fontSize: 11.5 }}>Centrer en hauteur</button>
-                <button onClick={() => duplicateEl(sel.id)} style={{ ...chipStyle(false), fontSize: 11.5 }}>Dupliquer</button>
-                <button onClick={() => bringFront(sel.id)} style={{ ...chipStyle(false), fontSize: 11.5 }}>Premier plan</button>
-                <button onClick={() => sendBack(sel.id)} style={{ ...chipStyle(false), fontSize: 11.5 }}>Arrière-plan</button>
+                <button onClick={() => centerEl(sel.id, "x")} style={{ ...chipStyle(false), fontSize: 12 }}>Centrer en largeur</button>
+                <button onClick={() => centerEl(sel.id, "y")} style={{ ...chipStyle(false), fontSize: 12 }}>Centrer en hauteur</button>
+                <button onClick={() => duplicateEl(sel.id)} style={{ ...chipStyle(false), fontSize: 12 }}>Dupliquer</button>
+                <button onClick={() => bringFront(sel.id)} style={{ ...chipStyle(false), fontSize: 12 }}>Premier plan</button>
+                <button onClick={() => sendBack(sel.id)} style={{ ...chipStyle(false), fontSize: 12 }}>Arrière-plan</button>
               </div>
               <button onClick={() => setAdvSel(v => !v)} style={{ alignSelf: "flex-start", background: "none", border: "none", color: C.fgMuted, cursor: "pointer", fontSize: 12, padding: 0 }}>{advSel ? "Masquer les réglages avancés" : "Réglages avancés (position, rotation, opacité)"}</button>
               {advSel && <>
@@ -1362,7 +1361,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 <div><p style={secLabel}>Opacité</p><Range value={sel.opacity ?? 1} min={0.1} max={1} step={0.05} onChange={v => updateEl(sel.id, { opacity: v })} hint={`${Math.round((sel.opacity ?? 1) * 100)} %`} /></div>
               </>}
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-                <span style={{ fontSize: 11.5, color: C.fgFaint }}>Flèches : déplacer · Suppr · Ctrl+D</span>
+                <span style={{ fontSize: 12, color: C.fgFaint }}>Flèches : déplacer · Suppr · Ctrl+D</span>
                 <button onClick={() => deleteEl(sel.id)} style={{ background: "none", border: "none", color: C.bad, cursor: "pointer", fontSize: 12, padding: 0, whiteSpace: "nowrap" }}>Supprimer</button>
               </div>
             </div>
@@ -1377,7 +1376,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                   <select aria-label="QR code à placer" value={qrPickId} onChange={e => setQrPickId(e.target.value)} className="ui-select">
                     {myQRs.map(q => <option key={q.id} value={q.id}>{q.label}</option>)}
                   </select>
-                  <p style={{ margin: "8px 0 0", fontSize: 11, color: C.fgFaint, lineHeight: 1.45 }}>Sa destination reste modifiable après impression.</p>
+                  <p style={{ margin: "8px 0 0", fontSize: 12, color: C.fgFaint, lineHeight: 1.45 }}>Sa destination reste modifiable après impression.</p>
                   {blocAlerteQr}
                 </Field>
               ) : (
@@ -1387,7 +1386,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               qrPng ? (
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 10 }}>
                   <div style={{ width: 48, height: 48, borderRadius: 8, background: "#fff", overflow: "hidden", flexShrink: 0, border: `1px solid ${C.hairline}` }}><img src={qrPng} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} /></div>
-                  <span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted, lineHeight: 1.4 }}>QR importé, placé tel quel sur le support.</span>
+                  <span style={{ flex: 1, fontSize: 12, color: C.fgMuted, lineHeight: 1.4 }}>QR importé, placé tel quel sur le support.</span>
                   <button onClick={() => setQrPng(null)} aria-label="Retirer le QR" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: 8, width: 34, height: 34, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button>
                 </div>
               ) : (
@@ -1416,7 +1415,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                     <button key={cid} onClick={() => setQrScale(val)} style={{ flex: 1, minHeight: 40, borderRadius: 9, border: "none", cursor: "pointer", background: sem === cid ? "var(--surface-2)" : "transparent", color: sem === cid ? "var(--ink)" : C.fgMuted, boxShadow: "none", fontSize: 13, fontWeight: sem === cid ? 700 : 500 }}>{lab}</button>
                   ))}</div>
                   <Range value={clampS(qrScale)} min={qMin} max={qMax} step={0.02} onChange={v => setQrScale(clampS(v))} hint={`${Math.round(qrMmRendu)} mm · lisible ${distanceLisible(qrMmRendu)}`} />
-                  {bornes.troopetit && <p style={{ color: "var(--danger)", fontSize: 11.5, margin: "6px 0 0", lineHeight: 1.45 }}>Cette mise en page ne laisse que {bornes.minMm} mm au QR ; il en faut {MM_MIN_SCANNABLE} pour qu'il se scanne. Retirez un élément, ou choisissez un support plus grand.</p>}
+                  {bornes.troopetit && <p style={{ color: "var(--danger)", fontSize: 12, margin: "6px 0 0", lineHeight: 1.45 }}>Cette mise en page ne laisse que {bornes.minMm} mm au QR ; il en faut {MM_MIN_SCANNABLE} pour qu'il se scanne. Retirez un élément, ou choisissez un support plus grand.</p>}
                 </div>
               </Field>
             })()}
@@ -1466,14 +1465,14 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                   {brandKit.logo && <Vignette src={brandKit.logo} alt="" style={{ width: 24, height: 24, borderRadius: 5, objectFit: "contain", background: "#fff", flexShrink: 0 }} />}
                   <span title="Couleur principale" style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, border: `1px solid ${C.hairline}`, background: hexDAccent(brandKit!.accent) || "conic-gradient(from 210deg,#C9A84C,#D4483B,#3E9E6E,#3B6FD4,#7A5CD4,#C9A84C)" }} />
                   {brandKit.accent2 && <span title="Couleur secondaire (bouton)" style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, border: `1px solid ${C.hairline}`, background: brandKit.accent2 }} />}
-                  <span style={{ fontSize: 11, color: C.fgMuted, marginLeft: "auto", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{TYPOS.find(t => t.id === brandKit!.typo)?.label || "Du thème"}</span>
+                  <span style={{ fontSize: 12, color: C.fgMuted, marginLeft: "auto", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{TYPOS.find(t => t.id === brandKit!.typo)?.label || "Du thème"}</span>
                 </div>
               )}
               <div style={{ display: "flex", gap: 7, alignItems: "center", flexWrap: "wrap" }}>
                 {brandKit && <button onClick={applyBrandKit} style={chipStyle(false)}>Appliquer</button>}
                 <button onClick={saveBrandKit} style={{ ...chipStyle(false), whiteSpace: "nowrap" }}>{brandKit ? "Mettre à jour la charte" : "Enregistrer ma charte"}</button>
               </div>
-              <p style={{ margin: "6px 0 0", fontSize: 11.5, color: C.fgFaint }}>Garde le logo, les couleurs et la police de cette création pour les suivantes.</p>
+              <p style={{ margin: "6px 0 0", fontSize: 12, color: C.fgFaint }}>Garde le logo, les couleurs et la police de cette création pour les suivantes.</p>
             </div>
             {/* « Mes modèles » : l'enregistrement du style courant (le choix d'un
                 modèle se fait AVANT l'éditeur, voir phase « modele »). */}
@@ -1527,7 +1526,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               {bgImage
                 ? <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <div style={{ width: 44, height: 44, borderRadius: 8, overflow: "hidden", flexShrink: 0, border: `1px solid ${C.hairline}`, backgroundImage: `url(${bgImage})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-                    <span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted, lineHeight: 1.4 }}>Photo en fond, voile de lisibilité automatique.{bgCredit && <> Photo : <a href={lienDeCredit(bgCreditUrl)} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>{bgCredit}</a> sur <a href={lienDeCredit()} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>Unsplash</a>.</>}</span>
+                    <span style={{ flex: 1, fontSize: 12, color: C.fgMuted, lineHeight: 1.4 }}>Photo en fond, voile de lisibilité automatique.{bgCredit && <> Photo : <a href={lienDeCredit(bgCreditUrl)} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>{bgCredit}</a> sur <a href={lienDeCredit()} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>Unsplash</a>.</>}</span>
                     <button onClick={() => { setBgImage(null); setBgCredit(""); setBgCreditUrl("") }} aria-label="Retirer la photo" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: 8, width: 40, height: 40, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button>
                   </div>
                 : <button onClick={() => bgInput.current?.click()} style={{ width: "100%", minHeight: 42, borderRadius: 11, border: "1.5px dashed var(--line-strong)", background: "transparent", color: "var(--ink)", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Importer une photo</button>}
@@ -1537,7 +1536,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 <input value={bgSearch} onChange={e => setBgSearch(e.target.value)} onKeyDown={e => { if (e.key === "Enter") searchPhotos() }} placeholder="Chercher une photo (café, nature…)" style={{ ...inputStyle, height: 42 }} />
                 <button onClick={searchPhotos} disabled={bgLoading} style={{ ...chipStyle(false), minHeight: 42, whiteSpace: "nowrap" }}>{bgLoading ? "…" : "Chercher"}</button>
               </div>
-              {bgMsg && <p {...propsAnnonce("info")} style={{ margin: "6px 0 0", fontSize: 11, color: C.fgFaint }}>{bgMsg}</p>}
+              {bgMsg && <p {...propsAnnonce("info")} style={{ margin: "6px 0 0", fontSize: 12, color: C.fgFaint }}>{bgMsg}</p>}
               {bgPhotos.length > 0 && (
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 6, marginTop: 8 }}>
                   {bgPhotos.map(p => (
@@ -1557,7 +1556,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               {logo === "objet" && (logoUrl
                 ? <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8 }}>
                     <div style={{ width: 40, height: 40, borderRadius: 8, background: "#fff", overflow: "hidden", flexShrink: 0, border: `1px solid ${C.hairline}` }}><Vignette src={logoUrl} alt="" sizes="40px" style={{ width: "100%", height: "100%", objectFit: "contain" }} /></div>
-                    <span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted, lineHeight: 1.4 }}>Logo posé dans le coin du support.</span>
+                    <span style={{ flex: 1, fontSize: 12, color: C.fgMuted, lineHeight: 1.4 }}>Logo posé dans le coin du support.</span>
                     <button onClick={() => setLogoUrl(null)} aria-label="Retirer le logo" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: 8, width: 34, height: 34, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button>
                   </div>
                 : <button onClick={() => logoInput.current?.click()} style={{ marginTop: 8, width: "100%", minHeight: 42, borderRadius: 11, border: "1.5px dashed var(--line-strong)", background: "transparent", color: "var(--ink)", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Ajouter un logo</button>
@@ -1657,7 +1656,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                       <button key={cid} onClick={() => setQrScale(val)} style={{ flex: 1, minHeight: 40, borderRadius: 9, border: "none", cursor: "pointer", background: sem === cid ? "var(--surface-2)" : "transparent", color: sem === cid ? "var(--ink)" : C.fgMuted, boxShadow: "none", fontSize: 13, fontWeight: sem === cid ? 700 : 500 }}>{lab}</button>
                     ))}</div>
                     <Range value={clampS(qrScale)} min={qMin} max={qMax} step={0.02} onChange={v => setQrScale(clampS(v))} hint={`${Math.round(qrMmRendu)} mm · ${distanceLisible(qrMmRendu)}`} />
-                    {bornes.troopetit && <p style={{ color: "var(--danger)", fontSize: 11.5, margin: "6px 0 0", lineHeight: 1.45 }}>Cette mise en page ne laisse que {bornes.minMm} mm au QR ; il en faut {MM_MIN_SCANNABLE} pour qu'il se scanne. Retirez un élément, ou choisissez un support plus grand.</p>}
+                    {bornes.troopetit && <p style={{ color: "var(--danger)", fontSize: 12, margin: "6px 0 0", lineHeight: 1.45 }}>Cette mise en page ne laisse que {bornes.minMm} mm au QR ; il en faut {MM_MIN_SCANNABLE} pour qu'il se scanne. Retirez un élément, ou choisissez un support plus grand.</p>}
                   </div>
                 </Field>
               })()}
@@ -1669,7 +1668,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 const label = worst === "ok" ? "QR lisible" : worst === "warn" ? "QR lisible — à surveiller" : "QR peu lisible"
                 return <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 600, color: col, background: C.surfaceUp, borderRadius: 999, padding: "8px 12px", alignSelf: "flex-start" }}>{worst === "ok" ? <Check size={13} /> : <AlertTriangle size={13} />} {label}{preflight.scanDistanceM ? ` · ~${preflight.scanDistanceM} m` : ""}</div>
               })()}
-              <p style={{ margin: 0, fontSize: 11, color: C.fgFaint, lineHeight: 1.4 }}>Votre QR existant est mis en scène : il reste pilotable (destination modifiable) même après impression.</p>
+              <p style={{ margin: 0, fontSize: 12, color: C.fgFaint, lineHeight: 1.4 }}>Votre QR existant est mis en scène : il reste pilotable (destination modifiable) même après impression.</p>
             </>}
           </div>
         </>
@@ -1736,7 +1735,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, marginTop: 1, display: "flex", alignItems: "center", justifyContent: "center", background: bgA, color: col }}>{c.status === "ok" ? <Check size={12} /> : <AlertTriangle size={12} />}</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ fontSize: 13, fontWeight: 600, color: C.fg }}>{c.label}</span>
-                  <p style={{ margin: "2px 0 0", fontSize: 11.5, color: C.fgMuted, lineHeight: 1.35 }}>{typoFr(c.detail)}</p>
+                  <p style={{ margin: "2px 0 0", fontSize: 12, color: C.fgMuted, lineHeight: 1.35 }}>{typoFr(c.detail)}</p>
                 </div>
                 {canFix && <Button onClick={() => fixCheck(c.id)} variant="secondary" size="sm">Corriger</Button>}
               </div>
@@ -1748,7 +1747,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
         <div style={{ marginTop: 16 }}>
           <Button variant="primary" fullWidth disabled={!ok || !qrReady} leftIcon={<Download size={18} />} loading={relecture} onClick={async () => { if (await qrReluAvantImpression()) { setControl(false); setPrinting(true) } }}>{!ok ? "Corrigez les points rouges" : !qrReady ? "Ajoutez votre QR pour exporter" : relecture ? "Relecture du QR…" : "Imprimer ou enregistrer en PDF"}</Button>
         </div>
-        <p style={{ color: C.fgFaint, fontSize: 11, textAlign: "center", margin: "8px 0 0" }}>{phraseFormatPdf(item)}, texte et QR vectoriels, via « Enregistrer en PDF » de l'impression.</p>
+        <p style={{ color: C.fgFaint, fontSize: 12, textAlign: "center", margin: "8px 0 0" }}>{phraseFormatPdf(item)}, texte et QR vectoriels, via « Enregistrer en PDF » de l'impression.</p>
         {qrSource === "mine" && (
           <div style={{ marginTop: 16 }}>
             <p style={{ margin: "0 0 6px", fontSize: 13, fontWeight: 700, color: C.fgFaint }}>Autres formats : QR seul</p>
@@ -1773,7 +1772,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 </div>
                 <div>
                   <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: C.fg }}>{it.name}{it.id === item.id && <span style={{ color: C.gold }}> · actuel</span>}</p>
-                  <p style={{ margin: "2px 0 0", fontSize: 11.5, color: C.fgFaint, fontFamily: "ui-monospace, monospace" }}>{it.size}</p>
+                  <p style={{ margin: "2px 0 0", fontSize: 12, color: C.fgFaint, fontFamily: "ui-monospace, monospace" }}>{it.size}</p>
                 </div>
               </button>
             ))}
@@ -1797,17 +1796,17 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                   </div>
                   <div>
                     <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: C.fg }}>{it.name}</p>
-                    <p style={{ margin: "2px 0 0", fontSize: 11.5, color: C.fgFaint, fontFamily: "ui-monospace, monospace" }}>{it.size}</p>
+                    <p style={{ margin: "2px 0 0", fontSize: 12, color: C.fgFaint, fontFamily: "ui-monospace, monospace" }}>{it.size}</p>
                   </div>
                 </button>
               )
             })}
           </div>
           <div style={{ marginTop: 14 }}>
-            <p style={{ margin: "0 0 6px", fontSize: 11.5, fontWeight: 600, color: C.fgMuted }}>Exemplaires par format · {campaignQty}</p>
+            <p style={{ margin: "0 0 6px", fontSize: 12, fontWeight: 600, color: C.fgMuted }}>Exemplaires par format · {campaignQty}</p>
             <Range value={campaignQty} min={1} max={24} step={1} onChange={v => setCampaignQty(Math.round(v))} hint={`${(campaign.length || 1) * campaignQty} vignette${(campaign.length || 1) * campaignQty > 1 ? "s" : ""} au total`} />
           </div>
-          <p style={{ color: C.fgFaint, fontSize: 11, textAlign: "center", margin: "10px 0 0" }}>Une feuille auto-dimensionnée, chaque exemplaire à sa taille réelle avec repère de découpe (idéal cartes/stickers en série).</p>
+          <p style={{ color: C.fgFaint, fontSize: 12, textAlign: "center", margin: "10px 0 0" }}>Une feuille auto-dimensionnée, chaque exemplaire à sa taille réelle avec repère de découpe (idéal cartes/stickers en série).</p>
         </Modal>
       )}
 
@@ -1833,7 +1832,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 {!isMobile && <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
                   <Button onClick={() => setCalib(true)} variant="ghost" size="sm">Ajuster à mon écran</Button>
                 </div>}
-                <p style={{ textAlign: "center", color: "rgba(255,255,255,0.42)", fontSize: 11, margin: 0, maxWidth: 340 }}>Approximatif selon l'écran{!isMobile ? ". Ajustez avec une carte bancaire pour une précision au millimètre." : "."}</p>
+                <p style={{ textAlign: "center", color: "rgba(255,255,255,0.42)", fontSize: 12, margin: 0, maxWidth: 340 }}>Approximatif selon l'écran{!isMobile ? ". Ajustez avec une carte bancaire pour une précision au millimètre." : "."}</p>
               </>
             ) : (
               <>
