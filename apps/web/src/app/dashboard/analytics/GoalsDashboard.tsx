@@ -161,7 +161,7 @@ function MiniTip({ active, payload, label }: any) {
 }
 
 // ── Petits blocs réutilisés ─────────────────────────────────────────────────
-const fieldLabel: React.CSSProperties = { color: "#C8BFB2", fontSize: 11, fontWeight: 600, display: "block", marginBottom: 7, letterSpacing: 0.2 }
+const fieldLabel: React.CSSProperties = { color: "#C8BFB2", fontSize: 12, fontWeight: 600, display: "block", marginBottom: 7 }
 const inputStyle: React.CSSProperties = { width: "100%", background: FIELD, border: `1px solid ${BORDER}`, borderRadius: 10, color: TEXT, padding: "10px 12px", fontSize: 13, outline: "none", boxSizing: "border-box" }
 
 // ── Composant principal ───────────────────────────────────────────────────────
@@ -392,7 +392,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                   <span style={{ width: 38, height: 38, borderRadius: 10, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", color: cfg.color, background: `color-mix(in srgb, ${cfg.color} 14%, transparent)`, border: `1px solid color-mix(in srgb, ${cfg.color} 30%, transparent)` }}>{cfg.icon}</span>
                   <span style={{ minWidth: 0, flex: 1 }}>
                     <span style={{ display: "block", fontSize: 13, fontWeight: 700, marginBottom: 2 }}>{cfg.label}</span>
-                    <span style={{ display: "block", color: MUTED, fontSize: 11, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{cfg.matchHint}</span>
+                    <span style={{ display: "block", color: MUTED, fontSize: 12, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{cfg.matchHint}</span>
                   </span>
                   <ArrowRight size={15} color={MUTED} style={{ flexShrink: 0 }} />
                 </button>
@@ -424,7 +424,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                     <Reglage nom="Adresse ou mot-clé visé (facultatif)" style={fieldLabel}>{id => <input id={id} value={fMatch} onChange={e => setFMatch(e.target.value)}
                       placeholder={GOAL_TYPES[fType]?.matchHint ?? "mot-clé ou adresse"}
                       style={{ ...inputStyle, fontSize: 13 }} />}</Reglage>
-                    <p style={{ color: MUTED, fontSize: 11, margin: "6px 0 0" }}>Laissez vide pour compter tous les clics de ce type.</p>
+                    <p style={{ color: MUTED, fontSize: 12, margin: "6px 0 0" }}>Laissez vide pour compter tous les clics de ce type.</p>
                   </div>
                   <div>
                     <Reglage nom="Page suivie" style={fieldLabel}>{id => <select id={id} aria-label="Page concernée par l'objectif" value={fPageId} onChange={e => setFPageId(e.target.value)}
@@ -451,7 +451,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                         })}
                       </div>
                     </div>
-                    <p style={{ color: MUTED, fontSize: 11, margin: "6px 0 0" }}>Sert à mesurer votre allure. Sans cible, pas de barre de progression.</p>
+                    <p style={{ color: MUTED, fontSize: 12, margin: "6px 0 0" }}>Sert à mesurer votre allure. Sans cible, pas de barre de progression.</p>
                   </div>
 
                   <div>

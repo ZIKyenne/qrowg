@@ -245,19 +245,19 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
 
                 <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
                   <div>
-                    <Reglage nom="Nom de domaine" style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:6 }}>{id => <input id={id}
+                    <Reglage nom="Nom de domaine" style={{ color: MUTED, fontSize: 12, fontWeight:600, display:"block", marginBottom:6 }}>{id => <input id={id}
                       value={fDomain}
                       onChange={e => setFDomain(e.target.value)}
                       placeholder="mondomaine.fr"
                       style={{ width:"100%", background:"var(--surface)", border:"1px solid var(--line-strong)", borderRadius:9, color:"var(--ink)", padding:"10px 14px", fontSize:13, outline:"none", boxSizing:"border-box" }}
                     />}</Reglage>
-                    <p style={{ color:MUTED, fontSize:11, margin:"5px 0 0" }}>
+                    <p style={{ color: MUTED, fontSize: 12, margin:"5px 0 0" }}>
                       Sans www. ni https://, par exemple mondomaine.fr
                     </p>
                   </div>
 
                   <div>
-                    <Reglage nom="Page associée" style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:6 }}>{id => <select id={id} aria-label="Page à rattacher au domaine" value={fPageId} onChange={e => setFPageId(e.target.value)}
+                    <Reglage nom="Page associée" style={{ color: MUTED, fontSize: 12, fontWeight:600, display:"block", marginBottom:6 }}>{id => <select id={id} aria-label="Page à rattacher au domaine" value={fPageId} onChange={e => setFPageId(e.target.value)}
                       className="ui-select" style={{ width:"100%" }}>
                       {pages.map(p => <option key={p.id} value={p.id}>{p.title} (/{p.slug})</option>)}
                     </select>}</Reglage>
@@ -437,7 +437,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                                     </div>
                                   </div>
                                 </div>
-                                <p style={{ color:MUTED, fontSize:11, margin:"6px 0 0" }}>
+                                <p style={{ color: MUTED, fontSize: 12, margin:"6px 0 0" }}>
                                   Pour un domaine racine (sans www), utilisez un enregistrement A pointant vers <strong style={{ color:"var(--ink)" }}>{VERCEL_IPS[0]}</strong>
                                 </p>
                               </div>
