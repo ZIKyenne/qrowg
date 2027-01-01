@@ -56,7 +56,7 @@ export default function PublishedScreen({
         {/* Le moment mérite d'être marqué : c'est là que le travail devient utile. */}
         <div style={{ textAlign: "center", marginBottom: 20 }}>
           <div style={{ width: 46, height: 46, borderRadius: 14, margin: "0 auto 12px", background: "var(--surface-2)", border: "1px solid var(--line-strong)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Check size={22} color={G} />
+            <Check size={22} color="var(--success)" />
           </div>
           <h2 style={{ fontSize: mobile ? 20 : 23, fontWeight: 700, color: INK, margin: "0 0 6px" }}>Votre page est en ligne</h2>
           <p style={{ color: MUT, fontSize: 13, margin: 0, lineHeight: 1.5 }}>Avant que vos clients la scannent : testez, imprimez, posez.</p>
