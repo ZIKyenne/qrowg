@@ -4,7 +4,7 @@
 // ceux qu'on reconnaît deviennent une icône sobre, dans la couleur du texte voisin ;
 // un émoji inconnu reste affiché tel quel (on ne perd jamais un choix).
 import { createElement, type CSSProperties } from "react"
-import { Accessibility, Award, Beer, BookOpen, CalendarDays, Camera, CircleCheck, Clock, Coffee, CreditCard, Dog, Gift, Globe, Heart, House, Leaf, Link2, Lock, Mail, MapPin, MessageCircle, Music, Package, Phone, ShieldCheck, ShoppingBag, Star, Ticket, Trophy, Truck, UtensilsCrossed, WifiHigh, Wine } from "lucide-react"
+import { Accessibility, Award, Lightbulb, SquareParking, Beer, BookOpen, CalendarDays, Camera, CircleCheck, Clock, Coffee, CreditCard, Dog, Gift, Globe, Heart, House, Leaf, Link2, Lock, Mail, MapPin, MessageCircle, Music, Package, Phone, ShieldCheck, ShoppingBag, Star, Ticket, Trophy, Truck, UtensilsCrossed, WifiHigh, Wine } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 const ICONES: Record<string, LucideIcon> = {
@@ -18,6 +18,8 @@ const ICONES: Record<string, LucideIcon> = {
   // restaient en émoji à côté des icônes au trait.
   "🍽️": UtensilsCrossed, "🍴": UtensilsCrossed, "📶": WifiHigh, "🐕": Dog, "♿": Accessibility, "🕑": Clock,
   "🍷": Wine, "🍺": Beer, "📸": Camera, "📷": Camera, "🎵": Music, "📖": BookOpen, "🏠": House,
+  // 1er janv. : « Bon à savoir » (💡) et le parking des infos pratiques restaient en émoji.
+  "💡": Lightbulb, "🅿️": SquareParking, "🅿": SquareParking,
 }
 
 export function iconeConnue(emoji: unknown): boolean {

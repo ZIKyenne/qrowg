@@ -11,6 +11,7 @@ import { iconRowItems } from "../../models/listesDeMiseEnPage"
 import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import SmartImage from "@/components/SmartImage"
+import { IconeTrait } from "../../views/IconeTrait"
 
 
 
@@ -32,7 +33,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
             }}>
               {it.image
                 ? <SmartImage src={it.image} alt="" width={96} height={96} sizes="96px" onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none" }} style={{ width: "72%", height: "72%", objectFit: "contain" }} />
-                : <span style={{ fontSize: Math.round(box * 0.5) }}>{it.emoji || "•"}</span>}
+                : <IconeTrait emoji={it.emoji || "•"} taille={Math.round(box * 0.5)} couleur={u.lisible(accent, 3)} />}
             </div>
             {it.label && <p style={{ color: u.MUTED, fontSize: Math.round(11 * u.scale), margin: `${Math.round(6 * u.scale)}px 0 0`, lineHeight: 1.3, fontFamily: u.FONT_B }}>{it.label}</p>}
           </div>
