@@ -174,3 +174,14 @@ describe("l'écran rendu par la redirection", () => {
     expect(cibles.filter(h => h < 32)).toEqual([])
   })
 })
+
+describe("sobriété des écrans de scan (1er janv. 2027)", () => {
+  // Le gabarit HTML, sans ses commentaires : ni émoji, ni pastille au-dessus du titre.
+  const gabarits = ROUTE.split("\n").filter(l => !/^\s*(\/\/|\*)/.test(l)).join("\n")
+  it("aucun émoji dans les pages servies au client", () => {
+    expect(gabarits.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{231B}\u{23F8}]/gu) ?? []).toEqual([])
+  })
+  it("aucune pastille ni icône décorative au-dessus du titre", () => {
+    expect(gabarits).not.toMatch(/class="(badge|icon)"/)
+  })
+})

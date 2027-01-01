@@ -242,7 +242,7 @@ describe("une destination renvoyée par le commerçant", () => {
     renvoyer({ type: "page", value: BROUILLON })
     const r = await scanner("table-4")
     expect(r.statut).toBe(404)
-    expect(r.html).toContain("Bientôt en ligne")
+    expect(r.html).toContain("pas encore en ligne")
     expect(r.html).toContain("Le Comptoir")
     expect(r.html).toContain("tel:")           // le numéro que porte la page
     expect(r.vers).toBeNull()
@@ -281,7 +281,7 @@ describe("quand la jointure ne revient pas", () => {
     banc.base.pages.find(p => p.id === PAGE)!.status = "draft"
     const r = await scanner("table-4")
     expect(r.statut).toBe(404)
-    expect(r.html).toContain("Bientôt en ligne")
+    expect(r.html).toContain("pas encore en ligne")
   })
 })
 
@@ -290,7 +290,7 @@ describe("quand le scan n'aboutit pas", () => {
   it("code inconnu : « Code inconnu » en 404", async () => {
     const r = await scanner("jamais-imprime")
     expect(r.statut).toBe(404)
-    expect(r.html).toContain("Code inconnu")
+    expect(r.html).toContain("ne correspond à aucune page")
     expect(scans()).toHaveLength(0)
   })
 
@@ -520,7 +520,7 @@ describe("quand la base ne répond pas", () => {
     const r = await scanner("jamais-servi")
     expect(r.statut).toBe(503)
     expect(r.entetes.get("retry-after")).toBe("30")
-    expect(r.html).not.toContain("Code inconnu")
+    expect(r.html).not.toContain("ne correspond à aucune page")
     expect(banc.alertes[0]).toMatchObject({ code: "jamais-servi", secours: false })
   })
 

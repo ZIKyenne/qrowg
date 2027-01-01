@@ -59,21 +59,9 @@ function parseUserAgent(ua: string): { os: string | null; browser: string | null
 // le nom du commerce, et un moyen de le joindre quand le produit en connaît un.
 // Le lien QRowg reste, en bas, en petit — il n'est plus la seule sortie.
 
-const TEINTE_DU_MUR: Record<RaisonDuMur, string> = {
-  introuvable: "201,168,76",
-  expire: "255,107,107",
-  en_pause: "249,115,22",
-  brouillon: "201,168,76",
-  erreur: "255,107,107",
-  suspendu: "255,107,107",
-}
-const EMOJI_DU_MUR: Record<RaisonDuMur, string> = {
-  introuvable: "🔍", expire: "⌛", en_pause: "⏸", brouillon: "🚧", erreur: "⚠️", suspendu: "🛑",
-}
-const ETIQUETTE_DU_MUR: Record<RaisonDuMur, string> = {
-  introuvable: "Code inconnu", expire: "Expiré", en_pause: "En pause",
-  brouillon: "Bientôt en ligne", erreur: "Indisponible", suspendu: "Suspendu",
-}
+// 1er janv. 2027 (sobriété) : plus d'émoji (🔍 ⌛ ⏸ 🚧 ⚠️ 🛑) ni de pastille au-dessus du
+// titre (« Expiré », « Indisponible »…), plus de bordure teintée rouge ou orange : le titre et
+// la phrase disent déjà ce qui se passe. C'est l'écran que voient les CLIENTS du commerçant.
 
 /**
  * L'écran d'échec, en une seule fonction pour les quatre cas — avant, trois
@@ -91,7 +79,6 @@ function murHtml(o: {
   /** Le code scanné : sous un mur, le visiteur peut signaler ce QR. */
   code?: string
 }): string {
-  const teinte = TEINTE_DU_MUR[o.raison]
   const titre = titreDuMur(o.raison, o.nom)
   const moyens = o.moyens ?? []
   const phrase = (o.message && o.message.trim()) ? o.message.trim() : phraseDuMur(o.raison, o.nom, moyens.length > 0)
@@ -106,9 +93,7 @@ function murHtml(o: {
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{min-height:100vh;background:#080808;color:#F5F0E8;font-family:'DM Sans',Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{background:#0F0E0B;border:1px solid rgba(${teinte},0.3);border-radius:20px;padding:40px 32px;max-width:400px;width:100%;text-align:center}
-.icon{font-size:48px;margin-bottom:16px}
-.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(${teinte},0.1);border:1px solid rgba(${teinte},0.25);border-radius:20px;padding:4px 14px;font-size:12px;color:rgb(${teinte});font-weight:600;margin-bottom:20px}
+.card{background:#0F0E0B;border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:40px 32px;max-width:400px;width:100%;text-align:center}
 h1{font-size:22px;font-weight:700;margin-bottom:10px;color:#F5F0E8}
 p{font-size:15px;line-height:1.7;color:#BDB6A8;margin-bottom:24px}
 .joindre{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-bottom:10px;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.35);border-radius:12px;color:#E6C766;text-decoration:none;font-size:16px;font-weight:700}
@@ -118,8 +103,6 @@ p{font-size:15px;line-height:1.7;color:#BDB6A8;margin-bottom:24px}
 </head>
 <body>
 <div class="card">
-  <div class="icon">${EMOJI_DU_MUR[o.raison]}</div>
-  <div class="badge">${ETIQUETTE_DU_MUR[o.raison]}</div>
   <h1>${escapeHtml(titre)}</h1>
   <p>${escapeHtml(phrase)}</p>
 ${boutons}
@@ -167,9 +150,7 @@ function passwordPromptHtml(appUrl: string, etat: "" | "wrong" | "trop"): string
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{min-height:100vh;background:#080808;color:#F5F0E8;font-family:'DM Sans',Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{background:#0F0E0B;border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:40px 32px;max-width:400px;width:100%;text-align:center}
-.icon{font-size:48px;margin-bottom:16px}
-.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);border-radius:20px;padding:4px 14px;font-size:12px;color:#C9A84C;font-weight:600;margin-bottom:20px}
+.card{background:#0F0E0B;border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:40px 32px;max-width:400px;width:100%;text-align:center}
 h1{font-size:22px;font-weight:700;margin-bottom:10px}
 p{font-size:14px;line-height:1.6;color:#8A8478;margin-bottom:22px}
 input{width:100%;height:50px;background:#0A0A0A;border:1px solid rgba(255,255,255,0.14);border-radius:12px;color:#F5F0E8;font-size:16px;padding:0 15px;outline:none;margin-bottom:12px}
@@ -180,8 +161,6 @@ button{width:100%;height:50px;border:none;border-radius:12px;background:#C9A84C;
 </head>
 <body>
 <div class="card">
-  <div class="icon">🔒</div>
-  <div class="badge">Lien protégé</div>
   <h1>Mot de passe requis</h1>
   <p>Ce lien est protégé. Saisissez le mot de passe pour continuer.</p>
   ${wrong ? '<p class="err">Mot de passe incorrect. Réessayez.</p>' : ""}
@@ -223,14 +202,12 @@ function relaisHtml(dest: string, appUrl: string): string {
 <title>Redirection…</title>
 <style>*{margin:0;padding:0;box-sizing:border-box}
 body{min-height:100vh;background:#080808;color:#F5F0E8;font-family:'DM Sans',Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{background:#0F0E0B;border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:36px 30px;max-width:400px;width:100%;text-align:center}
-.icon{font-size:44px;margin-bottom:14px}
+.card{background:#0F0E0B;border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:36px 30px;max-width:400px;width:100%;text-align:center}
 h1{font-size:20px;font-weight:700;margin-bottom:10px}
 p{font-size:14px;line-height:1.6;color:#8A8478;margin-bottom:20px;word-break:break-all}
 a.btn{display:block;height:50px;line-height:50px;border-radius:12px;background:#C9A84C;color:#080808;font-size:15px;font-weight:700;text-decoration:none}
 </style></head>
 <body><div class="card">
-  <div class="icon">🔓</div>
   <h1>Lien déverrouillé</h1>
   <p>Redirection en cours…</p>
   <a class="btn" href="${url}">Continuer →</a>
@@ -257,11 +234,11 @@ function instantContentHtml(kind: string, content: string, appUrl: string): stri
   } else if (kind === "contact") {
     title = "Contact"
     const href = `data:text/vcard;charset=utf-8,${encodeURIComponent(content)}`
-    inner = `<a class="btn" href="${href}" download="contact.vcf">📇 Ajouter le contact</a><pre class="pre">${escapeHtml(content)}</pre>`
+    inner = `<a class="btn" href="${href}" download="contact.vcf">Ajouter le contact</a><pre class="pre">${escapeHtml(content)}</pre>`
   }
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
 <style>*{margin:0;padding:0;box-sizing:border-box}body{min-height:100vh;background:#080808;color:#F5F0E8;font-family:'DM Sans',Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{background:#0F0E0B;border:1px solid rgba(201,168,76,0.25);border-radius:20px;padding:32px 26px;max-width:420px;width:100%;text-align:center}
+.card{background:#0F0E0B;border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:32px 26px;max-width:420px;width:100%;text-align:center}
 h1{font-size:20px;font-weight:700;margin-bottom:18px}.txt{font-size:16px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:#E8E2D6}
 .rows{display:flex;flex-direction:column;gap:10px;text-align:left}.row{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px 14px}.k{color:#8A8478;font-size:13px}b{font-size:15px;word-break:break-all}
 .hint{color:#8A8478;font-size:12px;margin-top:14px}.btn{display:inline-block;background:#C9A84C;color:#080808;font-weight:700;border-radius:12px;padding:13px 20px;text-decoration:none;font-size:15px;margin-bottom:16px}

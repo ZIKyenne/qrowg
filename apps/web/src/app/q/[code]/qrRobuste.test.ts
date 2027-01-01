@@ -57,8 +57,8 @@ describe("une panne n'est pas un code inconnu", () => {
     expect(res.status).toBe(503)
     expect(res.headers.get("retry-after")).toBe("30")
     const html = await res.text()
-    expect(html).toContain("Indisponible")
-    expect(html).not.toContain("Code inconnu")
+    expect(html).toContain("momentanément inaccessible")
+    expect(html).not.toContain("ne correspond à aucune page")
     expect(alertes).toEqual([{ code: "abc", cause: "qr_codes : fetch failed", secours: false }])
   })
   it("panne sur la table des QR de lien : pareil", async () => {
@@ -68,7 +68,7 @@ describe("une panne n'est pas un code inconnu", () => {
   it("un vrai code inconnu reste « Code inconnu » (404), sans alerte", async () => {
     const res = await scanner("zzz")
     expect(res.status).toBe(404)
-    expect(await res.text()).toContain("Code inconnu")
+    expect(await res.text()).toContain("ne correspond à aucune page")
     expect(alertes).toEqual([])
   })
 })
