@@ -154,9 +154,12 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
 
         {/* États + toggle Simple/Avancé */}
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
-          <div style={{ display: "flex", gap: 5, flex: 1, minWidth: 0, flexWrap: "wrap" }}>
+          {/* États en point + mot, comme Mes pages (1er janv. 2027) — plus de pastilles. */}
+          <div style={{ display: "flex", gap: 10, flex: 1, minWidth: 0, flexWrap: "wrap" }}>
             {badges.map(b => (
-              <span key={b.id} style={{ fontSize: 11.5, fontWeight: 700, padding: "2px 7px", borderRadius: 6, color: TONE[b.tone], background: `color-mix(in srgb, ${TONE[b.tone]} 12%, transparent)` }}>{b.label}</span>
+              <span key={b.id} style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 600, color: TONE[b.tone] }}>
+                <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 999, background: "currentColor" }} />{b.label}
+              </span>
             ))}
           </div>
           <div role="group" aria-label="Niveau de réglages" style={{ display: "flex", gap: 8, background: "rgba(255,255,255,0.04)", borderRadius: 8, padding: 2, flexShrink: 0 }}>
