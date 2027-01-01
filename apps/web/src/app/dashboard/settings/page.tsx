@@ -331,7 +331,7 @@ export default function SettingsPage() {
         <Section title="Notifications" subtitle="Gérez les e-mails que vous recevez" icon={<Bell size={16} />}>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <Toggle value={notifs.email_leads} onChange={v => setNotifs(n => ({ ...n, email_leads: v }))}
-              label="Nouveaux messages" description="Recevez un e-mail à chaque demande (devis, réservation, inscription, RSVP...)" />
+              label="Nouveaux messages" description="Recevez un e-mail à chaque demande (devis, réservation, inscription…)" />
             <Toggle value={notifs.lead_confirmation} onChange={v => setNotifs(n => ({ ...n, lead_confirmation: v }))}
               label="Accusé de réception au visiteur" description="Le visiteur qui laisse son adresse reçoit « nous avons bien reçu votre demande », signé de votre page" />
             <Toggle value={notifs.scan_alert} onChange={v => setNotifs(n => ({ ...n, scan_alert: v }))}

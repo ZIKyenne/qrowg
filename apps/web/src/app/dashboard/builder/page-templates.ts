@@ -663,7 +663,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
   },
   {
     key: "event_mariage", group: "Événementiel", label: "Mariage", emoji: "mariage",
-    desc: "Le jour J, programme, RSVP, plan, liste",
+    desc: "Le jour J, programme, réponses des invités, plan, liste",
     theme: T.rose,
     blocks: [
       { type: "profile", content: { name: "Julie & Marc", tagline: "Se marient le 12 juin", badge: "Réservez la date" } },
