@@ -326,7 +326,7 @@ Tiramisu;6,50€;Fait maison`
           </div>
         </div>
         <div>
-          <Reglage nom="Disponible à partir de (optionnel)" style={{ color: M, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} value={content.available_from || ""} placeholder="Janvier 2025" onChange={e => onChange("available_from", e.target.value)} style={inputStyle} />}</Reglage>
+          <Reglage nom="Disponible à partir de (optionnel)" style={{ color: M, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} value={content.available_from || ""} placeholder="Dès le 1er mars" onChange={e => onChange("available_from", e.target.value)} style={inputStyle} />}</Reglage>
         </div>
         <div>
           <Reglage nom="Bouton (optionnel)" style={{ color: M, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 500 }}>{id => <input id={id} value={content.cta_label || ""} placeholder="Prendre contact" onChange={e => onChange("cta_label", e.target.value)} style={{ ...inputStyle, marginBottom: 6 }} />}</Reglage>

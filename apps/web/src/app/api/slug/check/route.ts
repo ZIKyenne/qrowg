@@ -41,7 +41,7 @@ export async function GET(req: NextRequest) {
     const suggestions = [
       `${slug}-1`,
       `${slug}-${Math.random().toString(36).slice(2, 5)}`,
-      `${slug}-2026`,
+      `${slug}-${new Date().getFullYear()}`,
     ]
     return NextResponse.json({ status: "taken", suggestions })
   }

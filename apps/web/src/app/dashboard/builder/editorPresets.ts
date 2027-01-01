@@ -19,7 +19,7 @@ export const IDENTITY_PRESETS: { key: string; label: string; emoji: string; bloc
     key: "artiste", label: "Artiste / Musicien", emoji: "🎤",
     blocks: [
       { type: "profile", content: { name: "Nom d'artiste", tagline: "Artiste & Producteur", badge: "Disponible pour des dates" } },
-      { type: "cover_banner", content: { banner_type: "gradient", grad_preset: "violet", overlay_gradient: "bottom", animation: "gradient_flow", cover_title: "En tournée 2025" } },
+      { type: "cover_banner", content: { banner_type: "gradient", grad_preset: "violet", overlay_gradient: "bottom", animation: "gradient_flow", cover_title: "En tournée" } },
       { type: "bio", content: { text: "Je crée des univers sonores qui font vibrer. Écoutez, ressentez, partagez.", align: "center" } },
       { type: "business_stats", content: { stat1_icon: "", stat1_value: "120k", stat1_label: "Écoutes", stat2_icon: "", stat2_value: "45", stat2_label: "Concerts", stat3_icon: "", stat3_value: "12k", stat3_label: "Abonnés" } },
       { type: "availability", content: { status: "available", message: "Ouvert aux bookings & collabs", cta_label: "Me booker" } },

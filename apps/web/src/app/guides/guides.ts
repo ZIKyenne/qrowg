@@ -87,7 +87,7 @@ export const GUIDES: Record<string, Guide> = {
     slug: "comment-creer-un-qr-code",
     emoji: "services",
     category: "Guide",
-    metaTitle: "Comment créer un QR code : le guide complet (2026)",
+    metaTitle: "Comment créer un QR code : le guide complet",
     metaDescription: "Créer un QR code étape par étape : choisir le type, générer, personnaliser, vérifier qu'il scanne et télécharger en PNG ou SVG. Guide clair et gratuit.",
     h1: "Comment créer un QR code : le guide complet",
     lede: "Créer un QR code prend quelques minutes. Ce guide couvre les types, les étapes, la personnalisation et les pièges à éviter.",

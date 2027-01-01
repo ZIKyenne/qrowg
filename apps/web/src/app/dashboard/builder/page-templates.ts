@@ -608,7 +608,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     desc: "Galerie, prestations, tarifs, réservation",
     theme: T.ink,
     blocks: [
-      { type: "profile", content: { name: "Studio Lumière", tagline: "Photographe portrait & mariage", badge: "Dates 2026 ouvertes" } },
+      { type: "profile", content: { name: "Studio Lumière", tagline: "Photographe portrait & mariage", badge: "Réservations ouvertes" } },
       { type: "gallery", content: { title: "Portfolio" } },
       { type: "services_pricing", content: { title: "Prestations", s1_name: "Séance portrait (1h)", s1_price: "180€", s2_name: "Reportage mariage", s2_price: "à partir de 1 400€", s3_name: "Shooting produit", s3_price: "sur devis" } },
       { type: "process_steps", content: { title: "Comment ça se passe", s1_icon: "", s1_title: "Échange", s1_desc: "On cadre votre projet", s2_icon: "", s2_title: "Séance", s2_desc: "En studio ou extérieur", s3_icon: "", s3_title: "Retouche & livraison", s3_desc: "Galerie privée HD" } },
@@ -625,7 +625,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
       { type: "profile", content: { name: "NOVA", tagline: "Artiste électro-pop · Paris", badge: "Nouvel EP" } },
       { type: "spotify_embed", content: { title: "Mon dernier EP", url: "" } },
       { type: "music_links", content: { artist_name: "NOVA", spotify: "https://open.spotify.com", apple_music: "https://music.apple.com", deezer: "https://deezer.com" } },
-      { type: "concerts", content: { title: "Tournée 2026" } },
+      { type: "concerts", content: { title: "Prochaines dates" } },
       { type: "merch", content: { title: "Ma boutique" } },
       { type: "cta_button", content: { label: "Me suivre sur Instagram", url: "https://instagram.com", style: "neon", icon: "", full_width: "yes" } },
       { type: "social_links", content: social({ tiktok: "https://tiktok.com", youtube: "https://youtube.com", spotify: "https://open.spotify.com" }) },
