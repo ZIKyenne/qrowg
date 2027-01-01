@@ -247,10 +247,11 @@ export default function HomeClient() {
                   qu'il fait de différent. Il dit maintenant le mécanisme — la seule
                   phrase qu'aucun générateur de QR ne peut écrire.
                   v1133 : la 2e ligne n'est plus dorée non plus — un titre, une couleur. */}
-              {/* 30 déc. 2026 (décision du propriétaire) : la promesse s'élargit au-delà du QR —
-                  la page, les écrans et les réseaux, tenus à jour d'un même geste. */}
-              Votre commerce en ligne, sur les écrans et sur les réseaux.
-              <span style={{ display: "block" }}>Tenu à jour en un geste.</span>
+              {/* 1er janv. 2027 (décision du propriétaire, plan d'affaires 2027) : six mois
+                  pour les bars et les restaurants seulement. La promesse parle leur langue —
+                  la carte, les soirées, les réseaux — au lieu de décrire « un commerce ». */}
+              Votre carte, vos soirées et vos réseaux,
+              <span style={{ display: "block" }}>toujours à jour.</span>
             </h1>
 
             {/* Sous-titre — benefice d'abord, phrases courtes, tres lisible */}
@@ -258,7 +259,7 @@ export default function HomeClient() {
               color: "rgba(226,220,206,0.92)", fontSize: 17, lineHeight: 1.58,
               margin: "0 0 26px", maxWidth: "var(--mesure-texte)", fontWeight: 400,
             }}>
-              Votre page et son QR&nbsp;code, vos visuels pour Instagram, votre écran TV. Modifiez une fois, tout se met à jour, sans rien réimprimer.
+              Pour les bars et les restaurants : la carte que montre le QR&nbsp;code de vos tables, vos visuels pour Instagram et votre écran TV. Vous changez un prix une fois, tout suit, sans rien réimprimer.
             </p>
 
             {/* CTAs */}

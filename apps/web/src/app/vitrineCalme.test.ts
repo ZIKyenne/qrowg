@@ -43,7 +43,7 @@ describe("accueil", () => {
     const heros = home.slice(debut, home.indexOf("</div>", fin))
     expect(heros).not.toContain("mo-fade-up")
     expect(heros).not.toMatch(/animation:\s*["'`]/)
-    expect(heros).toContain("Votre commerce en ligne, sur les écrans et sur les réseaux.")
+    expect(heros).toContain("Votre carte, vos soirées et vos réseaux,")
   })
   it("le bouton principal est un aplat d'accent", () => {
     // Cette garde citait le style EN LIGNE du bouton. Elle protégeait une

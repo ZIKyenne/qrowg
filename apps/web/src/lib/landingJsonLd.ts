@@ -48,7 +48,7 @@ export function landingJsonLd(faq: ReadonlyArray<{ q: string; a: string }>) {
         "@type": "WebPage",
         "@id": `${APP_URL}/#webpage`,
         url: `${APP_URL}/`,
-        name: "QRowg — Carte de visite numérique & QR code dynamique pro",
+        name: "QRowg — La carte et les réseaux des bars et restaurants, toujours à jour",
         isPartOf: { "@id": `${APP_URL}/#website` },
         about: { "@id": `${APP_URL}/#software` },
         inLanguage: "fr",

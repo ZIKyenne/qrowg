@@ -37,11 +37,11 @@ export const metadata: Metadata = {
     other: { "p:domain_verify": "85533213da91edb14d8ea4644fde93a1" },
   },
   title: {
-    default: "QRowg — Carte de visite numérique & QR code dynamique pro",
+    default: "QRowg — La carte et les réseaux des bars et restaurants, toujours à jour",
     template: "%s | QRowg",
   },
   description:
-    "Créez une page pro, générez un QR code dynamique et suivez chaque scan. Pour restaurants, commerces, indépendants et créateurs.",
+    "Pour les bars et les restaurants : votre carte en ligne derrière le QR code des tables, vos visuels Instagram et votre écran TV, toujours à jour. Changez un prix une fois, tout suit.",
   keywords: [
     "carte de visite numérique",
     "QR code professionnel",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: APP_URL,
     siteName: "QRowg",
-    title: "QRowg — Carte de visite numérique & QR code dynamique pro",
+    title: "QRowg — La carte et les réseaux des bars et restaurants, toujours à jour",
     description:
       "Créez une page de présentation professionnelle, générez un QR code dynamique et suivez chaque scan. Idéal pour restaurants (menu numérique), indépendants, créateurs (portfolio, lien en bio) et commerces.",
     // Image OG : fournie par le fichier-convention app/opengraph-image.tsx
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "QRowg — Carte de visite numérique & QR code dynamique pro",
+    title: "QRowg — La carte et les réseaux des bars et restaurants, toujours à jour",
     description:
       "Une page pour téléphone, son QR code modifiable et ses statistiques, sans rien coder.",
   },
