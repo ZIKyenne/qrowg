@@ -141,10 +141,10 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
       {/* HEADER (§10) */}
       <div style={{ flexShrink: 0, padding: mobile ? "calc(env(safe-area-inset-top) + 10px) 12px 10px" : "12px 12px 8px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
-          <span aria-hidden="true" style={{ width: 34, height: 34, borderRadius: 8, background: "rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: "var(--ink)" }}><IconeDeBloc glyphe={def?.icon} taille={17} /></span>
+          <span aria-hidden="true" style={{ display: "flex", flexShrink: 0, color: "var(--muted)" }}><IconeDeBloc glyphe={def?.icon} taille={17} /></span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "var(--ink, var(--ink))", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{clearLabel(block.type)}</p>
-            <p style={{ margin: 0, fontSize: 11.5, color: MUTED }}>{nomDeCategorie(def?.category)}</p>
+            <p style={{ margin: 0, fontSize: 12, color: MUTED }}>{nomDeCategorie(def?.category)}</p>
           </div>
           {onRequestClose && (
             <button type="button" onClick={onRequestClose} aria-label="Fermer les réglages"
@@ -167,7 +167,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
               <button key={m} type="button" data-mode-btn={m} aria-pressed={mode === m}
                 onClick={() => setModePersist(m)}
                 title={m === "simple" ? "L'essentiel pour aller vite" : "Tous les réglages"}
-                style={{ minHeight: mobile ? 44 : 26, padding: "0 12px", borderRadius: 7, border: "none", cursor: "pointer", fontSize: 11.5, fontWeight: mode === m ? 700 : 600, background: mode === m ? "var(--surface-2)" : "transparent", color: mode === m ? "var(--ink)" : "var(--muted)" }}>
+                style={{ minHeight: mobile ? 44 : 26, padding: "0 12px", borderRadius: 7, border: "none", cursor: "pointer", fontSize: 12, fontWeight: mode === m ? 700 : 600, background: mode === m ? "var(--surface-2)" : "transparent", color: mode === m ? "var(--ink)" : "var(--muted)" }}>
                 {m === "simple" ? "Simple" : "Avancé"}
               </button>
             ))}
@@ -177,15 +177,15 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
 
       {/* NAVIGATION SECTIONS (§12) */}
       <div role="tablist" aria-label="Sections de réglages"
-        style={{ flexShrink: 0, display: "flex", gap: 8, overflowX: "auto", padding: "10px 12px", scrollbarWidth: "none" as const }}>
+        style={{ flexShrink: 0, display: "flex", gap: 0, overflowX: "auto", padding: "0 12px", borderBottom: "1px solid var(--line)", scrollbarWidth: "none" as const }}>
         {sections.map(s => {
           const on = s.id === activeSection
           return (
             <button key={s.id} type="button" role="tab" aria-selected={on} data-section={s.id}
               onClick={() => setSection(s.id)}
-              style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, minHeight: mobile ? 44 : 28, padding: mobile ? "0 13px" : "0 11px", borderRadius: 9, background: on ? "var(--surface-2)" : "rgba(255,255,255,0.03)", border: `1px solid ${on ? "var(--line-strong)" : "rgba(255,255,255,0.07)"}`, color: on ? "var(--ink)" : MUTED, fontSize: mobile ? 13 : 11.5, fontWeight: on ? 700 : 500, cursor: "pointer" }}>
+              style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, minHeight: 44, padding: "0 10px", background: "transparent", border: "none", borderBottom: on ? "3px solid var(--accent)" : "3px solid transparent", color: on ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: on ? 700 : 600, cursor: "pointer" }}>
               {s.label}
-              {s.changedCount > 0 && <span data-changed style={{ background: "var(--accent)", color: "var(--ink-on-accent)", borderRadius: 8, minWidth: 15, height: 15, padding: "0 4px", fontSize: 11.5, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{s.changedCount}</span>}
+              {s.changedCount > 0 && <span data-changed aria-label={`${s.changedCount} réglage${s.changedCount > 1 ? "s" : ""} modifié${s.changedCount > 1 ? "s" : ""}`} style={{ color: MUTED, fontSize: 12, fontWeight: 500, fontVariantNumeric: "tabular-nums" }}>{s.changedCount}</span>}
             </button>
           )
         })}
@@ -194,7 +194,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
       {/* v991 : plus de phrase d'aide sous les onglets (« Textes, images, liens ») : le nom de l'onglet et les champs suffisent. */}
 
       {/* CORPS (scroll unique) */}
-      <div data-testid="settings-body" style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: mobile ? "0 12px calc(env(safe-area-inset-bottom) + 20px)" : "0 12px 20px" }}>
+      <div data-testid="settings-body" style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: mobile ? "14px 12px calc(env(safe-area-inset-bottom) + 20px)" : "14px 12px 20px" }}>
         {renderBody()}
 
         {/* ZONE DANGEREUSE (§19) — mode avancé, section avancée ou toujours en bas */}
