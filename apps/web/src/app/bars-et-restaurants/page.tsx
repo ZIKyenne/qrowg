@@ -27,7 +27,7 @@ import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
 
 const APP = process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com"
 const URL_PAGE = `${APP}/bars-et-restaurants`
-const G = "#C9A84C", INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "var(--line-strong)"
+const INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "var(--line-strong)"
 const EXEMPLE_DE_CARTE = "/examples/resto_bar"
 
 export const metadata: Metadata = {
@@ -45,7 +45,9 @@ const GESTES = [
     texte: "Plus de menthe ? Touchez le mojito depuis votre téléphone : il reste sur la carte, barré, avec la mention « Épuisé ». Le lendemain, un toucher le remet en vente." },
   { image: "/kit/prix.png", largeur: 716, hauteur: 592, titre: "Un prix changé, sans réimprimer",
     texte: "Tapez le nouveau prix et validez : vos clients le voient au scan suivant. Le QR imprimé sur vos tables, lui, ne change jamais." },
-  { image: "/kit/coller.png", largeur: 716, hauteur: 672, titre: "Votre carte entière, collée en une fois",
+  // Capture rognée au ras du texte : `marge` l'entoure de la couleur de son fond (#080A08),
+  // pour qu'elle ait le même air que les deux autres.
+  { image: "/kit/coller.png", largeur: 716, hauteur: 672, marge: true, titre: "Votre carte entière, collée en une fois",
     texte: "Copiez le texte de votre carte (un PDF, un document, votre site) et collez-le : QRowg reconnaît les sections, les produits et les prix. Vous vérifiez, vous validez." },
 ]
 
@@ -86,7 +88,7 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
                     même ligne. En une colonne, rien à aligner : pas de vide sous les captures plus basses. */}
                 <div className="geste-capture">
                   <Image src={g.image} width={g.largeur} height={g.hauteur} alt={`${g.titre}, capture de l'application`}
-                    style={{ display: "block", width: "100%", height: "auto", borderRadius: 12, border: `1px solid ${BOR}` }} sizes="(max-width: 700px) 100vw, 320px" />
+                    style={{ display: "block", width: "100%", height: "auto", borderRadius: 12, border: `1px solid ${BOR}`, boxSizing: "border-box", ...("marge" in g ? { padding: 12, background: "#080A08" } : {}) }} sizes="(max-width: 700px) 100vw, 320px" />
                 </div>
                 <figcaption>
                   <p style={{ color: INK, fontSize: 17, fontWeight: 700, margin: "0 0 6px" }}>{typoFr(g.titre)}</p>
@@ -118,7 +120,7 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
               </div>
             ))}
           </div>
-          <p style={{ textAlign: "center", margin: "14px 0 0" }}><Link href="/#pricing" style={{ color: G, fontSize: 14, fontWeight: 600 }}>Voir toutes les formules</Link></p>
+          <p style={{ textAlign: "center", margin: "14px 0 0" }}><Link href="/#pricing" style={{ color: INK, fontSize: 14, fontWeight: 600 }}>Voir toutes les formules</Link></p>
         </section>
 
         {/* La fin : un seul geste. */}
