@@ -134,7 +134,7 @@ function Etape({ e, dernier = false, children }: { e: { n: number; titre: string
   return (
     <div style={{ marginBottom: dernier ? 0 : 18 }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 9, marginBottom: 4 }}>
-        <span aria-hidden style={{ flexShrink: 0, width: 20, height: 20, borderRadius: "50%", background: "var(--surface-2)", border: "1px solid var(--line-strong)", color: "var(--muted)", fontSize: 11, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{e.n}</span>
+        <span aria-hidden style={{ flexShrink: 0, width: 20, color: "var(--muted)", fontSize: 14, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{e.n}.</span>
         <h3 style={{ color: INK, fontSize: 14, fontWeight: 700, margin: 0 }}>{e.titre}</h3>
       </div>
       <p style={{ color: MUT, fontSize: 13, lineHeight: 1.5, margin: "0 0 10px", paddingLeft: 29 }}>{e.pourquoi}</p>

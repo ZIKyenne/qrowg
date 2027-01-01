@@ -366,15 +366,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                 {editId ? "Modifier l'objectif" : "Nouvel objectif"}
               </h3>
               {!editId && (
-                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  {[1, 2].map(n => (
-                    <span key={n} style={{ width: 22, height: 22, borderRadius: "50%", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700,
-                      background: step === n ? G : (step > n ? "color-mix(in srgb, var(--accent) 22%, transparent)" : PANEL),
-                      color: step === n ? "#1a1408" : (step > n ? G : MUTED),
-                      border: `1px solid ${step >= n ? "color-mix(in srgb, var(--accent) 40%, transparent)" : BORDER}` }}>{n}</span>
-                  ))}
-                  <span style={{ color: MUTED, fontSize: 11.5, marginLeft: 2 }}>{step === 1 ? "Type d'objectif" : "Réglages"}</span>
-                </div>
+                <span style={{ color: MUTED, fontSize: 12 }}>Étape {step} sur 2 · {step === 1 ? "Type d'objectif" : "Réglages"}</span>
               )}
             </div>
             <button type="button" onClick={closeForm} aria-label="Fermer le formulaire"
