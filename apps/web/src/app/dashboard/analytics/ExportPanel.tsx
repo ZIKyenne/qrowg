@@ -244,7 +244,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
           </p>
         </div>
         {lastExport && (
-          <div style={{ display: "flex", alignItems: "center", gap: 6, color: "var(--success)", fontSize: 11 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, color: "var(--success)", fontSize: 12 }}>
             <CheckCircle size={12} />
             Exporté à {lastExport}
           </div>
@@ -307,11 +307,11 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
             {period === "custom" && (
               <div style={{ display: "flex", gap: 10, marginTop: 12, alignItems: "center", flexWrap: "wrap" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                  <Reglage nom="Du" style={{ color: MUTED, fontSize: 11.5, fontWeight: 600 }}>{id => <input id={id} type="date" aria-label="Date de début" value={customFrom} onChange={e => setCustomFrom(e.target.value)}
+                  <Reglage nom="Du" style={{ color: MUTED, fontSize: 12, fontWeight: 600 }}>{id => <input id={id} type="date" aria-label="Date de début" value={customFrom} onChange={e => setCustomFrom(e.target.value)}
                     style={{ background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 8, color: "var(--ink)", padding: "7px 10px", fontSize: 12, outline: "none", cursor: "pointer" }} />}</Reglage>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                  <Reglage nom="Au" style={{ color: MUTED, fontSize: 11.5, fontWeight: 600 }}>{id => <input id={id} type="date" aria-label="Date de fin" value={customTo} onChange={e => setCustomTo(e.target.value)}
+                  <Reglage nom="Au" style={{ color: MUTED, fontSize: 12, fontWeight: 600 }}>{id => <input id={id} type="date" aria-label="Date de fin" value={customTo} onChange={e => setCustomTo(e.target.value)}
                     style={{ background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 8, color: "var(--ink)", padding: "7px 10px", fontSize: 12, outline: "none", cursor: "pointer" }} />}</Reglage>
                 </div>
               </div>
@@ -324,7 +324,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
               <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600, margin: "0 0 3px" }}>
                 {selected.size} fichier{selected.size > 1 ? "s" : ""} · {PERIODS.find(p => p.id === period)?.label}
               </p>
-              <p style={{ color: MUTED, fontSize: 11, margin: 0 }}>
+              <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>
                 {[...selected].map(id => DATASETS.find(d => d.id === id)?.label).filter(Boolean).join(" · ")}
               </p>
             </div>

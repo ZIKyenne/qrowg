@@ -142,7 +142,7 @@ export default function ReportSubscriptionPanel({ userEmail, plan }: Props) {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <Mail size={13} color={MUTED} />
-                <span style={{ color: MUTED, fontSize: 11, fontWeight: 600 }}>Envoyé à</span>
+                <span style={{ color: MUTED, fontSize: 12, fontWeight: 600 }}>Envoyé à</span>
               </div>
               {/* L'adresse est celle du compte : le serveur n'en accepte aucune
                   autre (un rapport signé QRowg ne part qu'au titulaire). */}
@@ -179,11 +179,11 @@ export default function ReportSubscriptionPanel({ userEmail, plan }: Props) {
                             <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: 0 }}>{cfg.label}</p>
                           </div>
                           <p style={{ color: MUTED, fontSize: 12, margin: "0 0 4px" }}>{cfg.desc}</p>
-                          <p style={{ color: MUTED, fontSize: 11.5, margin: 0, opacity: 0.7 }}>{cfg.detail}</p>
+                          <p style={{ color: MUTED, fontSize: 12, margin: 0, opacity: 0.7 }}>{cfg.detail}</p>
                           {sub?.last_sent_at && (
                             <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 6 }}>
                               <Clock size={10} color={MUTED} />
-                              <span style={{ color: MUTED, fontSize: 11.5 }}>{formatLastSent(sub.last_sent_at)}</span>
+                              <span style={{ color: MUTED, fontSize: 12 }}>{formatLastSent(sub.last_sent_at)}</span>
                             </div>
                           )}
                         </div>
@@ -209,7 +209,7 @@ export default function ReportSubscriptionPanel({ userEmail, plan }: Props) {
           {/* Info envoi */}
           <div style={{ marginTop: 16, padding: "12px 14px", background: "rgba(255,255,255,0.02)", borderRadius: 9, display: "flex", alignItems: "center", gap: 8 }}>
             <Calendar size={12} color={MUTED} style={{ flexShrink: 0 }} />
-            <p style={{ color: MUTED, fontSize: 11, margin: 0, lineHeight: 1.5 }}>
+            <p style={{ color: MUTED, fontSize: 12, margin: 0, lineHeight: 1.5 }}>
               Les rapports sont générés automatiquement et envoyés selon la fréquence choisie. Vous pouvez vous désabonner à tout moment depuis le lien dans l'email.
             </p>
           </div>

@@ -420,7 +420,7 @@ export default function QrLinkPage() {
   // Lignes de la section « Sécurité » (fiche détaillée d'un lien dynamique, Pro+).
   const secRow: React.CSSProperties = { display: "flex", alignItems: "center", gap: 10 }
   const secRowLabel: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 6, color: "#D8D2C6", fontSize: 13, width: 110, flexShrink: 0 }
-  const secBtn: React.CSSProperties = { background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 8, color: "var(--ink)", fontSize: 11.5, fontWeight: 600, cursor: "pointer", padding: "6px 10px", flexShrink: 0 }
+  const secBtn: React.CSSProperties = { background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 8, color: "var(--ink)", fontSize: 12, fontWeight: 600, cursor: "pointer", padding: "6px 10px", flexShrink: 0 }
   const swatch = (c: string, on: boolean, onClick: () => void, aria: string) => (
     <button key={c} onClick={onClick} aria-label={aria} aria-pressed={on} title={aria} className={`da-swatch${on ? " on" : ""}`}
       style={{ width: "100%", aspectRatio: "1 / 1", background: c }} />
@@ -495,7 +495,7 @@ export default function QrLinkPage() {
           <input id="qr-lien" value={url} onChange={e => setUrl(e.target.value)} inputMode="url" autoComplete="url"
             placeholder="Ex. : monsite.fr" style={{ ...field, borderColor: ready ? "color-mix(in srgb, var(--ink) 30%, transparent)" : "rgba(255,255,255,0.14)" }} />
           {url.trim() && normalizeUrl(url) !== url.trim() && (
-            <p style={{ color: MUTED, fontSize: 11.5, margin: "9px 2px 0" }}>Encodé comme : <span style={{ color: "var(--ink)", fontWeight: 600 }}>{normalizeUrl(url)}</span></p>
+            <p style={{ color: MUTED, fontSize: 12, margin: "9px 2px 0" }}>Encodé comme : <span style={{ color: "var(--ink)", fontWeight: 600 }}>{normalizeUrl(url)}</span></p>
           )}
         </>)}
 
@@ -569,7 +569,7 @@ export default function QrLinkPage() {
           <span style={{ ...secTitle, marginBottom: 0 }}>Apparence</span>
           <span style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 9 }}>
             {!showStyle && (
-              <span style={{ display: "flex", alignItems: "center", gap: 6, color: MUTED, fontSize: 11.5 }}>
+              <span style={{ display: "flex", alignItems: "center", gap: 6, color: MUTED, fontSize: 12 }}>
                 <span style={dot(fg)} /><span style={dot(bg)} />
                 <span>{preset.label}{logo ? " · logo" : ""}</span>
               </span>
@@ -586,7 +586,7 @@ export default function QrLinkPage() {
                 const on = styleKey === p.k
                 return (
                   <button key={p.k} onClick={() => setStyleKey(p.k)} aria-pressed={on}
-                    style={{ flex: "1 1 0", minWidth: 0, minHeight: 42, borderRadius: 10, cursor: "pointer", background: on ? "var(--surface-2)" : "rgba(255,255,255,0.03)", border: `1px solid ${on ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "rgba(255,255,255,0.1)"}`, color: on ? "var(--ink)" : MUTED, fontSize: 11.5, fontWeight: on ? 700 : 600, transition: "all .15s" }}>{p.label}</button>
+                    style={{ flex: "1 1 0", minWidth: 0, minHeight: 42, borderRadius: 10, cursor: "pointer", background: on ? "var(--surface-2)" : "rgba(255,255,255,0.03)", border: `1px solid ${on ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "rgba(255,255,255,0.1)"}`, color: on ? "var(--ink)" : MUTED, fontSize: 12, fontWeight: on ? 700 : 600, transition: "all .15s" }}>{p.label}</button>
                 )
               })}
             </div>
@@ -622,7 +622,7 @@ export default function QrLinkPage() {
                 <div style={{ width: 46, height: 46, borderRadius: 10, background: "#fff", overflow: "hidden", flexShrink: 0, border: "1px solid rgba(255,255,255,0.12)" }}>
                   <Vignette src={logo} alt="" sizes="44px" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
                 </div>
-                <span style={{ flex: 1, color: MUTED, fontSize: 11.5, lineHeight: 1.4 }}>Logo ajouté, correction d&apos;erreur portée au maximum pour rester scannable.</span>
+                <span style={{ flex: 1, color: MUTED, fontSize: 12, lineHeight: 1.4 }}>Logo ajouté, correction d&apos;erreur portée au maximum pour rester scannable.</span>
                 <button onClick={() => setLogo(null)} aria-label="Retirer le logo" className="da-btn-icon da-btn-icon--danger" style={{ width: 38, height: 38, flexShrink: 0 }}><X className="da-ic da-ic-trash" size={16} /></button>
               </div>
             ) : (
@@ -651,11 +651,11 @@ export default function QrLinkPage() {
               ? <QRCanvas value={previewBlocked ? "https://qrowg.com" : data} size={210} fg={fg} bg={bg} style={qrStyle} ecc={effectiveEcc} />
               : <div aria-hidden style={{ width: 140, height: 140, borderRadius: 12, background: "rgba(127,127,127,0.09)", border: "1px dashed rgba(127,127,127,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}><QrIcon size={36} color="rgba(127,127,127,0.45)" /></div>}
             {ready && (previewBlocked
-              ? <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, background: "rgba(8,8,8,0.82)", backdropFilter: "blur(3px)", WebkitBackdropFilter: "blur(3px)", color: "var(--ink)", textAlign: "center", padding: 10 }}><Lock size={22} color="var(--muted)" /><span style={{ fontSize: 11.5, fontWeight: 700, lineHeight: 1.3 }}>Limite atteinte</span></div>
+              ? <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, background: "rgba(8,8,8,0.82)", backdropFilter: "blur(3px)", WebkitBackdropFilter: "blur(3px)", color: "var(--ink)", textAlign: "center", padding: 10 }}><Lock size={22} color="var(--muted)" /><span style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.3 }}>Limite atteinte</span></div>
               : <QrWatermark />)}
           </div>
           {ready && previewLabel && (
-            <p style={{ margin: 0, maxWidth: 210, color: fg, opacity: 0.85, fontSize: 11.5, fontWeight: 600, textAlign: "center", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", letterSpacing: 0.2 }}>{previewLabel}</p>
+            <p style={{ margin: 0, maxWidth: 210, color: fg, opacity: 0.85, fontSize: 12, fontWeight: 600, textAlign: "center", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", letterSpacing: 0.2 }}>{previewLabel}</p>
           )}
         </div>
 
@@ -693,7 +693,7 @@ export default function QrLinkPage() {
               </button>
             </span>
           )}
-          <p style={{ color: MUTED, fontSize: 11.5, margin: "9px 2px 0", lineHeight: 1.5 }}>
+          <p style={{ color: MUTED, fontSize: 12, margin: "9px 2px 0", lineHeight: 1.5 }}>
             {dynBlocked
               ? <>{quota.raisonModifiable} <Link href="/upgrade" style={{ color: G, fontWeight: 700, textDecoration: "none" }}>Voir les formules</Link></>
               : <>Vous changerez la destination après l&apos;impression, et vous verrez les scans. Sans expiration.{quota.restantsModifiables !== null && <> Il vous en reste <strong style={{ color: "var(--ink)" }}>{quota.restantsModifiables}</strong> avec cette formule.</>}</>}
@@ -701,7 +701,7 @@ export default function QrLinkPage() {
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "15px 0 13px" }}>
             <span style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.09)" }} />
-            <span style={{ color: "var(--faint)", fontSize: 11, fontWeight: 600 }}>ou télécharger un fichier statique</span>
+            <span style={{ color: "var(--faint)", fontSize: 12, fontWeight: 600 }}>ou télécharger un fichier statique</span>
             <span style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.09)" }} />
           </div>
           {downloadRow(false)}
@@ -710,7 +710,7 @@ export default function QrLinkPage() {
           {downloadRow(true)}
           <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "15px 0 13px" }}>
             <span style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.09)" }} />
-            <span style={{ color: "var(--faint)", fontSize: 11, fontWeight: 600 }}>ou enregistrer dans mon compte</span>
+            <span style={{ color: "var(--faint)", fontSize: 12, fontWeight: 600 }}>ou enregistrer dans mon compte</span>
             <span style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.09)" }} />
           </div>
           <button onClick={saveInstant} disabled={!ready || saveBusy} className="da-btn-ghost" style={{ width: "100%", justifyContent: "center", padding: "15px", fontSize: 14 }}>
@@ -759,7 +759,7 @@ export default function QrLinkPage() {
                     <p style={{ color: MUTED, fontSize: 12, margin: "0 0 5px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Vers {(s.dest_url ?? "").replace(/^https?:\/\//, "")}</p>
                     <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: st.couleur, fontSize: 12, fontWeight: 600 }}><span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 999, background: "currentColor" }} />{st.badge}</span>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "var(--faint)", fontSize: 11.5, fontWeight: 600 }}><BarChart3 size={11} />{s.total_scans ?? 0} scan{(s.total_scans ?? 0) > 1 ? "s" : ""}</span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "var(--faint)", fontSize: 12, fontWeight: 600 }}><BarChart3 size={11} />{s.total_scans ?? 0} scan{(s.total_scans ?? 0) > 1 ? "s" : ""}</span>
                     </div>
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 6, flexShrink: 0 }}>
@@ -780,7 +780,7 @@ export default function QrLinkPage() {
                   <div style={{ background: "#fff", borderRadius: 10, padding: 7, lineHeight: 0, boxShadow: "0 2px 10px rgba(0,0,0,0.3)" }}>
                     <QRCanvas value={s.payload || "https://qrowg.com"} size={82} fg={safeFg(s.style?.fg)} bg="#FFFFFF" />
                   </div>
-                  <span style={{ color: MUTED, fontSize: 11.5, maxWidth: 108, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textAlign: "center" }}>{s.label || libelleTypeQr(s.kind)}</span>
+                  <span style={{ color: MUTED, fontSize: 12, maxWidth: 108, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textAlign: "center" }}>{s.label || libelleTypeQr(s.kind)}</span>
                   <button onClick={e => { e.stopPropagation(); demanderSuppression(s) }} aria-label="Supprimer ce QR" className="da-btn-icon da-btn-icon--danger"
                     style={{ position: "absolute", top: 5, right: 5, width: 26, height: 26, borderRadius: 8 }}><Trash2 className="da-ic da-ic-trash" size={13} /></button>
                 </div>
@@ -804,7 +804,7 @@ export default function QrLinkPage() {
                     <QrWatermark size={58} />
                   </div>
                 </div>
-                <span style={{ color: MUTED, fontSize: 11.5, maxWidth: 86, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{histLabel(h)}</span>
+                <span style={{ color: MUTED, fontSize: 12, maxWidth: 86, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{histLabel(h)}</span>
               </button>
             ))}
           </div>
@@ -877,7 +877,7 @@ export default function QrLinkPage() {
                 ) : (
                   <a href="/upgrade" style={{ display: "block", borderTop: "1px solid var(--line)", paddingTop: 13, textDecoration: "none" }}>
                     <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: "0 0 3px", display: "flex", alignItems: "center", gap: 6 }}><ShieldCheck size={14} /> Sécurité du lien</p>
-                    <p style={{ color: MUTED, fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>Mot de passe, expiration programmée et pause à partir de la formule <strong style={{ color: "var(--ink)" }}>{PLANS.pro.label}</strong>.</p>
+                    <p style={{ color: MUTED, fontSize: 12, margin: 0, lineHeight: 1.5 }}>Mot de passe, expiration programmée et pause à partir de la formule <strong style={{ color: "var(--ink)" }}>{PLANS.pro.label}</strong>.</p>
                   </a>
                 )}
               </div>
@@ -950,7 +950,7 @@ export default function QrLinkPage() {
       >
         {demande?.type === "destination" && (
           <label style={{ display: "block" }}>
-            <span style={{ display: "block", color: MUTED, fontSize: 11.5, fontWeight: 600, marginBottom: 6 }}>Nouvelle adresse</span>
+            <span style={{ display: "block", color: MUTED, fontSize: 12, fontWeight: 600, marginBottom: 6 }}>Nouvelle adresse</span>
             <input
               type="url" inputMode="url" autoComplete="off" placeholder="https://…"
               value={demande.valeur}
@@ -962,7 +962,7 @@ export default function QrLinkPage() {
         )}
         {demande?.type === "motDePasse" && (
           <label style={{ display: "block" }}>
-            <span style={{ display: "block", color: MUTED, fontSize: 11.5, fontWeight: 600, marginBottom: 6 }}>Mot de passe (4 caractères minimum)</span>
+            <span style={{ display: "block", color: MUTED, fontSize: 12, fontWeight: 600, marginBottom: 6 }}>Mot de passe (4 caractères minimum)</span>
             <input
               type="password" autoComplete="new-password"
               value={demande.valeur}
@@ -974,7 +974,7 @@ export default function QrLinkPage() {
         )}
         {demande?.type === "expiration" && (
           <label style={{ display: "block" }}>
-            <span style={{ display: "block", color: MUTED, fontSize: 11.5, fontWeight: 600, marginBottom: 6 }}>Le QR cessera de fonctionner après le</span>
+            <span style={{ display: "block", color: MUTED, fontSize: 12, fontWeight: 600, marginBottom: 6 }}>Le QR cessera de fonctionner après le</span>
             {/* Un champ de date, et non plus « tapez AAAA-MM-JJ » suivi d'un alert
                 qui perdait la saisie quand le format n'était pas le bon. */}
             <input

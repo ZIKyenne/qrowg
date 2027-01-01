@@ -202,7 +202,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
 
           {/* URL complète copiable */}
           <div style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px", background:"rgba(255,255,255,0.02)", border:"1px solid var(--line)", borderRadius:9 }}>
-            <span style={{ color:MUTED, fontSize:11 }}>Adresse :</span>
+            <span style={{ color:MUTED, fontSize:12 }}>Adresse :</span>
             <code style={{ color:"var(--ink)", fontSize:12, flex:1 }}>{principale.url}</code>
             <button type="button" onClick={copySubdomain} aria-label={copied ? "Adresse copiée" : "Copier l'adresse"}
               style={{ background:"none", border:"none", color:copied?"var(--success)":MUTED, cursor:"pointer", display:"flex" }}>
@@ -255,7 +255,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
             </div>
             {/* Message disponibilité */}
             {message && (
-              <p {...propsAnnonce("info")} style={{ color:msgColor(), fontSize:11, margin:"5px 0 0", display:"flex", alignItems:"center", gap:4 }}>
+              <p {...propsAnnonce("info")} style={{ color:msgColor(), fontSize:12, margin:"5px 0 0", display:"flex", alignItems:"center", gap:4 }}>
                 {status==="available" && <CheckCircle size={11}/>}
                 {(status==="taken"||status==="invalid") && <AlertCircle size={11}/>}
                 {message}
@@ -288,7 +288,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
                     ? <CheckCircle size={11} color="var(--success)"/>
                     : <div style={{ width:11, height:11, borderRadius:"50%", border:`1.5px solid ${MUTED}` }}/>
                   }
-                  <span style={{ color: rule.ok && input.length > 0 ? "var(--success)" : MUTED, fontSize:11.5 }}>{rule.label}</span>
+                  <span style={{ color: rule.ok && input.length > 0 ? "var(--success)" : MUTED, fontSize:12 }}>{rule.label}</span>
                 </div>
               ))}
             </div>

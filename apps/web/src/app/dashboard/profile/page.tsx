@@ -779,7 +779,7 @@ export default function ProfilePage() {
 
       {/* Tooltip stats */}
       {statsTooltip && (
-        <div style={{ position:"fixed", bottom:70, left:"50%", transform:"translateX(-50%)", zIndex:9998, padding:"7px 14px", background:"rgba(20,18,12,0.95)", border:"1px solid var(--line-strong)", borderRadius:8, color:"var(--muted)", fontSize:11, whiteSpace:"nowrap" as const, backdropFilter:"blur(8px)", pointerEvents:"none" }}>
+        <div style={{ position:"fixed", bottom:70, left:"50%", transform:"translateX(-50%)", zIndex:9998, padding:"7px 14px", background:"rgba(20,18,12,0.95)", border:"1px solid var(--line-strong)", borderRadius:8, color:"var(--muted)", fontSize:12, whiteSpace:"nowrap" as const, backdropFilter:"blur(8px)", pointerEvents:"none" }}>
           {statsTooltip}
         </div>
       )}
@@ -919,7 +919,7 @@ export default function ProfilePage() {
                     {/* Action secondaire discrete (#11) : pas de rouge (reversible), moins prioritaire que "Changer" */}
                     {profile?.avatar_url && (
                       <button onClick={deleteAvatar} disabled={deletingAvatar} title="Retirer la photo de profil"
-                        style={{ display:"flex", alignItems:"center", gap:4, padding:"5px 8px", background:"none", border:"none", color:"var(--muted)", fontSize:11, cursor:"pointer" }}>
+                        style={{ display:"flex", alignItems:"center", gap:4, padding:"5px 8px", background:"none", border:"none", color:"var(--muted)", fontSize:12, cursor:"pointer" }}>
                         <ImageOff size={11}/> Retirer
                       </button>
                     )}
@@ -941,7 +941,7 @@ export default function ProfilePage() {
                       <img src={cropSrc} alt="preview" style={{ width:120, height:120, objectFit:"cover", borderRadius:"50%", border:"2px solid color-mix(in srgb, var(--accent) 30%, transparent)" }}/>
                       <div>
                         <p style={{ color:"var(--muted)", fontSize:12, margin:"0 0 6px" }}>L'image sera recadrée<br/>en carré de 400 × 400 px.</p>
-                        <p style={{ color:"var(--muted)", fontSize:11.5, margin:0 }}>Format: JPEG 92%</p>
+                        <p style={{ color:"var(--muted)", fontSize:12, margin:0 }}>Format: JPEG 92%</p>
                       </div>
                     </div>
                     <div style={{ display:"flex", gap:8 }}>
@@ -983,18 +983,18 @@ export default function ProfilePage() {
                 </div>
                 {/* Message validation */}
                 {usernameMsg && (
-                  <p {...propsAnnonce("info")} style={{ color:usernameStatus==="ok"?"var(--success)":usernameStatus==="checking"?"var(--muted)":"var(--danger)", fontSize:11.5, margin:"4px 0 0", display:"flex", alignItems:"center", gap:4 }}>
+                  <p {...propsAnnonce("info")} style={{ color:usernameStatus==="ok"?"var(--success)":usernameStatus==="checking"?"var(--muted)":"var(--danger)", fontSize:12, margin:"4px 0 0", display:"flex", alignItems:"center", gap:4 }}>
                     {usernameMsg}
                   </p>
                 )}
-                <p style={{ color:"var(--muted)", fontSize:11.5, margin:"3px 0 0" }}>De 3 à 30 caractères : lettres, chiffres, _ et -</p>
+                <p style={{ color:"var(--muted)", fontSize:12, margin:"3px 0 0" }}>De 3 à 30 caractères : lettres, chiffres, _ et -</p>
               </div>
 
               {/* URL publique */}
               {publicUrl && (
                 <div style={{ gridColumn:"1 / -1", display:"flex", alignItems:"center", gap:7, padding:"9px 12px", background: "var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:9 }}>
                   <Link size={12} color="var(--muted)" style={{ flexShrink:0 }}/>
-                  <span style={{ flex:1, color:"var(--ink)", fontSize:11, fontFamily:"monospace", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const }}>
+                  <span style={{ flex:1, color:"var(--ink)", fontSize:12, fontFamily:"monospace", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const }}>
                     {publicUrl}
                   </span>
                   <button onClick={copyPublicUrl}
@@ -1013,7 +1013,7 @@ export default function ProfilePage() {
                 <Reglage nom="Bio" style={{ color:"var(--muted)", fontSize:12, display:"block", marginBottom:5, fontWeight:500 }}>{id => <textarea id={id} value={form.bio} onChange={e => setForm(f => ({ ...f, bio: e.target.value }))}
                   placeholder="Décrivez-vous en quelques mots…" rows={2}
                   style={{ width:"100%", background:"var(--surface)", border:"1px solid var(--line)", borderRadius:9, padding:"10px 13px", color:"var(--ink)", fontSize:13, outline:"none", boxSizing:"border-box" as const, resize:"vertical" as const, lineHeight:1.6 }}/>}</Reglage>
-                <p style={{ color:"var(--muted)", fontSize:11.5, margin:"3px 0 0" }}>{form.bio.length}/160</p>
+                <p style={{ color:"var(--muted)", fontSize:12, margin:"3px 0 0" }}>{form.bio.length}/160</p>
               </div>
 
               {/* Site web */}
@@ -1047,7 +1047,7 @@ export default function ProfilePage() {
           {ptab === "identite" && (
           <SectionCard title="Activité récente" icon={Clock}
             action={
-              <a href="/dashboard/analytics" style={{ color:MUTED, fontSize:11, display:"flex", alignItems:"center", gap:3, textDecoration:"none" }}>
+              <a href="/dashboard/analytics" style={{ color:MUTED, fontSize:12, display:"flex", alignItems:"center", gap:3, textDecoration:"none" }}>
                 Tout voir <ChevronRight size={12}/>
               </a>
             }>
@@ -1230,7 +1230,7 @@ export default function ProfilePage() {
 
               {/* Lien + actions partage */}
               <div style={{ display:"flex", flexDirection:"column", gap:7 }}>
-                <label style={{ color:MUTED, fontSize:11.5, fontWeight:500 }}>Votre lien de parrainage</label>
+                <label style={{ color:MUTED, fontSize:12, fontWeight:500 }}>Votre lien de parrainage</label>
                 <div style={{ display:"flex", gap:7 }}>
                   <div style={{ flex:1, background:SURF2, border:"1px solid var(--line-strong)", borderRadius:9, padding:"9px 12px", color:"var(--ink)", fontSize:12, fontFamily:"monospace", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const, display:"flex", alignItems:"center" }}>
                     {referralLink}
@@ -1251,7 +1251,7 @@ export default function ProfilePage() {
                     <button key={btn.id} type="button" onClick={() => shareRef(btn.id)}
                       style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:4, padding:"8px 4px", minHeight:44, background:"transparent", border:"1px solid var(--line)", borderRadius:9, cursor:"pointer" }}>
                       <btn.Icone size={16} color="var(--muted)" aria-hidden="true" />
-                      <span style={{ color:MUTED, fontSize:11.5, fontWeight:600 }}>{btn.label}</span>
+                      <span style={{ color:MUTED, fontSize:12, fontWeight:600 }}>{btn.label}</span>
                     </button>
                   ))}
                 </div>
@@ -1407,7 +1407,7 @@ export default function ProfilePage() {
                   ].map((f,i) => (
                     <div key={i} style={{ display:"flex", alignItems:"center", gap:6 }}>
                       <CheckCircle size={11} color="color-mix(in srgb, var(--accent) 50%, transparent)"/>
-                      <span style={{ color:MUTED, fontSize:11.5 }}>{f}</span>
+                      <span style={{ color:MUTED, fontSize:12 }}>{f}</span>
                     </div>
                   ))}
                 </div>
@@ -1460,13 +1460,13 @@ export default function ProfilePage() {
                       </p>
                     </div>
                     <div style={{ display:"flex", alignItems:"center", gap:8, background:SURF2, borderRadius:8, padding:"8px 11px", marginBottom:8 }}>
-                      <code style={{ flex:1, color:"var(--ink)", fontSize:11.5, wordBreak:"break-all" as const, fontFamily:"monospace" }}>
+                      <code style={{ flex:1, color:"var(--ink)", fontSize:12, wordBreak:"break-all" as const, fontFamily:"monospace" }}>
                         {newKeyCreated}
                       </code>
                     </div>
                     <button type="button"
                       onClick={() => { navigator.clipboard.writeText(newKeyCreated); setCopiedKey("new"); showToast("Clé copiée") }}
-                      style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:copiedKey==="new"?"rgba(57,255,143,0.12)":"rgba(255,255,255,0.06)", border:`1px solid ${copiedKey==="new"?"rgba(57,255,143,0.3)":"rgba(255,255,255,0.1)"}`, borderRadius:8, color:copiedKey==="new"?"var(--success)":"var(--ink)", fontSize:11, fontWeight:600, cursor:"pointer" }}>
+                      style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:copiedKey==="new"?"rgba(57,255,143,0.12)":"rgba(255,255,255,0.06)", border:`1px solid ${copiedKey==="new"?"rgba(57,255,143,0.3)":"rgba(255,255,255,0.1)"}`, borderRadius:8, color:copiedKey==="new"?"var(--success)":"var(--ink)", fontSize:12, fontWeight:600, cursor:"pointer" }}>
                       {copiedKey==="new" ? <><Check size={12}/> Copiée</> : <><Copy size={12}/> Copier la clé</>}
                     </button>
                     <p style={{ color:"rgba(57,255,143,0.5)", fontSize:12, margin:"8px 0 0" }}>
@@ -1516,12 +1516,12 @@ export default function ProfilePage() {
                             <div style={{ display:"flex", alignItems:"center", gap:7, marginBottom:2 }}>
                               <p style={{ color:"var(--ink)", fontSize:12, fontWeight:600, margin:0 }}>{key.name}</p>
                               {!key.is_active && (
-                                <span style={{ background:"rgba(255,107,107,0.1)", border:"1px solid rgba(255,107,107,0.2)", borderRadius:4, padding:"1px 6px", fontSize:11.5, color:"var(--danger)", fontWeight:700 }}>
+                                <span style={{ background:"rgba(255,107,107,0.1)", border:"1px solid rgba(255,107,107,0.2)", borderRadius:4, padding:"1px 6px", fontSize:12, color:"var(--danger)", fontWeight:700 }}>
                                   REVOQUEE
                                 </span>
                               )}
                             </div>
-                            <code style={{ color:MUTED, fontSize:11.5 }}>{key.key_preview}</code>
+                            <code style={{ color:MUTED, fontSize:12 }}>{key.key_preview}</code>
                           </div>
                           {/* Actions */}
                           {key.is_active && (
@@ -1598,7 +1598,7 @@ export default function ProfilePage() {
                     ] as const).map((info, i) => (
                       <div key={i} style={{ display:"flex", alignItems:"flex-start", gap:8 }}>
                         <info.icon size={11} color={MUTED} style={{ flexShrink:0, marginTop:1 }}/>
-                        <span style={{ color:MUTED, fontSize:11.5, lineHeight:1.5 }}>{info.text}</span>
+                        <span style={{ color:MUTED, fontSize:12, lineHeight:1.5 }}>{info.text}</span>
                       </div>
                     ))}
                   </div>
@@ -1617,11 +1617,11 @@ export default function ProfilePage() {
                   ] as const).map((e, i) => (
                     <div key={i} style={{ marginBottom:11 }}>
                       <div style={{ display:"flex", alignItems:"center", gap:7, marginBottom:5, flexWrap:"wrap" }}>
-                        <span style={{ fontSize:11, fontWeight:600, color:e.m==="GET"?"var(--success)":"var(--accent)", background:e.m==="GET"?"rgba(57,255,143,0.1)":"color-mix(in srgb, var(--accent) 10%, transparent)", border:`1px solid ${e.m==="GET"?"rgba(57,255,143,0.25)":"color-mix(in srgb, var(--accent) 25%, transparent)"}`, borderRadius:4, padding:"1px 6px" }}>{e.m}</span>
-                        <code style={{ color:"var(--ink)", fontSize:11 }}>{e.p}</code>
-                        <span style={{ color:MUTED, fontSize:11.5 }}>· {e.d}</span>
+                        <span style={{ fontSize:12, fontWeight:600, color:e.m==="GET"?"var(--success)":"var(--accent)", background:e.m==="GET"?"rgba(57,255,143,0.1)":"color-mix(in srgb, var(--accent) 10%, transparent)", border:`1px solid ${e.m==="GET"?"rgba(57,255,143,0.25)":"color-mix(in srgb, var(--accent) 25%, transparent)"}`, borderRadius:4, padding:"1px 6px" }}>{e.m}</span>
+                        <code style={{ color:"var(--ink)", fontSize:12 }}>{e.p}</code>
+                        <span style={{ color:MUTED, fontSize:12 }}>· {e.d}</span>
                       </div>
-                      <pre style={{ margin:0, padding:"8px 10px", background:"#0A0908", border:"1px solid var(--line)", borderRadius:7, color:"#B8B2A4", fontSize:11, lineHeight:1.6, overflowX:"auto", whiteSpace:"pre" }}>{e.cmd}</pre>
+                      <pre style={{ margin:0, padding:"8px 10px", background:"#0A0908", border:"1px solid var(--line)", borderRadius:7, color:"#B8B2A4", fontSize:12, lineHeight:1.6, overflowX:"auto", whiteSpace:"pre" }}>{e.cmd}</pre>
                     </div>
                   ))}
                 </div>
@@ -1643,7 +1643,7 @@ export default function ProfilePage() {
                   <div style={{ width:12, height:12, border:"1.5px solid color-mix(in srgb, var(--accent) 30%, transparent)", borderTopColor:"var(--accent)", borderRadius:"50%", animation:"mo-spin 0.7s linear infinite" }}/>
                 )}
                 {prefsSaved && !prefsSaving && (
-                  <span style={{ color:"var(--success)", fontSize:11.5, display:"flex", alignItems:"center", gap:4 }}>
+                  <span style={{ color:"var(--success)", fontSize:12, display:"flex", alignItems:"center", gap:4 }}>
                     <Check size={10}/> Sauvegarde
                   </span>
                 )}
@@ -1679,7 +1679,7 @@ export default function ProfilePage() {
                     </label>
                   </div>
                   
-                  <code style={{ color:prefs.accent_color, fontSize:11.5, fontFamily:"monospace", flexShrink:0 }}>{prefs.accent_color}</code>
+                  <code style={{ color:prefs.accent_color, fontSize:12, fontFamily:"monospace", flexShrink:0 }}>{prefs.accent_color}</code>
                 </div>
                 <p style={{ color:MUTED, fontSize:12, margin:"6px 0 0" }}>
                   S'applique tout de suite au tableau de bord (menu, logo, éléments actifs).

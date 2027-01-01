@@ -75,7 +75,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
             <BarChart3 size={18} color="var(--muted)" />
             <div style={{ flex: 1, minWidth: 0 }}>
               <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Statistiques</p>
-              <p style={{ color: MUTED, fontSize: 11.5, margin: "1px 0 0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{stats.label || stats.dest_url || "Lien dynamique"}</p>
+              <p style={{ color: MUTED, fontSize: 12, margin: "1px 0 0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{stats.label || stats.dest_url || "Lien dynamique"}</p>
             </div>
             <button onClick={onFermer} aria-label="Fermer les statistiques" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, color: MUTED, cursor: "pointer", width: 30, height: 30, flexShrink: 0 }}><X size={15} /></button>
           </div>
@@ -124,9 +124,9 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
                         background: d.count > 0 ? "#C9A84C" : "rgba(255,255,255,0.06)" }} />
                   ))}
                 </div>
-                {totalWindow === 0 && <p style={{ color: "var(--faint)", fontSize: 11, textAlign: "center", margin: "6px 0 0" }}>Aucun scan sur la période. Partagez votre QR pour voir les données arriver.</p>}
+                {totalWindow === 0 && <p style={{ color: "var(--faint)", fontSize: 12, textAlign: "center", margin: "6px 0 0" }}>Aucun scan sur la période. Partagez votre QR pour voir les données arriver.</p>}
                 {/* Ce qui a été retiré du compte est dit, pas caché. */}
-                {details.robots > 0 && <p style={{ color: "var(--faint)", fontSize: 11, textAlign: "center", margin: "6px 0 0" }}>
+                {details.robots > 0 && <p style={{ color: "var(--faint)", fontSize: 12, textAlign: "center", margin: "6px 0 0" }}>
                   {details.robots} aperçu{details.robots > 1 ? "s" : ""} de lien écarté{details.robots > 1 ? "s" : ""} du compte : un programme qui ouvre votre lien n&apos;est pas un client.
                 </p>}
 
@@ -143,7 +143,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
                             <div style={{ flex: 1, height: 7, borderRadius: 4, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
                               <div style={{ width: `${pct}%`, height: "100%", borderRadius: 4, background: G }} />
                             </div>
-                            <span style={{ width: 40, flexShrink: 0, textAlign: "right", color: MUTED, fontSize: 11.5, fontVariantNumeric: "tabular-nums" }}>{d.count} · {pct}%</span>
+                            <span style={{ minWidth: 40, flexShrink: 0, textAlign: "right", color: MUTED, fontSize: 12, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{d.count} · {pct}%</span>
                           </div>
                         )
                       })}
@@ -174,7 +174,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
           {details && details.detailed === false && (
             <a href="/upgrade" style={{ display: "block", marginTop: 16, padding: "13px 14px", borderRadius: 12, background: "var(--surface-2)", border: "1px solid var(--line-strong)", textDecoration: "none" }}>
               <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: "0 0 3px", display: "flex", alignItems: "center", gap: 6 }}><BarChart3 size={14} /> Statistiques détaillées</p>
-              <p style={{ color: MUTED, fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>Scans par jour, appareil et pays dès la formule <strong style={{ color: "var(--ink)" }}>{getPlan(minPlanFor("dynStatsDetaillees")).label}</strong>.</p>
+              <p style={{ color: MUTED, fontSize: 12, margin: 0, lineHeight: 1.5 }}>Scans par jour, appareil et pays dès la formule <strong style={{ color: "var(--ink)" }}>{getPlan(minPlanFor("dynStatsDetaillees")).label}</strong>.</p>
             </a>
           )}
 
@@ -182,7 +182,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
             <p style={{ color: "var(--faint)", fontSize: 13, margin: "0 0 3px" }}>Lien suivi</p>
             <p style={{ color: "var(--ink)", fontSize: 12, margin: 0, wordBreak: "break-all", fontFamily: "monospace" }}>{stats.payload}</p>
           </div>
-          <p style={{ color: "var(--faint)", fontSize: 11.5, margin: "10px 2px 0", lineHeight: 1.5, textAlign: "center" }}>Mis à jour à chaque scan.</p>
+          <p style={{ color: "var(--faint)", fontSize: 12, margin: "10px 2px 0", lineHeight: 1.5, textAlign: "center" }}>Mis à jour à chaque scan.</p>
         </div>
       </div>
     )

@@ -124,7 +124,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
 
       {result && (
         <>
-          {verifieA && <p style={{ color:MUTED, fontSize:11.5, margin:"0 0 8px" }}>{verifieA}</p>}
+          {verifieA && <p style={{ color:MUTED, fontSize:12, margin:"0 0 8px" }}>{verifieA}</p>}
         <div>
           {/* Un domaine déjà vérifié dont la configuration ne répond plus. Avant
               le lot v93, ce cas s'affichait « Domaine actif et accessible » :
@@ -134,7 +134,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
               <AlertTriangle size={16} color="var(--danger)" style={{ flexShrink:0, marginTop:1 }} />
               <div>
                 <p style={{ color:"var(--danger)", fontSize: 13, fontWeight:700, margin:"0 0 3px" }}>Ce domaine ne répond plus</p>
-                <p style={{ color:MUTED, fontSize:11.5, margin:0, lineHeight:1.5 }}>{result.regression}</p>
+                <p style={{ color:MUTED, fontSize:12, margin:0, lineHeight:1.5 }}>{result.regression}</p>
               </div>
             </div>
           )}
@@ -191,7 +191,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
                     {/* Badge statut */}
                     <div style={{ display:"flex", alignItems:"center", gap:5, flexShrink:0 }}>
                       <span style={{ color: cfg.color, display:"flex", alignItems:"center" }}>{cfg.icon}</span>
-                      <span style={{ color: cfg.color, fontSize:11, fontWeight:700 }}>{cfg.label}</span>
+                      <span style={{ color: cfg.color, fontSize:12, fontWeight:700 }}>{cfg.label}</span>
                       {hasDetail && (
                         <span style={{ color:MUTED, marginLeft:4 }}>
                           {isOpen ? <ChevronUp size={13}/> : <ChevronDown size={13}/>}
@@ -214,7 +214,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
                         <div style={{ marginBottom:8 }}>
                           <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:"0 0 5px" }}>Valeur attendue</p>
                           <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-                            <code style={{ color:"var(--success)", fontSize:11, background:"color-mix(in srgb, var(--success) 8%, transparent)", padding:"5px 10px", borderRadius:7, flex:1, wordBreak:"break-all" }}>
+                            <code style={{ color:"var(--success)", fontSize:12, background:"color-mix(in srgb, var(--success) 8%, transparent)", padding:"5px 10px", borderRadius:7, flex:1, wordBreak:"break-all" }}>
                               {check.expected}
                             </code>
                             <button type="button" onClick={() => copyText(check.expected!, `exp-${check.id}`)}
@@ -230,7 +230,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
                           <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:"0 0 5px" }}>
                             {check.status === "error" ? "Valeur actuelle (incorrecte)" : "Valeur trouvée"}
                           </p>
-                          <code style={{ color: check.status === "error" ? "var(--danger)" : "var(--ink)", fontSize:11, background:"rgba(255,255,255,0.04)", padding:"5px 10px", borderRadius:7, display:"block", wordBreak:"break-all" }}>
+                          <code style={{ color: check.status === "error" ? "var(--danger)" : "var(--ink)", fontSize:12, background:"rgba(255,255,255,0.04)", padding:"5px 10px", borderRadius:7, display:"block", wordBreak:"break-all" }}>
                             {check.found}
                           </code>
                         </div>

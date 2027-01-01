@@ -192,11 +192,11 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
             { url: "*.restaurant.fr",        page: "Page principale", special: "wildcard" },
           ].map((ex, i) => (
             <div key={i} style={{ display:"flex", alignItems:"center", gap:10, padding:"5px 0", borderBottom: i < 3 ? "1px solid rgba(255,255,255,0.04)" : "none" }}>
-              <code style={{ color:"var(--ink)", fontSize:11, flex:1 }}>{ex.url}</code>
+              <code style={{ color:"var(--ink)", fontSize:12, flex:1 }}>{ex.url}</code>
               <ArrowRight size={11} color={MUTED}/>
-              <span style={{ color:"var(--ink)", fontSize:11 }}>{ex.page}</span>
+              <span style={{ color:"var(--ink)", fontSize:12 }}>{ex.page}</span>
               {ex.special === "wildcard" && (
-                <span style={{ background: "var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:5, padding:"1px 6px", fontSize:11, color: "var(--ink)" }}>joker</span>
+                <span style={{ background: "var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:5, padding:"1px 6px", fontSize:12, color: "var(--ink)" }}>joker</span>
               )}
             </div>
           ))}
@@ -250,7 +250,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
               )}
               {/* Aperçu URL */}
               {(effectiveSub !== "__custom__") && (
-                <p style={{ color:"var(--muted)", fontSize:11.5, margin:"5px 0 0" }}>
+                <p style={{ color:"var(--muted)", fontSize:12, margin:"5px 0 0" }}>
                   Adresse : <span style={{ color:"var(--ink)" }}>{fullUrl(fDomain, effectiveSub || null)}</span>
                 </p>
               )}
@@ -311,7 +311,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
                   <Globe size={13} color="var(--muted)"/>
                   <span style={{ color:"var(--ink)", fontSize:12, fontWeight:700 }}>{rootDomain}</span>
                   {verif?.verified && <CheckCircle size={11} color="var(--success)"/>}
-                  <span style={{ color:MUTED, fontSize:11.5 }}>{domRoutes.length} sous-domaine{domRoutes.length !== 1 ? "s" : ""}</span>
+                  <span style={{ color:MUTED, fontSize:12 }}>{domRoutes.length} sous-domaine{domRoutes.length !== 1 ? "s" : ""}</span>
                 </div>
 
                 {/* Tableau routes */}
@@ -325,12 +325,12 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
                         <div style={{ flex:1, minWidth:0 }}>
                           <div style={{ display:"flex", alignItems:"center", gap:6 }}>
                             {route.subdomain === null && <Star size={11} color="var(--ink)"/>}
-                            {route.subdomain === "*" && <span style={{ color:MUTED, fontSize:11.5 }}>*</span>}
+                            {route.subdomain === "*" && <span style={{ color:MUTED, fontSize:12 }}>*</span>}
                             <code style={{ color: "var(--ink)", fontSize:12, fontWeight: route.subdomain === null ? 700 : 500, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>
                               {fullUrl(rootDomain, route.subdomain)}
                             </code>
                           </div>
-                          <p style={{ color:MUTED, fontSize:11.5, margin:"2px 0 0" }}>
+                          <p style={{ color:MUTED, fontSize:12, margin:"2px 0 0" }}>
                             {subLabel(route.subdomain)}
                             {route.subdomain === null && " · priorité racine"}
                             {route.subdomain === "*" && " · par défaut"}
@@ -345,7 +345,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
                           <p style={{ color:"var(--ink)", fontSize:12, fontWeight:600, margin:0, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>
                             {route.pages?.title ?? "Page inconnue"}
                           </p>
-                          <p style={{ color:MUTED, fontSize:11.5, margin:"2px 0 0" }}>/{route.pages?.slug}</p>
+                          <p style={{ color:MUTED, fontSize:12, margin:"2px 0 0" }}>/{route.pages?.slug}</p>
                         </div>
 
                         {/* Statut page */}
