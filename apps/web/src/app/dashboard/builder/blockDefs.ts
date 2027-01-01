@@ -1736,8 +1736,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   timeline: {
-    // 1er janv. 2027 : c'est le bloc des soirées d'un bar (lu par le Studio, lib/studio/soirees.ts).
-    label: "Soirées et dates", description: "Vos soirées à venir, ou les étapes de votre histoire",
+    label: "Soirées et dates", description: "Vos soirées à venir, ou les étapes de votre histoire", // le bloc des soirées (lib/studio/soirees.ts)
     icon: "📅", color: "#38BDF8", category: "info",
     defaultContent: { title: "Nos soirées", layout: "Verticale", e1_icon: "" },
     fields: [

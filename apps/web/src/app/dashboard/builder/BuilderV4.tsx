@@ -503,8 +503,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
         const q = new URLSearchParams(window.location.search)
         if (q.get("claim") === "1") claimRef.current = loadDraft(browserStorage())
         if (q.get("publier") === "1") wantPublishRef.current = true
-        // « Mon établissement » (1er janv. 2027) : chaque fiche ouvre l'éditeur sur le
-        // bloc à compléter (?bloc=) ou sur un bloc à ajouter (?ajouter=).
+        // « Mon établissement » : ouvrir sur un bloc (?bloc=) ou en ajouter un (?ajouter=).
         cibleRef.current = { bloc: q.get("bloc"), ajouter: q.get("ajouter") }
       } catch {}
     }, [])
@@ -1127,13 +1126,11 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
     useEffect(() => {
       if (!pagePrete) return
       if (premierBlocChoisiRef.current === (liveId ?? pageId)) return
-      // La cible demandée par « Mon établissement » passe avant le premier bloc, et vaut
-      // aussi sur téléphone. Un bloc « à ajouter » qui existe déjà est ouvert, pas doublé.
+      // La cible demandée passe avant le premier bloc, aussi sur téléphone ; un bloc à ajouter qui existe déjà est ouvert.
       const { bloc, ajouter } = cibleRef.current
       const existant = (bloc && blocks.find(b => b.id === bloc)) || (ajouter && blocks.find(b => b.type === ajouter)) || null
       if (existant || (ajouter && BLOCK_DEFS[ajouter])) {
-        premierBlocChoisiRef.current = liveId ?? pageId
-        cibleRef.current = { bloc: null, ajouter: null }
+        premierBlocChoisiRef.current = liveId ?? pageId; cibleRef.current = { bloc: null, ajouter: null }
         if (existant) {
           setSelectedId(existant.id); setRightTab("edit")
           if (isMobile) setMobileTab("panel")

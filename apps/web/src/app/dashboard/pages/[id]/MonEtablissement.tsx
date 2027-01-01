@@ -56,7 +56,7 @@ export default function MonEtablissement({ page, fiches }: { page: PageDeLEtabli
         ))}
       </ul>
       {/* Téléphone : le libellé du geste laisse la place à la phrase, la flèche suffit. */}
-      <style>{`@media(max-width:520px){.fiche-action{display:none}}`}</style>
+      <style>{`@media(max-width:640px){.fiche-action{display:none}}`}</style>
     </div>
   )
 }

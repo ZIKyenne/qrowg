@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     template: "%s | QRowg",
   },
   description:
-    "Pour les bars et les restaurants : votre carte en ligne derrière le QR code des tables, vos visuels Instagram et votre écran TV, toujours à jour. Changez un prix une fois, tout suit.",
+    "Pour les bars et les restaurants : la carte derrière le QR des tables, vos visuels Instagram et votre écran TV, toujours à jour.",
   keywords: [
     "carte de visite numérique",
     "QR code professionnel",

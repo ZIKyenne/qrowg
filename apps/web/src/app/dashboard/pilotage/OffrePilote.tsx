@@ -6,6 +6,8 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/Button"
+import { Input } from "@/components/ui/Input"
+import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { dateLisible } from "@/lib/jourDuCommerce"
 import { PLACES_PILOTE, DUREE_PILOTE_JOURS } from "@/lib/offrePilote"
 
@@ -42,13 +44,14 @@ export default function OffrePilote({ pilotes }: { pilotes: { slug: string | nul
       </p>
       {!pleines && (
         <form onSubmit={accorder} style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <input value={adresse} onChange={e => setAdresse(e.target.value)} required autoCapitalize="off" spellCheck={false}
-            placeholder="qrowg.com/nom-du-bar" aria-label="Adresse de la page de l'établissement"
-            className="ui-input" style={{ flex: "1 1 220px", minWidth: 0, width: "auto" }} />
+          <div style={{ flex: "1 1 220px", minWidth: 0 }}>
+            <Input value={adresse} onChange={e => setAdresse(e.target.value)} required autoCapitalize="off" spellCheck={false}
+              placeholder="qrowg.com/nom-du-bar" aria-label="Adresse de la page de l'établissement" />
+          </div>
           <Button type="submit" variant="primary" loading={envoi}>Offrir 3 mois</Button>
         </form>
       )}
-      {message && <p role={message.ok ? "status" : "alert"} style={{ margin: "10px 0 0", fontSize: 13, color: message.ok ? "var(--success)" : "var(--danger)" }}>{message.texte}</p>}
+      {message && <p {...propsAnnonce(message.ok ? "info" : "erreur")} style={{ margin: "10px 0 0", fontSize: 13, color: message.ok ? "var(--success)" : "var(--danger)" }}>{message.texte}</p>}
       {pilotes.length > 0 && (
         <ul style={{ margin: "14px 0 0", paddingLeft: 18, fontSize: 14, color: "var(--ink)", lineHeight: 1.8 }}>
           {pilotes.map((p, i) => <li key={i}>{p.slug ? `qrowg.com/${p.slug}` : "Compte sans page"} <span style={{ color: MUTED }}>· jusqu'au {dateLisible(p.fin)}</span></li>)}

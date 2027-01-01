@@ -159,7 +159,7 @@ describe("Studio — parcours « fermeture exceptionnelle »", () => {
   })
 
   it("formule sans Studio : rien n'est écrit", async () => {
-    base.profiles[0].plan = "pro"
+    base.profiles[0].plan = "starter"
     ecrireFermeture("2026-12-24", "2026-12-26")
     expect(await publier()).toEqual({ statut: "ignore", raison: "formule" })
     expect(base.studio_sources ?? []).toEqual([])
@@ -1440,7 +1440,7 @@ describe("Studio — le récapitulatif regroupé et désabonnable (v538)", () =>
       () => recapsGroupes(admin, MATIN, { ...prodEnv, envoi: undefined }, {}, deps),
       () => { base.studio_preferences[0].envoi_auto = false; return recapsGroupes(admin, MATIN, prodEnv, {}, deps) },
       () => { base.studio_preferences[0].destinataire = "autre@example.com"; return recapsGroupes(admin, MATIN, prodEnv, {}, deps) },
-      () => { base.profiles[0].plan = "pro"; return recapsGroupes(admin, MATIN, prodEnv, {}, deps) },
+      () => { base.profiles[0].plan = "starter"; return recapsGroupes(admin, MATIN, prodEnv, {}, deps) },
     ]) {
       vi.setSystemTime(NOW); seq = 0; envois = []
       for (const t of ["studio_envois", "studio_jobs", "studio_projets", "studio_sources", "studio_exports", "studio_supports", "studio_versions", "studio_evenements"]) base[t] = []
@@ -1710,7 +1710,7 @@ describe("Studio — l'essai avec filigrane (v541)", () => {
     const { scenes, espion } = espionner()
     const r = await assurerExport(admin, p.id, "imp_a4", espion)
     expect(r.statut).toBe("echec")
-    expect(r.erreur).toMatch(/Multi-sites/)
+    expect(r.erreur).toMatch(/Établissement/)
     expect(scenes).toEqual([])
     expect(base.studio_exports ?? []).toEqual([])
     // Les autres papiers (A5, chevalet) restent permis, en filigrane.
