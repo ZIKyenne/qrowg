@@ -68,7 +68,7 @@ export default function DefinitionsPanel() {
       </ul>
 
       <h3 style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: "18px 0 6px" }}>
-        Ce qui ne l’est pas
+        Ce qui ne l&apos;est pas
       </h3>
       <ul style={{ color: MUTED, fontSize: 13, lineHeight: 1.6, margin: 0, paddingLeft: 18 }}>
         {NON_MESURE.map(n => <li key={n}>{n}</li>)}

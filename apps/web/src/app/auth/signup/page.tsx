@@ -71,7 +71,7 @@ export default async function SignupPage({
 
         <p style={{ textAlign: 'center', marginTop: 14, fontSize: 13, lineHeight: 1.5, color: '#8A8478' }}>
           En créant un compte, vous acceptez les{' '}
-          <a href="/terms" style={{ color: '#C9C3B6' }}>conditions d’utilisation</a> et la{' '}
+          <a href="/terms" style={{ color: '#C9C3B6' }}>conditions d&apos;utilisation</a> et la{' '}
           <a href="/privacy" style={{ color: '#C9C3B6' }}>politique de confidentialité</a>.
         </p>
 

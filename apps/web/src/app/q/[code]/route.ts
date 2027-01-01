@@ -164,7 +164,7 @@ button{width:100%;height:50px;border:none;border-radius:12px;background:#C9A84C;
   <h1>Mot de passe requis</h1>
   <p>Ce lien est protégé. Saisissez le mot de passe pour continuer.</p>
   ${wrong ? '<p class="err">Mot de passe incorrect. Réessayez.</p>' : ""}
-  ${trop ? '<p class="err">Trop d’essais. Patientez quelques minutes avant de réessayer.</p>' : ""}
+  ${trop ? '<p class="err">Trop d&#39;essais. Patientez quelques minutes avant de réessayer.</p>' : ""}
   <form method="post" autocomplete="off">
     <input type="password" name="pw" placeholder="Mot de passe" autofocus aria-label="Mot de passe" />
     <button type="submit">Déverrouiller</button>

@@ -814,7 +814,7 @@ export default function ProfilePage() {
               </p>
               )}
               <p style={{ color: MUTED, fontSize: 12, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                {[profile?.email, form.username ? `@${form.username}` : "", memberMonths > 0 ? `Membre depuis ${memberMonths} mois` : "Membre depuis moins d’un mois"].filter(Boolean).join(" · ")}
+                {[profile?.email, form.username ? `@${form.username}` : "", memberMonths > 0 ? `Membre depuis ${memberMonths} mois` : "Membre depuis moins d'un mois"].filter(Boolean).join(" · ")}
               </p>
             </div>
             {/* v1349 : « Se déconnecter » vit dans le menu du compte (en haut à droite), un seul endroit. */}

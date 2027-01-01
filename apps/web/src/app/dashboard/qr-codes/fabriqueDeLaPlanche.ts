@@ -117,7 +117,7 @@ export async function fabriquerLeLot(
   dessiner: (valeur: string) => Promise<Blob | null>,
 ): Promise<Resultat> {
   const demandes = lignes.length
-  if (!demandes) return { ok: false, refus: "Collez d’abord votre liste.", posees: 0, demandes: 0 }
+  if (!demandes) return { ok: false, refus: "Collez d'abord votre liste.", posees: 0, demandes: 0 }
   if (noms.length !== demandes) return { ok: false, refus: "Un nom de fichier manque. Réessayez.", posees: 0, demandes }
 
   let posees = 0
@@ -131,8 +131,8 @@ export async function fabriquerLeLot(
     return {
       ok: false,
       refus: posees === 0
-        ? "Aucun QR n’a pu être dessiné. Réessayez dans un instant."
-        : `${demandes - posees} QR sur ${demandes} n’ont pas pu être dessinés : l’archive n’a pas été téléchargée.`,
+        ? "Aucun QR n'a pu être dessiné. Réessayez dans un instant."
+        : `${demandes - posees} QR sur ${demandes} n'ont pas pu être dessinés : l'archive n'a pas été téléchargée.`,
       posees, demandes,
     }
   }

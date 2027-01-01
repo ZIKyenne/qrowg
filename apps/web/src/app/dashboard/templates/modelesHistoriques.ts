@@ -109,17 +109,17 @@ export const MODELES_HISTORIQUES: Record<string, { type: string; content: Record
   "ecommerce": [
     {"type":"profile","content":{"name":"Maison Lumière","tagline":"Décoration artisanale et objets de créateurs","badge":""}},
     {"type":"promo_banner","content":{"emoji":"","text":"Soldes d'été jusqu'à −40 %","subtext":"","cta_label":"Voir les offres","cta_url":"#"}},
-    {"type":"product","content":{"name":"Vase céramique artisanal","price":"45 €","old_price":"75 €","description":"Fait main en France, collection printemps. Livre avec certificat d’authenticité.","cta_label":"Commander","cta_url":"#"}},
+    {"type":"product","content":{"name":"Vase céramique artisanal","price":"45 €","old_price":"75 €","description":"Fait main en France, collection printemps. Livre avec certificat d'authenticité.","cta_label":"Commander","cta_url":"#"}},
     {"type":"product","content":{"name":"Bougie parfumée 200g","price":"28 €","description":"Cire végétale, parfum vanille et santal. Durée de combustion 45h.","cta_label":"Commander","cta_url":"#"}},
     {"type":"cta_button","content":{"label":"Voir toute la boutique","url":"#","style":"gold","icon":"","full_width":"yes"}},
     {"type":"testimonials","content":{"title":"Ils nous recommandent","name1":"","text1":"","stars1":"","name2":"","text2":"","stars2":""}},
     {"type":"social_links","content":{"instagram":"https://instagram.com","pinterest":"https://pinterest.com","website":"https://monsite.com"}},
   ],
   "event": [
-    {"type":"profile","content":{"name":"Gala de fin d’année","tagline":"La soirée de l’année","badge":""}},
+    {"type":"profile","content":{"name":"Gala de fin d'année","tagline":"La soirée de l'année","badge":""}},
     {"type":"countdown","content":{"title":"La soirée commence dans","target":prochaineDate("12-31", "21:00"),"subtitle":"Soyez prêts pour une nuit inoubliable !"}},
-    {"type":"event_info","content":{"name":"Gala de fin d’année","date":"","time":"21h00 - 6h00","location":"Palais Brongniart, Paris 2e","price":"À partir de 80 €","cta_label":"Réserver mes billets","cta_url":"#"}},
-    {"type":"promo_banner","content":{"emoji":"","text":"Premières places : -20 %","subtext":"","cta_label":"Profiter de l’offre","cta_url":"#"}},
+    {"type":"event_info","content":{"name":"Gala de fin d'année","date":"","time":"21h00 - 6h00","location":"Palais Brongniart, Paris 2e","price":"À partir de 80 €","cta_label":"Réserver mes billets","cta_url":"#"}},
+    {"type":"promo_banner","content":{"emoji":"","text":"Premières places : -20 %","subtext":"","cta_label":"Profiter de l'offre","cta_url":"#"}},
     {"type":"social_links","content":{"instagram":"https://instagram.com","facebook":"https://facebook.com"}},
   ],
   "coiffeur": [
@@ -151,7 +151,7 @@ export const MODELES_HISTORIQUES: Record<string, { type: string; content: Record
   "vente_produits": [
     {"type":"profile","content":{"name":"Digital Studio","tagline":"Formations et Ressources pour entrepreneurs","badge":""}},
     {"type":"bio","content":{"text":"Je crée des formations et des ressources pratiques pour aider les entrepreneurs à développer leur business en ligne. Accès immédiat après paiement.","align":"center"}},
-    {"type":"promo_banner","content":{"emoji":"","text":"Formation à -50 %","subtext":"Offre limitée - 47 € au lieu de 97 €","cta_label":"Profiter de l’offre","cta_url":"#"}},
+    {"type":"promo_banner","content":{"emoji":"","text":"Formation à -50 %","subtext":"Offre limitée - 47 € au lieu de 97 €","cta_label":"Profiter de l'offre","cta_url":"#"}},
     {"type":"product","content":{"name":"Formation marketing digital","price":"47 €","old_price":"97 €","description":"8h de contenu vidéo, 50 ressources, accès à vie.","cta_label":"Accéder à la formation","cta_url":"#"}},
     {"type":"product","content":{"name":"Pack Templates Canva Pro","price":"27 €","description":"200+ templates premium pour vos réseaux sociaux.","cta_label":"Télécharger le pack","cta_url":"#"}},
     {"type":"testimonials","content":{"title":"Ils nous recommandent","name1":"","text1":"","stars1":"","name2":"","text2":"","stars2":""}},
@@ -159,7 +159,7 @@ export const MODELES_HISTORIQUES: Record<string, { type: string; content: Record
   ],
   "immobilier": [
     {"type":"profile","content":{"name":"Marc Dubois Immobilier","tagline":"Agent immobilier - Paris et IDF","badge":""}},
-    {"type":"bio","content":{"text":"Spécialiste de l’immobilier parisien. J’accompagne acheteurs et vendeurs dans tous leurs projets immobiliers avec expertise et transparence.","align":"left"}},
+    {"type":"bio","content":{"text":"Spécialiste de l'immobilier parisien. J'accompagne acheteurs et vendeurs dans tous leurs projets immobiliers avec expertise et transparence.","align":"left"}},
     {"type":"services_list","content":{"title":"Mes services","s1_icon":"","s1_name":"Vente et Achat","s1_desc":"Estimation, négociation, closing","s2_icon":"","s2_name":"Location et Gestion","s2_desc":"Mise en location, suivi locataires","s3_icon":"","s3_name":"Estimation gratuite","s3_desc":"Valorisation de votre bien"}},
     {"type":"testimonials","content":{"title":"Ils nous recommandent","name1":"","text1":"","stars1":"","name2":"","text2":"","stars2":""}},
     {"type":"cta_button","content":{"label":"Estimation gratuite de mon bien","url":"#","style":"gold","icon":"","full_width":"yes"}},

@@ -52,6 +52,6 @@ export function boutonsSansLien(type: string, contenu: Record<string, any> | nul
 /** La phrase montrée sous le bloc dans l'aperçu. Une seule, même à plusieurs boutons. */
 export function mentionBoutonSansLien(boutons: BoutonOrphelin[]): string | null {
   if (boutons.length === 0) return null
-  if (boutons.length === 1) return `Le bouton « ${boutons[0].libelle} » n’a pas de lien : il ne sera pas publié.`
-  return `${boutons.length} boutons n’ont pas de lien : ils ne seront pas publiés.`
+  if (boutons.length === 1) return `Le bouton « ${boutons[0].libelle} » n'a pas de lien : il ne sera pas publié.`
+  return `${boutons.length} boutons n'ont pas de lien : ils ne seront pas publiés.`
 }

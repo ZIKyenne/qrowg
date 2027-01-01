@@ -439,7 +439,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
   },
   {
     key: "coach_formateur", group: "Coaching & Formation", label: "Formateur en ligne", emoji: "formation",
-    desc: "Formations, programme, avis d’élèves, inscription",
+    desc: "Formations, programme, avis d'élèves, inscription",
     theme: T.gold,
     blocks: [
       { type: "profile", content: { name: "Digital Academy", tagline: "Formations pratiques pour entrepreneurs", badge: "" } },
@@ -652,9 +652,9 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     desc: "Compte à rebours, infos, programme, billetterie",
     theme: T.neon,
     blocks: [
-      { type: "profile", content: { name: "Gala de fin d’année", tagline: "La soirée de l'année", badge: "" } },
+      { type: "profile", content: { name: "Gala de fin d'année", tagline: "La soirée de l'année", badge: "" } },
       { type: "countdown", content: { title: "La soirée commence dans", target: prochaineDate("12-31", "21:00"), subtitle: "Soyez prêts !" } },
-      { type: "event_info", content: { name: "Gala de fin d’année", date: "31 décembre", time: "21h - 06h", location: "Palais Brongniart, Paris 2e", price: "à partir de 80€" } },
+      { type: "event_info", content: { name: "Gala de fin d'année", date: "31 décembre", time: "21h - 06h", location: "Palais Brongniart, Paris 2e", price: "à partir de 80€" } },
       { type: "event_program", content: { title: "Le programme" } },
       { type: "cta_button", content: { label: "Réserver mes billets", url: "#", style: "gold", icon: "", full_width: "yes" } },
       { type: "google_maps_embed", content: { label: "Palais Brongniart", address: "", zoom: "16" } },

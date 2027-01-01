@@ -81,7 +81,7 @@ describe("Q13 — la promesse d'hébergement ne dépasse pas l'inventaire", () =
     // vérifie qu'elle n'a pas divergé : même portée, les données et rien d'autre.
     const desc = securite.match(/const DESC = "([^"]*)"/)?.[1]
     expect(desc, "la description de /security a disparu").toBeTruthy()
-    expect(desc, "elle doit rester bornée aux données").toContain("données hébergées dans l'UE")
+    expect(desc, "elle doit rester bornée aux données").toContain("données hébergées dans l’UE")
     expect(reassuranceHebergement().toLowerCase()).toContain("données hébergées dans l’union européenne")
     expect(desc, "elle ne doit pas englober l'application").not.toMatch(/en Europe|tout|application/i)
   })

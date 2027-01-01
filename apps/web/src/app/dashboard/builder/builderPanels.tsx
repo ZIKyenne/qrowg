@@ -1962,7 +1962,7 @@ Tiramisu;6,50€;Fait maison`
                       <Reglage nom={<>Intensité : {(theme as any).blur_amount||4}&nbsp;px</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Intensité" min="1" max="20" value={(theme as any).blur_amount||4}
                         onChange={e => onThemeChange({...theme, blur_amount: parseInt(e.target.value)} as any)}
                         style={{ width: "100%", accentColor: G }} />}</Reglage>
-                      <p style={{ color: MUTED, fontSize: 11, margin: "5px 0 0" }}>S’applique au fond : les blocs restent nets</p>
+                      <p style={{ color: MUTED, fontSize: 11, margin: "5px 0 0" }}>S&apos;applique au fond : les blocs restent nets</p>
                     </div>
                   )}
                 </div>

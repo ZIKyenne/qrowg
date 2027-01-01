@@ -25,7 +25,7 @@ const inputStyle = (mobile?: boolean): React.CSSProperties => ({
 
 export function SettingsFieldRenderer({ blockId, fields, content, onChange, mobile }: SettingsFieldRendererProps) {
   if (fields.length === 0) {
-    return <p style={{ color: MUTED, fontSize: 12, margin: "8px 0" }}>Ce bloc n’a pas de réglage de contenu.</p>
+    return <p style={{ color: MUTED, fontSize: 12, margin: "8px 0" }}>Ce bloc n&apos;a pas de réglage de contenu.</p>
   }
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: mobile ? 14 : 12 }}>
@@ -51,7 +51,7 @@ export function SettingsFieldRenderer({ blockId, fields, content, onChange, mobi
               </div>
             ) : (
               <input id={id} type={f.type === "url" || f.type === "image" ? "url" : f.type === "date" ? "date" : "text"}
-                value={val} placeholder={f.placeholder ?? (f.type === "image" ? "Lien de l’image (https://…)" : undefined)}
+                value={val} placeholder={f.placeholder ?? (f.type === "image" ? "Lien de l'image (https://…)" : undefined)}
                 inputMode={mobile ? "text" : undefined}
                 onChange={e => onChange(f.key, e.target.value)} style={{ ...inputStyle(mobile), minHeight: mobile ? 46 : undefined }} />
             )}
