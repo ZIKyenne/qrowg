@@ -26,7 +26,7 @@ export default function NotFound() {
         C&apos;est votre page ?{" "}
         <a href="/auth/login" style={{ color: "#A8A190", textDecoration: "underline" }}>Connectez-vous pour la republier</a>
         <br />
-        <a href="/creer" style={{ color: "#8A8478", textDecoration: "underline" }}>Composer une page comme celle-ci</a>
+        <a href="/creer" style={{ color: "#8A8478", textDecoration: "underline" }}>Composer votre propre page</a>
       </p>
     </main>
   )
