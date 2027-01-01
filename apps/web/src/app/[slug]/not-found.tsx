@@ -22,11 +22,12 @@ export default function NotFound() {
         Cette page n&apos;existe pas ou n&apos;est plus publiée. Si vous venez de scanner un QR code, elle a peut-être été mise en pause ou retirée.
       </p>
       <ButtonLink href="/">Retour à l&apos;accueil</ButtonLink>
-      <p style={{ color: "#6E685E", fontSize: 12.5, margin: "26px 0 0", textAlign: "center", lineHeight: 1.5 }}>
+      <p style={{ color: "#8A8478", fontSize: 12.5, margin: "26px 0 0", textAlign: "center", lineHeight: 1.5 }}>
         C&apos;est votre page ?{" "}
         <a href="/auth/login" style={{ color: "#A8A190", textDecoration: "underline" }}>Connectez-vous pour la republier</a>
-        <br />
-        <a href="/creer" style={{ color: "#8A8478", textDecoration: "underline" }}>Composer votre propre page</a>
+      </p>
+      <p style={{ fontSize: 12.5, margin: "12px 0 0", textAlign: "center", lineHeight: 1.5 }}>
+        <a href="/creer" style={{ color: "#A8A190", textDecoration: "underline" }}>Composer votre propre page</a>
       </p>
     </main>
   )
