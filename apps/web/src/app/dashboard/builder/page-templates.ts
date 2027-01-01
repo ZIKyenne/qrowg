@@ -18,6 +18,14 @@ export type PageTemplate = {
 }
 
 // Thèmes réutilisés (cohérence visuelle par ambiance) — version PREMIUM : dégradés, glow, mesh, vignette.
+// 1er janv. 2027 : un compte à rebours d'exemple ne vise jamais une date passée :
+// la prochaine occurrence du jour donné (cette année, sinon l'an prochain).
+export function prochaineDate(moisJour: string, heure: string, maintenant = new Date()): string {
+  const annee = maintenant.getFullYear()
+  const cetteAnnee = new Date(`${annee}-${moisJour}T${heure}`)
+  return `${cetteAnnee.getTime() > maintenant.getTime() ? annee : annee + 1}-${moisJour}T${heure}`
+}
+
 const T = {
   velvet:   { name: "Velours rouge",  bg: "#0D0505", surface: "#1A0A0A", primary: "#EF4444", accent: "#F97316", text: "#FFF5F5", muted: "#B8837A", fontDisplay: "Playfair Display", fontBody: "DM Sans", bgMode: "gradient", bgGradient: "linear-gradient(160deg,#0D0505,#1C0704)", effect_vignette: true, vignette_intensity: 55 } as PageTheme,
   gold:     { name: "Noir et or",     bg: "#080808", surface: "#111009", primary: "#C9A84C", accent: "#39FF8F", text: "#F5F0E8", muted: "#A8A190", fontDisplay: "Fraunces", fontBody: "DM Sans", bgMode: "solid", effect_glow: false, glow_color: "#C9A84C", glow_intensity: 18, glow_size: 360 } as PageTheme,
@@ -652,7 +660,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     theme: T.neon,
     blocks: [
       { type: "profile", content: { name: "Gala de fin d’année", tagline: "La soirée de l'année", badge: "" } },
-      { type: "countdown", content: { title: "La soirée commence dans", target: "2027-12-31T21:00", subtitle: "Soyez prêts !" } },
+      { type: "countdown", content: { title: "La soirée commence dans", target: prochaineDate("12-31", "21:00"), subtitle: "Soyez prêts !" } },
       { type: "event_info", content: { name: "Gala de fin d’année", date: "31 décembre", time: "21h - 06h", location: "Palais Brongniart, Paris 2e", price: "à partir de 80€" } },
       { type: "event_program", content: { title: "Le programme" } },
       { type: "cta_button", content: { label: "Réserver mes billets", url: "#", style: "gold", icon: "", full_width: "yes" } },
@@ -666,7 +674,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     theme: T.rose,
     blocks: [
       { type: "profile", content: { name: "Julie & Marc", tagline: "Se marient le 12 juin", badge: "Réservez la date" } },
-      { type: "countdown", content: { title: "Jour J dans", target: "2027-06-12T15:00", subtitle: "On a hâte de vous voir !" } },
+      { type: "countdown", content: { title: "Jour J dans", target: prochaineDate("06-12", "15:00"), subtitle: "On a hâte de vous voir !" } },
       { type: "timeline", content: { title: "Le programme", layout: "Verticale", e1_icon: "", e1_date: "15h", e1_title: "Cérémonie", e2_icon: "", e2_date: "17h", e2_title: "Cocktail", e3_icon: "", e3_date: "20h", e3_title: "Dîner", e4_icon: "", e4_date: "23h", e4_title: "Soirée dansante" } },
       { type: "rsvp", content: { title: "Confirmez votre présence" } },
       { type: "google_maps_embed", content: { label: "Château de la Roseraie", address: "", zoom: "14" } },
