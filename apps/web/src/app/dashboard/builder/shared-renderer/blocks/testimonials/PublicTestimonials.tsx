@@ -14,7 +14,7 @@ export function PublicTestimonials({ content, ctx }: PublicAdapterProps) {
             <p style={{ color: TEXT, fontSize: 13, fontWeight: 700, margin: 0, fontFamily: FONT_B }}>{r.name}</p>
             <p style={{ color: "#FFD700", fontSize: 13, margin: 0 }}>{"★".repeat(etoilesDeLAvis(r.stars))}</p>
           </div>
-          <p style={{ color: MUTED, fontSize: 13, margin: 0, fontStyle: "italic", lineHeight: 1.65, fontFamily: FONT_B }}>"{r.text}"</p>
+          <p style={{ color: MUTED, fontSize: 13, margin: 0, fontStyle: "italic", lineHeight: 1.65, fontFamily: FONT_B }}>{r.text}</p>
         </li>
       ))}
     </ul>

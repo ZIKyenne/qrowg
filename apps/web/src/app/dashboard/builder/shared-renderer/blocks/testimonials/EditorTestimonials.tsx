@@ -21,7 +21,7 @@ export function EditorTestimonials({ content, ctx }: EditorAdapterProps) {
             <InlineEditable as="p" editable={canEdit} value={r.name} onCommit={edit(`name${r.i}`)} style={{ color: text, fontSize: 12, fontWeight: 700, margin: 0 }} />
             <p style={{ color: "#FFD700", fontSize: 11, margin: 0 }}>{"★".repeat(etoilesDeLAvis(r.stars))}</p>
           </div>
-          <p style={{ color: muted, fontSize: 11, margin: 0, fontStyle: "italic" }}>"<InlineEditable as="span" editable={canEdit} value={r.text} multiline onCommit={edit(`text${r.i}`)} />"</p>
+          <p style={{ color: muted, fontSize: 11, margin: 0, fontStyle: "italic" }}><InlineEditable as="span" editable={canEdit} value={r.text} multiline onCommit={edit(`text${r.i}`)} /></p>
         </div>
       ))}
     </div>
