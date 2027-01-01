@@ -511,7 +511,7 @@ export default function QrLinkPage() {
                 style={{ flex: 1, minHeight: 42, borderRadius: 8, border: "none", cursor: "pointer", background: wifiEnc === k ? "var(--surface-2)" : "transparent", color: wifiEnc === k ? "var(--ink)" : MUTED, fontSize: 12, fontWeight: wifiEnc === k ? 700 : 600 }}>{l}</button>
             ))}
           </div>
-          <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR propose de rejoindre le réseau.</p>
+          <p style={{ color: MUTED, fontSize: 12, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR propose de rejoindre le réseau.</p>
         </>)}
 
         {qrType === "text" && (<>
@@ -532,14 +532,14 @@ export default function QrLinkPage() {
           <input aria-label="Entreprise" value={vc.org} onChange={e => setVc(v => ({ ...v, org: e.target.value }))} autoComplete="organization" placeholder="Entreprise" style={{ ...field, marginBottom: 10 }} />
           <input aria-label="Fonction" value={vc.title} onChange={e => setVc(v => ({ ...v, title: e.target.value }))} autoComplete="organization-title" placeholder="Fonction (ex : Gérant)" style={{ ...field, marginBottom: 10 }} />
           <input aria-label="Site web" value={vc.url} onChange={e => setVc(v => ({ ...v, url: e.target.value }))} inputMode="url" autoComplete="url" placeholder="Site web" style={field} />
-          <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR propose d&apos;enregistrer le contact. Seul un nom (ou prénom) est requis.</p>
+          <p style={{ color: MUTED, fontSize: 12, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR propose d&apos;enregistrer le contact. Seul un nom (ou prénom) est requis.</p>
         </>)}
 
         {qrType === "phone" && (<>
           <p style={secTitle}>Numéro à appeler</p>
           <input aria-label="Numéro à appeler" value={phone} onChange={e => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" type="tel"
             placeholder="Ex. : +33 6 12 34 56 78" style={{ ...field, borderColor: phone.trim() ? `color-mix(in srgb, ${G} 50%, transparent)` : "rgba(255,255,255,0.14)" }} />
-          <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR propose de composer le numéro directement.</p>
+          <p style={{ color: MUTED, fontSize: 12, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR propose de composer le numéro directement.</p>
         </>)}
 
         {qrType === "email" && (<>
@@ -549,7 +549,7 @@ export default function QrLinkPage() {
           <input aria-label="Objet du message" value={em.subject} onChange={e => setEm(v => ({ ...v, subject: e.target.value }))} placeholder="Objet (optionnel)" style={{ ...field, marginBottom: 10 }} />
           <textarea aria-label="Message pré-rempli de l'e-mail" value={em.body} onChange={e => setEm(v => ({ ...v, body: e.target.value }))} rows={2} placeholder="Message pré-rempli (optionnel)"
             style={{ width: "100%", boxSizing: "border-box", resize: "vertical", minHeight: 60, background: "var(--field)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 12, color: "var(--ink)", fontSize: 15, padding: "12px 14px", lineHeight: 1.45, fontFamily: "inherit", outline: "none" }} />
-          <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR ouvre un brouillon d&apos;e-mail pré-rempli vers cette adresse.</p>
+          <p style={{ color: MUTED, fontSize: 12, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR ouvre un brouillon d&apos;e-mail pré-rempli vers cette adresse.</p>
         </>)}
 
         {qrType === "sms" && (<>
@@ -558,7 +558,7 @@ export default function QrLinkPage() {
             placeholder="Ex. : +33 6 12 34 56 78" style={{ ...field, marginBottom: 10, borderColor: (sms.to ?? "").trim() ? `color-mix(in srgb, ${G} 50%, transparent)` : "rgba(255,255,255,0.14)" }} />
           <textarea value={sms.body} onChange={e => setSms(v => ({ ...v, body: e.target.value }))} rows={2} placeholder="Message pré-rempli (optionnel)" aria-label="Message du SMS"
             style={{ width: "100%", boxSizing: "border-box", resize: "vertical", minHeight: 60, background: "var(--field)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 12, color: "var(--ink)", fontSize: 15, padding: "12px 14px", lineHeight: 1.45, fontFamily: "inherit", outline: "none" }} />
-          <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR ouvre un SMS pré-rempli vers ce numéro. Fonctionne hors ligne.</p>
+          <p style={{ color: MUTED, fontSize: 12, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR ouvre un SMS pré-rempli vers ce numéro. Fonctionne hors ligne.</p>
         </>)}
       </div>
 
@@ -614,7 +614,7 @@ export default function QrLinkPage() {
                   style={{ flex: 1, minHeight: 42, borderRadius: 8, border: "none", cursor: "pointer", background: ecc === o.k ? "var(--surface-2)" : "transparent", color: ecc === o.k ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: ecc === o.k ? 700 : 600, transition: "all .15s" }}>{o.label}</button>
               ))}
             </div>
-            <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Plus la correction est élevée, plus le QR reste lisible s&apos;il est abîmé (utile pour l&apos;impression).</p>
+            <p style={{ color: MUTED, fontSize: 12, margin: "9px 2px 0", lineHeight: 1.45 }}>Plus la correction est élevée, plus le QR reste lisible s&apos;il est abîmé (utile pour l&apos;impression).</p>
 
             <p style={{ ...secTitle, marginTop: 20 }}>Logo au centre <span style={{ fontWeight: 500, textTransform: "none", letterSpacing: 0, color: "var(--faint)" }}>· optionnel</span></p>
             {logo ? (
@@ -697,7 +697,7 @@ export default function QrLinkPage() {
             {dynBlocked
               ? <>{quota.raisonModifiable} <Link href="/upgrade" style={{ color: G, fontWeight: 700, textDecoration: "none" }}>Voir les formules</Link></>
               : <>Vous changerez la destination après l&apos;impression, et vous verrez les scans. Sans expiration.{quota.restantsModifiables !== null && <> Il vous en reste <strong style={{ color: "var(--ink)" }}>{quota.restantsModifiables}</strong> avec cette formule.</>}</>}
-            {qrType === "text" && <span style={{ display: "block", color: "var(--faint)", fontSize: 11, marginTop: 3 }}>Ouvre une page au scan (Internet requis).</span>}
+            {qrType === "text" && <span style={{ display: "block", color: "var(--faint)", fontSize: 12, marginTop: 3 }}>Ouvre une page au scan (Internet requis).</span>}
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "15px 0 13px" }}>
             <span style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.09)" }} />
@@ -705,7 +705,7 @@ export default function QrLinkPage() {
             <span style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.09)" }} />
           </div>
           {downloadRow(false)}
-          <p style={{ color: "var(--faint)", fontSize: 11, margin: "8px 2px 0", lineHeight: 1.45 }}>Image imprimable, non modifiable et sans suivi.</p>
+          <p style={{ color: "var(--faint)", fontSize: 12, margin: "8px 2px 0", lineHeight: 1.45 }}>Image imprimable, non modifiable et sans suivi.</p>
         </>) : (<>
           {downloadRow(true)}
           <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "15px 0 13px" }}>
@@ -716,7 +716,7 @@ export default function QrLinkPage() {
           <button onClick={saveInstant} disabled={!ready || saveBusy} className="da-btn-ghost" style={{ width: "100%", justifyContent: "center", padding: "15px", fontSize: 14 }}>
             {saveBusy ? spin() : <Save size={16} />}<span>Enregistrer ce QR</span>
           </button>
-          <p style={{ color: "var(--faint)", fontSize: 11, margin: "8px 2px 0", lineHeight: 1.45 }}>
+          <p style={{ color: "var(--faint)", fontSize: 12, margin: "8px 2px 0", lineHeight: 1.45 }}>
             QR statique. Il fonctionne hors ligne, sans expiration ({qrType === "wifi" ? "auto-connexion Wi-Fi" : qrType === "sms" ? "SMS pré-rempli" : "ajout du contact"} au scan).
           </p>
         </>)}
@@ -756,7 +756,7 @@ export default function QrLinkPage() {
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <p style={{ color: "var(--ink)", fontSize: 13.5, fontWeight: 700, margin: "0 0 2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.label || (s.dest_url || "").replace(/^https?:\/\//, "")}</p>
-                    <p style={{ color: MUTED, fontSize: 11, margin: "0 0 5px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Vers {(s.dest_url ?? "").replace(/^https?:\/\//, "")}</p>
+                    <p style={{ color: MUTED, fontSize: 12, margin: "0 0 5px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Vers {(s.dest_url ?? "").replace(/^https?:\/\//, "")}</p>
                     <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: st.couleur, fontSize: 12, fontWeight: 600 }}><span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 999, background: "currentColor" }} />{st.badge}</span>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "var(--faint)", fontSize: 11.5, fontWeight: 600 }}><BarChart3 size={11} />{s.total_scans ?? 0} scan{(s.total_scans ?? 0) > 1 ? "s" : ""}</span>
