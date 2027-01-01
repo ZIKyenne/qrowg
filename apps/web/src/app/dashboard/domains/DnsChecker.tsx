@@ -149,7 +149,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
                 <p style={{ color:"var(--ink)", fontSize:13, fontWeight:700, margin:"0 0 2px" }}>
                   {result.allOk ? "Votre domaine est bien branché" : `${okCount}/${total} vérifications réussies`}
                 </p>
-                <p style={{ color:MUTED, fontSize:11, margin:0 }}>
+                <p style={{ color:MUTED, fontSize:12, margin:0 }}>
                   {result.allOk
                     ? "Votre domaine est correctement configuré"
                     : result.canVerify
@@ -185,7 +185,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
                     {/* Label + message */}
                     <div style={{ flex:1, minWidth:0 }}>
                       <p style={{ color:"var(--ink)", fontSize:12, fontWeight:700, margin:"0 0 2px" }}>{check.label}</p>
-                      <p style={{ color: cfg.color, fontSize:11, margin:0 }}>{check.message}</p>
+                      <p style={{ color: cfg.color, fontSize:12, margin:0 }}>{check.message}</p>
                     </div>
 
                     {/* Badge statut */}
@@ -245,7 +245,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
           {/* Guide fournisseurs */}
           {!result.allOk && (
             <div style={{ marginTop:14, padding:"12px 14px", background:"rgba(255,255,255,0.02)", border:"1px solid var(--line)", borderRadius:10 }}>
-              <p style={{ color:"var(--ink)", fontSize:11, fontWeight:700, margin:"0 0 8px" }}>Où modifier vos DNS ?</p>
+              <p style={{ color:"var(--ink)", fontSize:12, fontWeight:700, margin:"0 0 8px" }}>Où modifier vos DNS ?</p>
               <div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
                 {[
                   { name:"OVH",       url:"https://www.ovh.com/manager/web" },
@@ -257,7 +257,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
                   <ButtonLink key={provider.name} href={provider.url} target="_blank" rel="noopener noreferrer" variant="ghost" size="sm">{provider.name}</ButtonLink>
                 ))}
               </div>
-              <p style={{ color:MUTED, fontSize:11, margin:"10px 0 0", lineHeight:1.5 }}>
+              <p style={{ color:MUTED, fontSize:12, margin:"10px 0 0", lineHeight:1.5 }}>
                 La mise en route peut prendre <strong style={{ color:"var(--ink)" }}>quelques minutes à 48h</strong> selon votre fournisseur. Relancez la vérification régulièrement.
               </p>
             </div>

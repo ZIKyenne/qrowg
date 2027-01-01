@@ -57,7 +57,7 @@ export function FenetrePublier({
           </div>
           <div>
             <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>{guest ? "Mettre en ligne" : pageStatus==="published" ? "Page en ligne" : "Publier la page"}</p>
-            <p style={{ color: MUTED, fontSize: 11, margin: 0 }}>{guest ? "Dernière étape : votre compte" : pageStatus==="published" ? phraseEnLigne(enLigne) : "Rendre la page accessible"}</p>
+            <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>{guest ? "Dernière étape : votre compte" : pageStatus==="published" ? phraseEnLigne(enLigne) : "Rendre la page accessible"}</p>
           </div>
         </div>
 
@@ -85,11 +85,11 @@ export function FenetrePublier({
         <div style={{ display: guest ? "none" : "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 16 }}>
           <div style={{ background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 10, padding: "10px", textAlign: "center" }}>
             <p style={{ color: G, fontSize: 20, fontWeight: 700, margin: 0 }}>{pageStats.views}</p>
-            <p style={{ color: MUTED, fontSize: 11, margin: 0 }}>Vues</p>
+            <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>Vues</p>
           </div>
           <div style={{ background: "color-mix(in srgb, var(--success) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 15%, transparent)", borderRadius: 10, padding: "10px", textAlign: "center" }}>
             <p style={{ color: "var(--success)", fontSize: 20, fontWeight: 700, margin: 0 }}>{pageStats.scans}</p>
-            <p style={{ color: MUTED, fontSize: 11, margin: 0, display: "inline-flex", alignItems: "center", gap: 3 }}><Smartphone size={9} /> Scans</p>
+            <p style={{ color: MUTED, fontSize: 12, margin: 0, display: "inline-flex", alignItems: "center", gap: 3 }}><Smartphone size={9} /> Scans</p>
           </div>
         </div>
 
@@ -112,7 +112,7 @@ export function FenetrePublier({
 
         {/* Invité : dire exactement ce qui va se passer, sans surprise. */}
         {guest && (
-          <p style={{ color: MUTED, fontSize: 11, lineHeight: 1.45, margin: "0 0 10px" }}>
+          <p style={{ color: MUTED, fontSize: 12, lineHeight: 1.45, margin: "0 0 10px" }}>
             Votre page est gardée dans ce navigateur. Le compte sert à lui donner une
             adresse et un QR code. Vous la retrouverez telle quelle, rien à resaisir.
           </p>
@@ -144,7 +144,7 @@ export function FenetrePublier({
               <div style={{ filter: "blur(2.5px)", opacity: 0.55 }} aria-hidden><QRCanvas value="https://qrowg.com" size={132} /></div>
               <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--ink-on-accent)", fontSize: 11, fontWeight: 700, textAlign: "center", padding: 10 }}>Aperçu</span>
             </div>
-            <p style={{ color: MUTED, fontSize: 11, lineHeight: 1.45, margin: 0, textAlign: "center" }}>
+            <p style={{ color: MUTED, fontSize: 12, lineHeight: 1.45, margin: 0, textAlign: "center" }}>
               Il sera généré, et téléchargeable, dès que la page aura une adresse.
             </p>
           </div>
@@ -173,7 +173,7 @@ export function FenetrePublier({
                     <span aria-hidden style={{ flexShrink: 0, width: 26, height: 26, borderRadius: 7, background: "var(--surface-2)", border: "1px solid var(--line-strong)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted)" }}><Printer size={14} strokeWidth={1.8} /></span>
                     <span style={{ minWidth: 0 }}>
                       <span style={{ display: "block", color: "var(--ink)", fontSize: 12, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{sg.label}</span>
-                      <span style={{ display: "block", color: MUTED, fontSize: 11, lineHeight: 1.3 }}>{sg.why}</span>
+                      <span style={{ display: "block", color: MUTED, fontSize: 12, lineHeight: 1.3 }}>{sg.why}</span>
                     </span>
                     <ChevronRight size={15} aria-hidden color={MUTED} style={{ marginLeft: "auto", flexShrink: 0 }} />
                   </a>

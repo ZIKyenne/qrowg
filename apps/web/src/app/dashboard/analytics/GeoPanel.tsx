@@ -240,14 +240,14 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
               <div style={{ textAlign: "center", padding: "32px 0", color: MUTED }}>
                 <MapPin size={20} color={MUTED} style={{ marginBottom: 8 }} />
                 <p style={{ margin: 0, fontSize: 12 }}>Ville non disponible</p>
-                <p style={{ margin: "4px 0 0", fontSize: 11, opacity: 0.7 }}>Renseignée uniquement<br />lors des scans QR</p>
+                <p style={{ margin: "4px 0 0", fontSize: 12, opacity: 0.7 }}>Renseignée uniquement<br />lors des scans QR</p>
               </div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 {byCity.map((city, i) => (
                   <div key={city.city} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 6px", background: i % 2 === 0 ? "rgba(255,255,255,0.02)" : "transparent", borderRadius: 7 }}>
-                    <span style={{ color: i < 3 ? G : MUTED, fontSize: 11, fontWeight: 700, minWidth: 22, textAlign: "center" }}>
-                      {"#" + (i + 1)}
+                    <span style={{ color: MUTED, fontSize: 12, fontWeight: 700, minWidth: 22, textAlign: "center" }}>
+                      {i + 1}
                     </span>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>{city.city}</span>
@@ -284,7 +284,7 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
             {hover && countryMap[hover] !== undefined && (
               <div style={{ position: "absolute", top: 10, left: 10, zIndex: 10, background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "8px 12px", pointerEvents: "none" }}>
                 <p style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 3px" }}>{getName(hover)}</p>
-                <p style={{ color: "var(--ink)", fontSize: 11, margin: 0 }}>{countryMap[hover].toLocaleString()} visites</p>
+                <p style={{ color: "var(--ink)", fontSize: 12, margin: 0 }}>{countryMap[hover].toLocaleString()} visites</p>
               </div>
             )}
 
@@ -345,9 +345,9 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
           <div style={{ display: "flex", gap: 8, marginTop: 14, flexWrap: "wrap" }}>
             {byCountry.slice(0, 5).map((c, i) => (
               <div key={c.code} style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,0.03)", border: "1px solid var(--line)", borderRadius: 8, padding: "6px 10px" }}>
-                <span style={{ color: i === 0 ? G : MUTED, fontSize: 11, fontWeight: 700 }}>#{i + 1}</span>
-                <span style={{ color: "var(--ink)", fontSize: 11, fontWeight: 600 }}>{c.name}</span>
-                <span style={{ color: "var(--ink)", fontSize: 11 }}>{c.total}</span>
+                <span style={{ color: MUTED, fontSize: 12, fontWeight: 700 }}>{i + 1}</span>
+                <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>{c.name}</span>
+                <span style={{ color: "var(--ink)", fontSize: 12 }}>{c.total}</span>
               </div>
             ))}
           </div>
