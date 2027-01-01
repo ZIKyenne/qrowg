@@ -3,8 +3,8 @@ import {
   Camera, Car, CheckCircle2, ClipboardList, Clock, CreditCard, Croissant, Database, Eye,
   FileText, Flower2, Gift, Handshake, Home, Image as ImageIcon, KeyRound,
   Layers, Link2, Mail, MapPin, Martini, Megaphone, MessageCircle, Music,
-  Package, Palette, PartyPopper, Phone, Pill, RefreshCw, Ruler, Scale, Scissors, Search,
-  QrCode, Shield, ShoppingBag, Smartphone, Star, Tag, Target, Tent, Ticket, Timer,
+  Package, Palette, PartyPopper, Phone, Pill, RefreshCw, Ruler, Scale, Scissors,
+  Shield, ShoppingBag, Smartphone, Star, Tag, Target, Tent, Ticket, Timer,
   Truck, User, UtensilsCrossed, Video, Wifi, Wrench,
   Coffee, Dumbbell, Gem, GraduationCap, Hammer, HeartHandshake, Mic, Palmtree, Rocket, Sandwich, Stethoscope,
   AlertTriangle,
@@ -117,9 +117,7 @@ export const ICONES = {
   statistiques: BarChart3,
   dynamique: RefreshCw,
   wifi: Wifi,
-  qr: QrCode,
   mesure: Ruler,
-  recherche: Search,
 
   // États
   actif: CheckCircle2,
