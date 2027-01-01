@@ -16,6 +16,7 @@ import { EditorSharedImage } from "../../primitives/EditorImage"
 import { avecCibleTactile } from "../../primitives/BlockCtaLink"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { IconeTrait } from "../../views/IconeTrait"
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const r = reseauVedette(c)!
@@ -28,7 +29,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
         : <EditorSharedImage model={photo} width={1200} height={900} sizes="(max-width: 520px) 100vw, 520px" style={styleImg} />)}
       <div style={{ padding: `${sz(u, 16)}px ${sz(u, 18)}px` }}>
         <div style={{ display: "flex", alignItems: "center", gap: sz(u, 10), marginBottom: sz(u, 8) }}>
-          <span aria-hidden style={{ fontSize: sz(u, 28) }}>{r.icone}</span>
+          <span aria-hidden style={{ fontSize: sz(u, 28) }}><IconeTrait emoji={r.icone} taille={sz(u, 28)} style={{ verticalAlign: "middle" }} /></span>
           <span style={{ color: r.couleur, fontSize: sz(u, 12), fontWeight: 700, fontFamily: u.FONT_B }}>{r.libelleReseau}</span>
         </div>
         <h2 style={{ color: u.TEXT, fontSize: sz(u, 18), fontWeight: 700, margin: `0 0 ${sz(u, 4)}px`, fontFamily: u.FONT_D }}>{r.titre}</h2>

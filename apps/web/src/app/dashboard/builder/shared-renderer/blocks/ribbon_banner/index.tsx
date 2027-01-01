@@ -5,6 +5,7 @@ import { safeColor, alignOf, flexAlign, textOn } from "../../models/layoutStyle"
 import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { porteQuelqueChose } from "../../models/misesEnPage"
+import { IconeTrait } from "../../views/IconeTrait"
 
 function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }) {
   const color = safeColor(c.color, u.G)
@@ -20,7 +21,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
         boxShadow: `0 ${Math.round(6 * u.scale)}px ${Math.round(18 * u.scale)}px rgba(0,0,0,0.28)`,
         display: "inline-flex", alignItems: "center", gap: Math.round(8 * u.scale), maxWidth: "100%",
       }}>
-        {c.emoji && <span style={{ fontSize: Math.round(16 * u.scale) }}>{c.emoji}</span>}
+        {c.emoji && <span style={{ fontSize: Math.round(16 * u.scale) }}><IconeTrait emoji={c.emoji} taille={Math.round(16 * u.scale)} style={{ verticalAlign: "middle" }} /></span>}
         <span style={{ fontSize: Math.round(14 * u.scale), fontWeight: 800, letterSpacing: 0, fontFamily: u.FONT_D }}>{c.text}</span>
       </div>
     </div>

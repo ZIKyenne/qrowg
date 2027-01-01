@@ -6,6 +6,7 @@ import { encadre } from "../../models/presentationEtEncadres"
 import { pagePad } from "../../views/TitreSection"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { IconeTrait } from "../../views/IconeTrait"
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const e = encadre(c)!
@@ -13,7 +14,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
     <div style={{ padding: pagePad(u, 8, 8), fontFamily: u.FONT_B }}>
       <div style={{ background: e.style.bg, border: `1.5px solid ${e.style.border}`, borderRadius: sz(u, 13), padding: `${sz(u, 15)}px ${sz(u, 17)}px` }}>
         <div style={{ display: "flex", gap: sz(u, 11), alignItems: "flex-start" }}>
-          {e.emoji && <span aria-hidden style={{ fontSize: sz(u, 22), flexShrink: 0 }}>{e.emoji}</span>}
+          {e.emoji && <span aria-hidden style={{ fontSize: sz(u, 22), flexShrink: 0 }}><IconeTrait emoji={e.emoji} taille={sz(u, 22)} style={{ verticalAlign: "middle" }} /></span>}
           <div style={{ minWidth: 0 }}>
             {e.title && <h2 style={{ color: e.style.color, fontSize: sz(u, 13), fontWeight: 700, margin: `0 0 ${sz(u, 4)}px`, fontFamily: u.FONT_B }}>{e.title}</h2>}
             {e.message && <p style={{ color: u.TEXT, fontSize: sz(u, 13), margin: 0, lineHeight: 1.6, whiteSpace: "pre-wrap", fontFamily: u.FONT_B }}>{e.message}</p>}

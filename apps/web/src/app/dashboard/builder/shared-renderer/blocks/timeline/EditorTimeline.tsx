@@ -4,6 +4,7 @@ import { InlineEditable } from "../../../InlineEditable"
 import { timelineViewModel } from "../../models/timeline"
 import { BlockEmptyState } from "../../primitives/BlockEmptyState"
 import { editorCtx, type EditorAdapterProps } from "../../renderTypes"
+import { IconeTrait } from "../../views/IconeTrait"
 
 export function EditorTimeline({ content, ctx }: EditorAdapterProps) {
   const SURF = editorCtx(ctx)
@@ -39,7 +40,7 @@ export function EditorTimeline({ content, ctx }: EditorAdapterProps) {
             <div key={e.i} style={{ position: "relative", marginBottom: pos < items.length - 1 ? 16 : 0 }}>
               <div style={{ position: "absolute", left: -17, top: 4, width: 10, height: 10, borderRadius: "50%", background: pos === items.length - 1 ? primary : primary, border: `2px solid ${pos === items.length - 1 ? `${primary}40` : primary + "40"}` }} />
               <InlineEditable as="p" editable={canEdit} value={e.date} onCommit={edit(`e${e.i}_date`)} style={{ color: primary, fontSize: 11, fontWeight: 700, margin: "0 0 2px" }} />
-              <p style={{ color: text, fontSize: 12, fontWeight: 600, margin: "0 0 2px", display: "flex", alignItems: "center", gap: 5 }}>{e.icon && <span style={{ fontSize: 13 }}>{e.icon}</span>}<InlineEditable as="span" editable={canEdit} value={e.title} onCommit={edit(`e${e.i}_title`)} /></p>
+              <p style={{ color: text, fontSize: 12, fontWeight: 600, margin: "0 0 2px", display: "flex", alignItems: "center", gap: 5 }}>{e.icon && <span style={{ fontSize: 13 }}><IconeTrait emoji={e.icon} taille={13} style={{ verticalAlign: "middle" }} /></span>}<InlineEditable as="span" editable={canEdit} value={e.title} onCommit={edit(`e${e.i}_title`)} /></p>
               {e.desc && <InlineEditable as="p" editable={canEdit} value={e.desc} multiline onCommit={edit(`e${e.i}_desc`)} style={{ color: muted, fontSize: 12.5, margin: 0 }} />}
               {e.link && <span style={{ display: "inline-flex", alignItems: "center", gap: 3, marginTop: 5, color: primary, fontSize: 10.5, fontWeight: 700 }}>{e.link.label} <ExternalLink aria-hidden size={10} /></span>}
             </div>

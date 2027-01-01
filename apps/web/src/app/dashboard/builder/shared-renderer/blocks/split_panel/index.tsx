@@ -8,6 +8,7 @@ import { LayoutSurface, SmartCta } from "../../primitives/LayoutSurface"
 import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { porteQuelqueChose } from "../../models/misesEnPage"
+import { IconeTrait } from "../../views/IconeTrait"
 
 type Panel = { emoji?: string; title?: string; text?: string; label?: string; href: string | null; bg: string }
 
@@ -26,7 +27,7 @@ function Side({ p, u }: { p: Panel; u: UnifiedCtx }) {
   const chipBorder = fg === "#FFFFFF" ? "rgba(255,255,255,0.3)" : "rgba(0,0,0,0.18)"
   return (
     <div style={{ flex: 1, minWidth: 0, background: p.bg, borderRadius: 12, padding: `${Math.round(16 * u.scale)}px ${Math.round(13 * u.scale)}px`, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: Math.round(5 * u.scale) }}>
-      {p.emoji && <span style={{ fontSize: Math.round(26 * u.scale) }}>{p.emoji}</span>}
+      {p.emoji && <span style={{ fontSize: Math.round(26 * u.scale) }}><IconeTrait emoji={p.emoji} taille={Math.round(26 * u.scale)} style={{ verticalAlign: "middle" }} /></span>}
       {p.title && <h2 style={{ color: fg, fontSize: Math.round(15 * u.scale), fontWeight: 700, margin: 0, fontFamily: u.FONT_D }}>{p.title}</h2>}
       {p.text && <p style={{ color: soft, fontSize: Math.round(12 * u.scale), margin: 0, lineHeight: 1.5, fontFamily: u.FONT_B }}>{p.text}</p>}
       {p.label && <SmartCta u={u} href={p.href} label={p.label} style={{ marginTop: Math.round(6 * u.scale), padding: `${Math.round(7 * u.scale)}px ${Math.round(14 * u.scale)}px`, borderRadius: 8, background: chip, border: `1px solid ${chipBorder}`, color: fg, fontSize: Math.round(12 * u.scale), fontWeight: 700, textDecoration: "none", fontFamily: u.FONT_B, display: "inline-block" }} />}

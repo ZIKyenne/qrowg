@@ -7,13 +7,14 @@ import { TitreSection, pagePad } from "../../views/TitreSection"
 import { SmartCta } from "../../primitives/LayoutSurface"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { IconeTrait } from "../../views/IconeTrait"
 
 function Carte({ u, p, phare }: { u: UnifiedCtx; p: ReturnType<typeof listePacks>[number]; phare: boolean }) {
   return (
     <div style={{ background: phare ? `${u.G}10` : u.FILL, border: `1.5px solid ${phare ? `${u.G}35` : u.LINE}`, borderRadius: sz(u, 13), padding: `${sz(u, 14)}px ${sz(u, 15)}px` }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: sz(u, 10), marginBottom: sz(u, 9) }}>
         <div style={{ display: "flex", alignItems: "center", gap: sz(u, 9), minWidth: 0 }}>
-          {p.icone && <span aria-hidden style={{ fontSize: sz(u, 22) }}>{p.icone}</span>}
+          {p.icone && <span aria-hidden style={{ fontSize: sz(u, 22) }}><IconeTrait emoji={p.icone} taille={sz(u, 22)} style={{ verticalAlign: "middle" }} /></span>}
           <p style={{ color: u.TEXT, fontSize: sz(u, 15), fontWeight: 700, margin: 0, fontFamily: u.FONT_B }}>{p.nom}</p>
         </div>
         {/* Plafonné comme tous les prix de la page (contenuReel.test.ts) : « 1 290 € / an »

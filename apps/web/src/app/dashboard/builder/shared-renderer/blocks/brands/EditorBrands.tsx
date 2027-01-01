@@ -2,6 +2,7 @@
 import { brandsViewModel } from "../../models/brands"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { editorCtx, type EditorAdapterProps } from "../../renderTypes"
+import { IconeTrait } from "../../views/IconeTrait"
 
 export function EditorBrands({ content, ctx }: EditorAdapterProps) {
   const SURF = editorCtx(ctx)
@@ -15,7 +16,7 @@ export function EditorBrands({ content, ctx }: EditorAdapterProps) {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
         {items.map((b, i) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, background: SURF.FILL, border: `1px solid ${SURF.LINE}`, borderRadius: 20, padding: "5px 12px" }}>
-            {b.icon && <span style={{ fontSize: 16 }}>{b.icon}</span>}
+            {b.icon && <span style={{ fontSize: 16 }}><IconeTrait emoji={b.icon} taille={16} style={{ verticalAlign: "middle" }} /></span>}
             <span style={{ color: text, fontSize: 11, fontWeight: 600 }}>{b.name}</span>
           </div>
         ))}

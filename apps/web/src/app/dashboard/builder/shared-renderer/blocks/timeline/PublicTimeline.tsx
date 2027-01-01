@@ -3,6 +3,7 @@ import { ExternalLink } from "lucide-react"
 import { timelineViewModel } from "../../models/timeline"
 import { publicCtx, type PublicAdapterProps } from "../../renderTypes"
 import { avecCibleTactile } from "../../primitives/BlockCtaLink"
+import { IconeTrait } from "../../views/IconeTrait"
 
 export function PublicTimeline({ content, ctx }: PublicAdapterProps) {
   const SURF = publicCtx(ctx)
@@ -44,7 +45,7 @@ export function PublicTimeline({ content, ctx }: PublicAdapterProps) {
             <div key={i} style={{ position: "relative", marginBottom: i < items.length - 1 ? 18 : 0 }}>
               <div style={{ position: "absolute", left: -19, top: 4, width: 11, height: 11, borderRadius: "50%", background: i === items.length - 1 ? G : G, border: `2px solid ${i === items.length - 1 ? `${G}40` : `${G}40`}` }} />
               <p style={{ color: G, fontSize: 12, fontWeight: 700, margin: "0 0 2px" }}>{e.date}</p>
-              <p style={{ color: TEXT, fontSize: 14, fontWeight: 600, margin: "0 0 2px", fontFamily: FONT_B, display: "flex", alignItems: "center", gap: 6 }}>{e.icon && <span aria-hidden style={{ fontSize: 15 }}>{e.icon}</span>}{e.title}</p>
+              <p style={{ color: TEXT, fontSize: 14, fontWeight: 600, margin: "0 0 2px", fontFamily: FONT_B, display: "flex", alignItems: "center", gap: 6 }}>{e.icon && <span aria-hidden style={{ fontSize: 15 }}><IconeTrait emoji={e.icon} taille={15} style={{ verticalAlign: "middle" }} /></span>}{e.title}</p>
               {e.desc && <p style={{ color: MUTED, fontSize: 13.5, margin: 0 }}>{e.desc}</p>}
               {e.link && <EventLink link={e.link} />}
             </div>

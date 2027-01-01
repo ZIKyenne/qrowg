@@ -10,6 +10,7 @@ import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type Pu
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { porteQuelqueChose } from "../../models/misesEnPage"
 import SmartImage from "@/components/SmartImage"
+import { IconeTrait } from "../../views/IconeTrait"
 
 function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }) {
   const img = safeImageUrl(c.image)
@@ -22,7 +23,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
       {cover && img && <SmartImage src={img} alt="" width={640} height={140} sizes="(max-width: 640px) 100vw, 640px" onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none" }} style={{ width: "100%", height: Math.round(140 * u.scale), objectFit: "cover", display: "block" }} />}
       <div style={{ display: "flex", alignItems: "center", gap: Math.round(12 * u.scale), padding: `${Math.round(14 * u.scale)}px ${Math.round(14 * u.scale)}px`, textAlign: align }}>
         {!cover && img && <SmartImage src={img} alt="" width={56} height={56} sizes="56px" onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none" }} style={{ width: Math.round(56 * u.scale), height: Math.round(56 * u.scale), borderRadius: 11, objectFit: "cover", flexShrink: 0 }} />}
-        {!cover && !img && c.emoji && <span style={{ fontSize: Math.round(28 * u.scale), flexShrink: 0 }}>{c.emoji}</span>}
+        {!cover && !img && c.emoji && <span style={{ fontSize: Math.round(28 * u.scale), flexShrink: 0 }}><IconeTrait emoji={c.emoji} taille={Math.round(28 * u.scale)} style={{ verticalAlign: "middle" }} /></span>}
         <div style={{ flex: 1, minWidth: 0 }}>
           {c.eyebrow && <p style={{ color: accent, fontSize: Math.round(13 * u.scale), fontWeight: 700, letterSpacing: 0, margin: `0 0 ${Math.round(3 * u.scale)}px`, fontFamily: u.FONT_B }}>{c.eyebrow}</p>}
           {c.title && <h2 style={{ color: u.TEXT, fontSize: Math.round(15 * u.scale), fontWeight: 700, margin: 0, fontFamily: u.FONT_D }}>{c.title}</h2>}

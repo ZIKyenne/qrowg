@@ -8,6 +8,7 @@ import { SmartCta } from "../../primitives/LayoutSurface"
 import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { porteQuelqueChose } from "../../models/misesEnPage"
+import { IconeTrait } from "../../views/IconeTrait"
 
 function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }) {
   const color = safeColor(c.color, u.G)
@@ -24,7 +25,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
         padding: `${Math.round(12 * u.scale)}px ${Math.round(15 * u.scale)}px`,
         display: "flex", alignItems: "center", gap: Math.round(10 * u.scale), justifyContent: "center", flexWrap: "wrap",
       }}>
-        {c.emoji && <span style={{ fontSize: Math.round(18 * u.scale) }}>{c.emoji}</span>}
+        {c.emoji && <span style={{ fontSize: Math.round(18 * u.scale) }}><IconeTrait emoji={c.emoji} taille={Math.round(18 * u.scale)} style={{ verticalAlign: "middle" }} /></span>}
         <p style={{ color: gradient ? "#FFFFFF" : fg, fontSize: Math.round(13.5 * u.scale), fontWeight: 700, margin: 0, fontFamily: u.FONT_B, textAlign: "center" }}>{c.text}</p>
         {c.cta_label && <SmartCta u={u} href={href} label={c.cta_label} style={{
           padding: `${Math.round(5 * u.scale)}px ${Math.round(12 * u.scale)}px`, borderRadius: 20,

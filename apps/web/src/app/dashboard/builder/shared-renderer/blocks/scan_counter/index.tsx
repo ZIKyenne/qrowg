@@ -6,13 +6,14 @@ import { compteurScans } from "../../models/compteursEtOffres"
 import { pagePad } from "../../views/TitreSection"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { IconeTrait } from "../../views/IconeTrait"
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const m = compteurScans(c)!
   return (
     <div style={{ padding: pagePad(u, 12, 16), textAlign: "center", fontFamily: u.FONT_B }}>
       <div style={{ display: "inline-flex", alignItems: "center", gap: sz(u, 12), justifyContent: "center" }}>
-        {m.emoji && <span aria-hidden style={{ fontSize: sz(u, 34) }}>{m.emoji}</span>}
+        {m.emoji && <span aria-hidden style={{ fontSize: sz(u, 34) }}><IconeTrait emoji={m.emoji} taille={sz(u, 34)} style={{ verticalAlign: "middle" }} /></span>}
         <div style={{ textAlign: "left" }}>
           <p style={{ fontFamily: u.FONT_D, fontSize: sz(u, 40), color: u.G, fontWeight: 700, margin: "0 0 1px", lineHeight: 1 }}>{m.count}</p>
           {m.label && <p style={{ color: u.MUTED, fontSize: sz(u, 13), margin: 0, fontFamily: u.FONT_B }}>{m.label}</p>}

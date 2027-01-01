@@ -6,6 +6,7 @@
 import { grille } from "../../models/structurePage"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { IconeTrait } from "../../views/IconeTrait"
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const g = grille(c)!
@@ -15,7 +16,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
       <div style={{ display: "grid", gridTemplateColumns: `repeat(${g.colonnes},1fr)`, gap: sz(u, 9) }}>
         {g.cartes.map((k, i) => (
           <div key={i} style={{ background: u.FILL, border: `1px solid ${u.LINE}`, borderRadius: 11, padding: `${sz(u, 13)}px ${sz(u, 10)}px`, textAlign: "center" }}>
-            {k.icone && <span aria-hidden style={{ fontSize: sz(u, 24), display: "block", marginBottom: sz(u, 7) }}>{k.icone}</span>}
+            {k.icone && <span aria-hidden style={{ fontSize: sz(u, 24), display: "block", marginBottom: sz(u, 7) }}><IconeTrait emoji={k.icone} taille={sz(u, 24)} style={{ verticalAlign: "middle" }} /></span>}
             <p style={{ color: u.TEXT, fontSize: sz(u, 12), fontWeight: 700, margin: `0 0 ${sz(u, 3)}px`, fontFamily: u.FONT_B }}>{k.titre}</p>
             {k.texte && <p style={{ color: u.MUTED, fontSize: sz(u, 11), margin: 0, fontFamily: u.FONT_B }}>{k.texte}</p>}
           </div>

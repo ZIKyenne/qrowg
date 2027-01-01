@@ -7,6 +7,7 @@ import { participants } from "../../models/compteursEtOffres"
 import { pagePad } from "../../views/TitreSection"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { IconeTrait } from "../../views/IconeTrait"
 
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
@@ -14,7 +15,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   return (
     <div style={{ padding: pagePad(u, 14, 14), textAlign: "center", fontFamily: u.FONT_B }}>
       <div style={{ display: "inline-flex", alignItems: "center", gap: sz(u, 13), background: `${u.G}14`, border: `1px solid ${u.G}33`, borderRadius: sz(u, 15), padding: `${sz(u, 17)}px ${sz(u, 26)}px`, marginBottom: m.jauge ? sz(u, 13) : 0 }}>
-        {m.emoji && <span aria-hidden style={{ fontSize: sz(u, 30) }}>{m.emoji}</span>}
+        {m.emoji && <span aria-hidden style={{ fontSize: sz(u, 30) }}><IconeTrait emoji={m.emoji} taille={sz(u, 30)} style={{ verticalAlign: "middle" }} /></span>}
         <div style={{ textAlign: "left" }}>
           <p style={{ color: u.lisible(u.G), fontSize: sz(u, 34), fontWeight: 700, margin: 0, fontFamily: u.FONT_D, lineHeight: 1 }}>{m.count}</p>
           <p style={{ color: u.MUTED, fontSize: sz(u, 12), margin: `${sz(u, 3)}px 0 0` }}>{m.label}</p>
