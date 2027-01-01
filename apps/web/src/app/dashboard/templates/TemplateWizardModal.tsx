@@ -264,7 +264,7 @@ export default function TemplateWizardModal({
                   {pageEntiere ? "Votre page" : blocsQuestion.length ? "Ce que cette question modifie" : "Votre page"}
                 </p>
                 <button type="button" onClick={() => setPageEntiere(v => !v)}
-                  style={{ background: "transparent", border: "none", color: "var(--accent)", fontSize: 13, fontWeight: 700, cursor: "pointer", minHeight: "var(--cible-pouce)", padding: "0 4px", display: "inline-flex", alignItems: "center", flexShrink: 0 }}>
+                  style={{ background: "transparent", border: "none", color: "var(--ink)", fontSize: 13, fontWeight: 700, cursor: "pointer", minHeight: "var(--cible-pouce)", padding: "0 4px", display: "inline-flex", alignItems: "center", flexShrink: 0 }}>
                   {pageEntiere ? "Voir seulement ce bloc" : "Voir toute la page"}
                 </button>
               </div>
