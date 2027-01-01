@@ -170,7 +170,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <h2 style={{ color: "var(--ink)", fontSize: 16, fontWeight: 650, margin: "0 0 12px" }}>Guides liés</h2>
             <div style={{ display: "grid", gap: 8, marginBottom: 22 }}>
               {g.related.map(s => { const r = GUIDES[s]; return r ? (
-                <Link key={s} href={`/guides/${s}`} style={{ color: INK, textDecoration: "none", fontSize: 15, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 8, minHeight: "var(--cible-pouce)" }}><Icone nom={r.emoji} taille={16} couleur="var(--muted)" /> {r.h1}</Link>
+                <Link key={s} href={`/guides/${s}`} style={{ color: INK, textDecoration: "none", fontSize: 15, fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: "var(--cible-pouce)" }}>{r.h1}</Link>
               ) : null })}
             </div>
           </>)}
