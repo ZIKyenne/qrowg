@@ -80,18 +80,18 @@ export function AppelServeurVue({ content: c, u, pageId, blockId }: { content: R
           })}
         </div>
 
-        <div role="status" aria-live="polite" style={{ marginTop: 10, minHeight: 20, fontFamily: u.FONT_B, fontSize: 14 }}>
+        <div role="status" aria-live="polite" style={{ fontFamily: u.FONT_B, fontSize: 14 }}>
           {etat.phase === "envoye" && (
-            <p style={{ margin: 0, color: u.TEXT }}>
+            <p style={{ margin: "10px 0 0", color: u.TEXT }}>
               ✓ « {etat.demande} » envoyé à l&apos;équipe{etat.table ? ` — table ${etat.table}` : ""}.
               {pause > 0 && <span style={{ color: u.MUTED }}> Nouvel appel possible dans {pause} s.</span>}
             </p>
           )}
           {etat.phase === "apercu" && (
-            <p style={{ margin: 0, color: u.MUTED }}>Aperçu : rien n&apos;est envoyé. Sur votre page en ligne, la demande arrive dans Messages.</p>
+            <p style={{ margin: "10px 0 0", color: u.MUTED }}>Aperçu : rien n&apos;est envoyé. Sur votre page en ligne, la demande arrive dans Messages.</p>
           )}
           {etat.phase === "erreur" && (
-            <p style={{ margin: 0, color: u.lisible("#EF4444", 4.5) }}>L&apos;envoi n&apos;a pas abouti. Réessayez, ou faites signe à l&apos;équipe.</p>
+            <p style={{ margin: "10px 0 0", color: u.lisible("#EF4444", 4.5) }}>L&apos;envoi n&apos;a pas abouti. Réessayez, ou faites signe à l&apos;équipe.</p>
           )}
         </div>
       </div>
