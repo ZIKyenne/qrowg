@@ -389,7 +389,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
         {err && (
           <div {...propsAnnonce("erreur")} style={{ ...card, padding: "12px 14px", borderColor: "color-mix(in srgb, var(--danger) 35%, transparent)", background: "color-mix(in srgb, var(--danger) 8%, transparent)" }}>
             <p style={{ color: "#FF9B9B", fontSize: 13, margin: 0, lineHeight: 1.5 }}>{err.msg}</p>
-            {err.upgrade && <Link href="/upgrade" style={{ color: G, fontSize: 13, fontWeight: 700, textDecoration: "none", display: "inline-block", marginTop: 6 }}>Voir les formules</Link>}
+            {err.upgrade && <Link href="/upgrade" style={{ color: INK, fontSize: 13, fontWeight: 700, textDecoration: "none", display: "inline-block", marginTop: 6 }}>Voir les formules</Link>}
           </div>
         )}
 
@@ -438,7 +438,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
           <p style={{ color: MUT, fontSize: 13, margin: 0, lineHeight: 1.5 }}>{dynGuest
             ? <>{typoFr("Un QR dynamique pointe vers une adresse qui lui appartient : elle doit être créée quelque part, donc dans un compte. Sans compte, une ")}<strong style={{ color: MUT }}>page modifiable</strong>{typoFr(" rend le même service : le QR imprimé ne change jamais, son contenu, si.")}</>
             : isDyn
-            ? <>Ce QR pointera vers un lien <strong style={{ color: MUT }}>traçable et modifiable après impression</strong>, sans expiration. Le nombre est compris dans <Link href="/upgrade" style={{ color: G, textDecoration: "none", fontWeight: 700 }}>votre formule</Link>.</>
+            ? <>Ce QR pointera vers un lien <strong style={{ color: MUT }}>traçable et modifiable après impression</strong>, sans expiration. Le nombre est compris dans <Link href="/upgrade" style={{ color: INK, textDecoration: "none", fontWeight: 700 }}>votre formule</Link>.</>
             : qrType === "link"
               ? <>Choisissez <strong style={{ color: MUT }}>{typoFr("« Dynamique »")}</strong> en haut du générateur pour changer la destination sans réimprimer et suivre les scans.</>
               : <>{typoFr("Le contenu est encodé directement : il ")}<strong style={{ color: MUT }}>fonctionne hors ligne</strong> et ne périme jamais. Les liens peuvent, eux, être rendus dynamiques.</>}</p>
